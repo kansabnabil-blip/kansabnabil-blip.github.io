@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kansab Mohammed Nabil | CS Student</title>
+<meta name="description" content="Portfolio of Kansab Mohammed Nabil, computer science student at ESI Algiers: C, assembly, algorithms, CTF and OSINT.">
+<meta property="og:title" content="Kansab Mohammed Nabil | CS Student"><meta property="og:description" content="Computer science student at ESI Algiers. C, assembly, algorithms, CTF and OSINT."><meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--fg:#e6ebf5;--mut:#9aa7bf;--c1:#22d3ee;--c2:#8b5cf6;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.12);--nav:rgba(10,14,26,.7);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root{--bg:#f3f6fc;--fg:#0f172a;--mut:#475569;--c1:#0891b2;--c2:#7c3aed;--card:rgba(255,255,255,.72);--bd:rgba(15,23,42,.14);--nav:rgba(243,246,252,.8)}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+#bg{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
+.orb{position:fixed;z-index:-2;width:42vw;height:42vw;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 18s ease-in-out infinite alternate}
+.o1{background:var(--c1);top:-10vw;left:-8vw}.o2{background:var(--c2);bottom:-12vw;right:-8vw;animation-delay:-9s}
+@keyframes drift{to{transform:translate(8vw,6vw) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+#load{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-content:center;font-size:14px;color:var(--c1);transition:opacity .6s ease-out,visibility .6s}
+#load.off{opacity:0;visibility:hidden}#load div{opacity:0;animation:fi .4s ease-out forwards}
+@keyframes fi{to{opacity:1}}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:calc(18px + env(safe-area-inset-top,0px)) 5vw 18px;display:flex;justify-content:space-between;align-items:center;transition:padding .35s ease-out,background .35s,backdrop-filter .35s}
+nav.s{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+#pb{position:absolute;bottom:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.logo{font-weight:700;color:var(--fg);text-decoration:none;font-family:'JetBrains Mono',monospace}.logo b{color:var(--c1)}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav a.l{color:var(--mut);text-decoration:none;font-size:15px;position:relative;padding:6px 0;transition:color .3s}
+nav a.l::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--c1),var(--c2));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+nav a.l:hover,nav a.l.on{color:var(--fg)}nav a.l.on::after,nav a.l:hover::after{transform:scaleX(1)}
+#bg2{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+#bg2 i{display:block;height:2px;width:24px;background:var(--fg);margin:6px auto;transition:transform .35s ease-out,opacity .3s}
+#bg2.x i:nth-child(1){transform:translateY(8px) rotate(45deg)}#bg2.x i:nth-child(2){opacity:0}#bg2.x i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:760px){#bg2{display:block}nav ul{position:fixed;inset:0 0 0 auto;width:min(75vw,300px);background:var(--bg);flex-direction:column;justify-content:center;padding:0 32px;gap:22px;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);border-left:1px solid var(--bd)}nav ul.open{transform:none}nav a.l{font-size:20px}}
+section{padding:110px 6vw;max-width:1150px;margin:0 auto}
+h2{font-size:clamp(28px,4.5vw,44px);margin-bottom:36px;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.2,.8,.2,1)}
+h2.in{clip-path:inset(0 0 0 0)}h2 span{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:13px;color:var(--c1);display:block;margin-bottom:6px}.sw .w{opacity:.14;transition:opacity .3s ease-out}.sw .w.on{opacity:1}.big{font-size:clamp(28px,6vw,64px);font-weight:700;line-height:1.1;margin:-14px 0 34px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text}.big .w{color:transparent;-webkit-text-fill-color:transparent}.big .w:not(.on){-webkit-text-fill-color:var(--mut);opacity:.25}.cc{margin-bottom:26px}.cc a{color:inherit;text-decoration:none}.cc small{display:block;color:var(--c1);font-size:12px;margin-bottom:4px}.cc b{font-size:16px;word-break:break-word}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(0,0,0,.18);transition:box-shadow .3s,border-color .3s}
+.card:hover{border-color:var(--c1);box-shadow:0 0 30px rgba(34,211,238,.18)}
+#home{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;padding-top:130px}
+@media(max-width:900px){#home{grid-template-columns:1fr}}
+h1{font-size:clamp(22px,3.6vw,42px);line-height:1.1;font-weight:700;white-space:nowrap}@media(max-width:900px){h1{font-size:clamp(22px,6.4vw,48px)}}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(40px) rotate(6deg);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*45ms + 1.2s)}
+h1 .ch:nth-child(-n+7){background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{to{opacity:1;transform:none}}
+.role{font-size:clamp(17px,2.6vw,24px);margin:18px 0 8px;color:var(--c1);min-height:1.6em}.role::after{content:"▍";animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.sub{color:var(--mut);max-width:520px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{position:relative;overflow:hidden;display:inline-block;padding:13px 26px;border-radius:12px;border:1px solid var(--bd);color:var(--fg);text-decoration:none;font-weight:600;background:var(--card);transition:transform .25s ease-out,box-shadow .3s;will-change:transform}
+.btn.p{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:0}.btn:hover{box-shadow:0 8px 30px rgba(139,92,246,.35)}
+.btn .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+.soc{display:flex;gap:16px;margin-top:22px;font-size:14px}.soc a{color:var(--mut);text-decoration:none;transition:color .3s}.soc a:hover{color:var(--c1)}
+.term{font-size:13.5px;min-height:230px;padding:0;overflow:hidden}.term .bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--bd)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+#tb{padding:16px;white-space:pre-wrap;min-height:180px}#tb .pr{color:var(--c1)}#tb .o{color:var(--mut)}
+.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}@media(max-width:800px){.g2{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}.stats b{display:block;font-size:38px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}.stats span{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips span{font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);transition:transform .25s,border-color .25s,color .25s}.chips span:hover{transform:translateY(-3px);border-color:var(--c2);color:var(--c1)}
+.card h3{font-size:18px}.card p{color:var(--mut);font-size:15px;margin-top:6px}
+.tl{position:relative;padding-left:30px}.tl::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:linear-gradient(var(--c1),var(--c2));transform:scaleY(var(--p,0));transform-origin:top}
+.tl .card{margin-bottom:16px;position:relative}.tl .card::before{content:"";position:absolute;left:-30px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--c1);box-shadow:0 0 14px var(--c1)}
+.ex{width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}.ex::after{content:"+";font-size:24px;color:var(--c1);transition:transform .35s}.ex[aria-expanded=true]::after{transform:rotate(45deg)}
+.det{max-height:0;overflow:hidden;color:var(--mut);font-size:15px;transition:max-height .5s cubic-bezier(.2,.8,.2,1)}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out;position:relative;overflow:hidden}.tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.14),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}.tilt:hover::after{opacity:1}
+.pj em{font-style:normal;font-size:12px;color:var(--c2)}
+form{display:grid;gap:14px;max-width:560px}label{font-size:14px;color:var(--mut)}
+input,textarea{width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;transition:border-color .3s,box-shadow .3s}
+input:focus,textarea:focus,.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+input.bad,textarea.bad{border-color:#ef4444}.err{color:#ef4444;font-size:13px;min-height:18px;display:block}
+#ok{display:none;color:var(--c1);align-items:center;gap:10px}#ok.show{display:flex;animation:up .6s ease-out}
+#ok svg{width:30px;stroke:var(--c1);fill:none;stroke-width:3;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .7s .2s ease-out forwards}@keyframes dr{to{stroke-dashoffset:0}}
+footer{text-align:center;color:var(--mut);padding:40px 20px 60px;font-size:14px}
+#top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--bd);background:var(--nav);color:var(--c1);font-size:20px;cursor:pointer;opacity:0;transform:translateY(20px);transition:.35s;pointer-events:none;z-index:40}
+#top.show{opacity:1;transform:none;pointer-events:auto}
+#cd,#cr{position:fixed;top:0;left:0;pointer-events:none;z-index:120;border-radius:50%;display:none}
+#cd{width:7px;height:7px;background:var(--c1);margin:-3.5px 0 0 -3.5px}#cr{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--c1);opacity:.6;transition:width .25s,height .25s,margin .25s,background .25s}
+#cr.h{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(34,211,238,.12)}
+@media(hover:hover) and (pointer:fine){body.cc,body.cc a,body.cc button{cursor:none}#cd,#cr{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.orb{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<canvas id="bg"></canvas><div class="orb o1"></div><div class="orb o2"></div><div class="grain"></div>
+<div id="cd"></div><div id="cr"></div>
+<div id="load" class="mono"><div style="animation-delay:.1s">&gt; booting portfolio...</div><div style="animation-delay:.5s">&gt; loading modules: C, asm, python</div><div style="animation-delay:.9s">&gt; ready.</div></div>
+<nav id="nav"><a class="logo" href="#home">&lt;<b>kansab</b>/&gt;</a>
+<button id="bg2" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+<ul id="menu"><li><a class="l" href="#home">Home</a></li><li><a class="l" href="#about">About</a></li><li><a class="l" href="#skills">Skills</a></li><li><a class="l" href="#projects">Projects</a></li><li><a class="l" href="#experience">Experience</a></li><li><a class="l" href="#contact">Contact</a></li></ul><div id="pb"></div></nav>
+<main>
+<section id="home"><div>
+<span class="tag mono">// hello, world</span><h1 id="nm" aria-label="Kansab Mohammed Nabil">Kansab Mohammed Nabil</h1>
+<div class="role mono" id="role"></div>
+<p class="sub">I solve problems with method, patience, and cross-checking.</p>
+<div class="btns"><a class="btn p mg" href="#projects">View Projects</a><button class="btn mg" id="cvb" type="button" style="font:inherit;font-weight:600;cursor:pointer">Download CV</button><a class="btn mg" href="#contact">Contact Me</a></div>
+<div class="soc mono"><a href="https://github.com/kansabnabil-blip" target="_blank" rel="noopener">GitHub ↗</a><a href="mailto:pm_kansab@esi.dz">pm_kansab@esi.dz</a></div></div>
+<div class="card term mono rv"><div class="bar"><i></i><i></i><i></i></div><div id="tb"></div></div></section>
+
+<section id="about"><span class="tag mono">01 / about</span><h2><span>About</span> me</h2>
+<div class="g2"><div class="card rv"><p class="sw" style="color:var(--fg)">Computer science student at École nationale Supérieure d’Informatique (ESI), Algeria’s leading computer science school. I have a solid base in algorithmics and low-level programming (C and assembly), and I train my analytical thinking through CTF competitions. I’m also a member of the SoAI (School of AI) scientific club, in the multimedia department, filming and editing videos. Based in Algiers, Algeria.</p><p class="sw" style="color:var(--fg);margin-top:14px">I’m applying to the EXAI datathon to work on real data problems in a team and to strengthen my Python skills. My goal is to keep learning how data is stored, processed and analysed, and to build projects that show it.</p></div>
+<div class="card stats rv"><div><b data-n="3">0</b><span>hard CTF problems</span></div><div><b data-n="3">0</b><span>languages</span></div><div><b data-n="4">0</b><span>core subjects</span></div></div></div><div class="grid" style="margin-top:20px"><div class="card rv"><h3>Analytical mindset</h3><p>CTF work trains me to break a problem into steps, test hypotheses and verify results.</p></div><div class="card rv"><h3>Strong base</h3><p>C and algorithms show me how data is stored and processed, from linked lists to hashing.</p></div><div class="card rv"><h3>Team player</h3><p>I film and edit content with the SoAI team, and I’m eager to work in a team on real data problems.</p></div></div></section>
+
+<section id="skills"><span class="tag mono">02 / skills</span><h2>Tech <span>stack</span></h2>
+<div class="grid">
+<div class="card rv"><h3>Programming</h3><div class="chips"><span>C (main)</span><span>Assembly x86</span><span>Python (building up)</span><span>HTML</span></div></div>
+<div class="card rv"><h3>Concepts</h3><div class="chips"><span>Algorithmic thinking</span><span>Data structures</span><span>Complexity-aware solving</span><span>Huffman compression</span></div></div>
+<div class="card rv"><h3>Tools</h3><div class="chips"><span>Git &amp; GitHub</span><span>GitHub Pages</span><span>LaTeX</span></div></div>
+<div class="card rv"><h3>Research / OSINT</h3><div class="chips"><span>exiftool</span><span>GeoSpy.ai</span><span>Account search tools</span></div></div>
+<div class="card rv"><h3>Multimedia</h3><div class="chips"><span>Video filming</span><span>Video editing</span></div></div>
+<div class="card rv"><h3>Languages</h3><div class="chips"><span>Arabic</span><span>French</span><span>English</span></div></div></div></section>
+
+<section id="projects"><span class="tag mono">03 / projects</span><h2>Selected <span>projects</span></h2>
+<div class="grid">
+<div class="card tilt pj rv"><em class="mono">C</em><h3>Linked-list project</h3><p>Data structure implementation in C. Description coming soon.</p></div>
+<div class="card tilt pj rv"><em class="mono">C · Algorithms</em><h3>Huffman compression</h3><p>Data compression with Huffman coding. Description coming soon.</p></div>
+<div class="card tilt pj rv"><em class="mono">Assembly 80x86</em><h3>MASM/DOS program</h3><p>Low-level program using stack, procedures and macros. Coming soon.</p></div>
+<div class="card tilt pj rv"><em class="mono">Creative coding</em><h3>Game / creative project</h3><p>An interactive experiment. Coming soon.</p></div></div></section>
+
+<section id="experience"><span class="tag mono">04 / experience</span><h2>Education &amp; <span>activities</span></h2>
+<div class="tl" id="tl">
+<div class="card rv"><h3>ESI, Oued Smar, Algiers</h3><p>Computer Science student · 2026 – present</p></div>
+<div class="card rv"><button class="ex" aria-expanded="false"><h3>Algorithms &amp; data structures</h3></button><div class="det"><p>Linked lists, hashing (hash functions, collision resolution, load factor) and Huffman coding.</p></div></div>
+<div class="card rv"><button class="ex" aria-expanded="false"><h3>Assembly 80x86</h3></button><div class="det"><p>Stack and procedures, string instructions, indexed addressing, file and I/O operations, macros; MASM/DOS.</p></div></div>
+<div class="card rv"><button class="ex" aria-expanded="false"><h3>Calculus / analysis</h3></button><div class="det"><p>Integration techniques (substitution, partial fractions, by parts), Taylor and Maclaurin expansions.</p></div></div>
+<div class="card rv"><button class="ex" aria-expanded="false"><h3>Electronics</h3></button><div class="det"><p>Transistor amplifier circuits, small-signal models and Thévenin equivalents.</p></div></div>
+<div class="card rv"><h3>CTF by Shellmates · OSINT &amp; geolocation</h3><p>Solved three hard problems: geolocating real places in Algeria from images and clues, tracing public blockchain data, and chaining accounts across platforms to reach the flag.</p></div>
+<div class="card rv"><h3>EXAI datathon · Applying</h3><p>I want to work on real data problems in a team and deepen my Python skills.</p></div><div class="card rv"><h3>SoAI (School of AI) · Multimedia department</h3><p>Member of the ESI scientific club. I film and edit videos for its activities and events, working as a team.</p></div></div></section>
+
+<section id="contact"><span class="tag mono">05 / contact</span><h2>Let’s <span>talk</span></h2><p class="sw big" data-ch="1">Computer Science Student.</p>
+<div class="grid cc"><div class="card rv"><small class="mono">email</small><a href="mailto:pm_kansab@esi.dz"><b>pm_kansab@esi.dz</b></a></div><div class="card rv"><small class="mono">phone</small><a href="tel:+213563718298"><b>0563718298</b></a></div><div class="card rv"><small class="mono">location</small><b>Algiers, Algeria</b></div></div>
+<form id="f" class="rv" novalidate>
+<div><label for="n">Name</label><input id="n" autocomplete="name"><span class="err"></span></div>
+<div><label for="e">Email</label><input id="e" type="email" autocomplete="email"><span class="err"></span></div>
+<div><label for="m">Message</label><textarea id="m" rows="5"></textarea><span class="err"></span></div>
+<button class="btn p mg" type="submit">Send message</button>
+<div id="ok"><svg viewBox="0 0 40 40"><path d="M8 21l8 8 16-18"/></svg>Your email app should open with the message ready to send.</div></form></section>
+</main>
+<footer class="mono">© 2026 Kansab Mohammed Nabil · Algiers, Algeria · pm_kansab@esi.dz · 0563718298</footer>
+<button id="top" aria-label="Back to top">↑</button>
+<script>
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+setTimeout(()=>$('#load').classList.add('off'),rm?100:1500);
+$('#nm').innerHTML=[...'Kansab Mohammed Nabil'].map((c,i)=>c===' '?' ':`<span class="ch" style="--i:${i}" aria-hidden="true">${c}</span>`).join('');
+// background particles
+const cv=$('#bg'),cx=cv.getContext('2d');let W,H,P=[],M={x:-999,y:-999};
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;const n=W<700?32:Math.min(90,W/16|0);P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+addEventListener('resize',rs);rs();addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY});
+let hue=0;
+(function dr(){cx.clearRect(0,0,W,H);const cs=getComputedStyle(document.documentElement),c1=cs.getPropertyValue('--c1').trim(),c2=cs.getPropertyValue('--c2').trim();
+for(const p of P){if(!rm){p.x+=p.vx;p.y+=p.vy;const dx=p.x-M.x,dy=p.y-M.y,d=Math.hypot(dx,dy);if(d<130){p.x+=dx/d*1.4;p.y+=dy/d*1.4}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+cx.fillStyle=c1;cx.globalAlpha=.7;cx.beginPath();cx.arc(p.x,p.y,1.8,0,7);cx.fill()}
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120){cx.globalAlpha=(1-d/120)*.35;cx.strokeStyle=(i+j)%2?c1:c2;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
+cx.globalAlpha=1;if(!rm)requestAnimationFrame(dr)})();
+// typing roles
+const R=['Computer Science Student','CTF Player','OSINT Explorer','Low-Level Programmer'];let ri=0,ci=0,del=0;const re=$('#role');
+(function ty(){const w=R[ri];if(rm){re.textContent=w;return}
+ci+=del?-1:1;re.textContent=w.slice(0,ci);let t=del?35:75;if(!del&&ci===w.length){del=1;t=1400}else if(del&&!ci){del=0;ri=(ri+1)%R.length;t=300}setTimeout(ty,t)})();
+// terminal
+const L=[['whoami','kansab · cs student @ ESI Algiers'],['cat skills.txt','C, asm x86, python, git, LaTeX'],['ls projects/','linked-list/  huffman/  masm-dos/  game/']];
+const tb=$('#tb');
+(async()=>{const sl=ms=>new Promise(r=>setTimeout(r,rm?0:ms));await sl(1800);
+for(const[c,o]of L){const d=document.createElement('div');d.innerHTML='<span class="pr">$ </span><span></span>';tb.append(d);for(const ch of c){d.lastChild.textContent+=ch;await sl(60)}
+const r=document.createElement('div');r.className='o';r.textContent=o;tb.append(r);await sl(500)}})();
+// reveal + counters
+$$('.rv').forEach(e=>{const i=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',Math.min(i*.09,.5)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);
+x.target.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n;let v=0;const s=setInterval(()=>{b.textContent=++v;if(v>=n)clearInterval(s)},rm?1:350)})}}),{threshold:.15});
+$$('.rv,h2').forEach(e=>io.observe(e));
+// expandable cards
+$$('.ex').forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);d.style.maxHeight=o?0:d.scrollHeight+'px'});
+// tilt
+$$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{if(rm)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`perspective(700px) rotateX(${(.5-y)*12}deg) rotateY(${(x-.5)*12}deg) translateY(-6px)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});c.addEventListener('pointerleave',()=>c.style.transform='')});
+// magnetic + ripple
+$$('.mg').forEach(b=>{b.addEventListener('pointermove',e=>{if(rm)return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='');
+b.addEventListener('click',e=>{const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rp';s.style.cssText=`width:40px;height:40px;left:${e.clientX-r.left-20}px;top:${e.clientY-r.top-20}px`;b.append(s);setTimeout(()=>s.remove(),600)})});
+// cursor
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!rm){document.body.classList.add('cc');const d=$('#cd'),r=$('#cr');let rx=0,ry=0,mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;d.style.transform=`translate(${mx}px,${my}px)`;r.classList.toggle('h',!!e.target.closest('a,button,.card'))});
+(function f(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})()}
+// CV download
+const CV='JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoS2Fuc2FiIE1vaGFtbWVkIE5hYmlsKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMTIwMjAzNDIzKzAwJzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMTIwMjAzNDIzKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChLYW5zYWIgTW9oYW1tZWQgTmFiaWwgLSBDVikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMzI5MQo+PgpzdHJlYW0KR2F1YFU+QmVnWyZxODAxXmchJEVSMz1rWSwxRG1EJ2ZqanJaST1Xc3AtSW0uSk9pPUJjJjRvPUctbi8zXiwrXDlQWEYtKic2ITBiYTssKitiX01VKS9oaShrNURLJGQ6QyZ1VGFQLilUKG1LN2FAWjdaK25aS3NXSGhJMyI7OCRcc1JkRiMpK0NmSm87MW1ULCVOXUJpMihbSy4pUHVKVkFKISorO2V0SFdJLz5DSUZecG8iKigrY2VmLStlcjgnXTY9VmNVSWAnNC5aV2w6TlcrOHVQRCw7KDJgVkp0SSg/ZDNvTj8tRW1SdTw6KXI5ZzROYFpmPzs4cj1rbTdXKDVwam1FXWxGVD9iSVc+VD5eVTVwXHR0V2craik3WkdlT01sQWdcX04xSCg7W15bW2BHPWxUUFFgWyZZWlhkLS5Tcyx1bW5eUWA0Lj5yX1NQNUlhXGI7bCEvZ1BHJVBVYC9DOmU0LEhjJkliTVxZdC8qKjshUSsnLSFiOXA/WzJZbCdNOmhoPl5YMS0yK2hEYDlFJzpdO1NncmFpWmNnJnMhYkssZltSPiFMbUk/M1xuLkBAX2tGNl40P2tWMTl0LVlYS2hDWVNXbUM5bSpGPydHYyo9RDlbO0AyLEBdZkgvbyFYZE9aPzZrUlhsRihyKWlYW0pRO2FqQGZgMTc+KixKZ1VSRjBMME5lIWlNOj9XPzZZUVVmcE1OPUJJMCc2NkFQNl1HSTRPV2prWWI9cDcla21uWVVeRV9YLXMsIiwqMDlLUV45M1plLzVIUVBiWmIvJl8vUVVcPz9VKkNGI0R0aCsrb0oiKFwyQ2c9XGVuS2pbQTNOVTJpN0BhaVpGSzVEcU5uUj5lRzlfL0lNK1trXU5bTypDXEYocWNIPFJrLkBubmBQTGZlSCE3KG9xamI2ZjdMcjIiXTtqSmA3My1DKUtDNG5BWytfZSxcMitoMEkhZV4kSFNZQjo4M3VXR2FtZ1EpK2lsc19VPHRRZyY1J3RtcyVOTEgrKHQjUDJRJjdfLE5SLzZMXE0rbW5qRGhIVlMrc0AlMV1hI1xJSmI/OkksOk0lJDBPKDczMnVjXGNSMVZWWyRUUGZqPUEjK3JSPjNTNj5eWFsiclpcVzFxWj9pZScsbz9UaS46RDVAdS8vWE5qXm4+S0ZhYy84RWNcKzpMNmdjSHJmYG5PWCtObVk+UmpESTxhTUA/TDwvNipWPShEUy1COVBALls4Y3FaUVA0blg0PShrXiwrblhNWXMnUlxUQjNOZihiQk43LVVmU11LRWkpNiFUMS5lLT91YmEtcnVdWTU0RDgqbXJxWEUxSnQzWmdWbkxDOTtYUDZyO2k+aTlKUzpYYEBtSy1wYmg0NywhS1tqQmdoIi8mXW4wMiJHYi1GXHFRLjUocydiMmctc2RkRUBlSnAsS1ZqdE5ySkRoNEZAK19GUTFQYFk1PSJaSVg2UGZEVVAyM0JyczFJKzNlSVswZyJTPihlNyNBXEgiNGJAX1VdYyUlXD9fJEU0ZXQlIzNpP2h1UXQtLzA+b1otLGBgV1kmOmNDPS5jRyxfdSlDcUIwN2xxaE4uS3NnaClPJmUndUZWWVREaTtMQFhPX2prNy80IW46ZWVUZlcrX19TOjpUKEQlPFVNRS0uVWtuSVhkOE8jTVpWaiYpTk9JSllDcmZkNWJVcGtbcig1UzU9bkJgMyVoYF5BJyg/WTNYSlgwUXBcQVVhUUMzYkllKlwuaSxJcXUjbHAyUiElYy08Kk1NP2s/VyRYXEs9TTBFPTslPmZYUl8vSj0oOD4rT3FNNlEmWXIvR05NZT87Q1pIa2JGbydaMHFAKEFSUDZSJUZPbV9nSW02NV9PITddZHUoMktWYm5KalZtWEg7QWw5TmZFJDNdXykpcVgyPW5pZz1fMC90WlpLRVUvT25TWlEmdCNHckpQMGhoSzMtUyxrR3BobV9ITSIlaE5kI1s+Nyk0UUtNKV0pNVJCNiFrPlFaOmhaWS9ONFlJRCk9bS9oSzREQE0zTkVvQSRvP01dRmQ8ZCcqZmFEKkxQKlciLUhqQl9wR144OlRUN2dUJitcIXBNdT1oUCJGM1g+YXFtcEE5MUFwUVtQU29OUG9sa29IaWllbVciYCYzPDUrLjAxUDAvSGFrNl5GX29oWFldY2pXSG5DVG8vI0FqOyNLKSUsT2krKixuWkBnakgycz5sN1VrXVRuOFk2TTZJMWoobiUhN19ILj9uJ1hMdCxuNTNbSTozS0xDME4+bXQ5TkU0WzRSSUx1VVEoJEtDIyxWNHUlNydxWWosZnAqL1FaVjI/UiFBJURNUWY+aEZVLi5aUStfLkFnVU1XWDhgN2pqUWUxaW5qR0dMPFI5czVPSFk/ZUlSZGxRK0paN0NAIUhtRmtXXVdMYG91IzhbO3AoLTFERGE6cWpRW0ZDQ3JgRjVBc24zZ0Z0UG8yaFVTNyldNThPKURWM2Q3TyYhQFtwdV80RWs1ViliMS8oVm48b2wlMUdqJHFZSEE4K2w5Y29BMltBYFcqUW89N05iRiZGdCxaa1ctPV5WTEkiTFIhXFpSMy9dIWFOLG1GbEg1Q0BUWEd1V3JdUycmQT0vc01dQFVtKSdAUylGVjJTQjkxJVNCNCdbKWlkcGlqXj9baiwvZGdXN2dTTksnOEJFMyt1a0ZqYW4xa25eSDJnZV9bJHJtVEZvLlE2XVQ8V2EvMl9DUDdrUkw2aFBzVSxRV2lka1AkRmglS1oySUEqbnQ8LE5KSWc4KmNoKytHT100XlZUOW4xWlFDbTRfR1NWWDlIYkw4WGpPYj9pZmNFNEJvUzRzWm5OWXJHUjEkOGslUGtmN1ZyRzRnYyYqSyVvSkRiOjRHcUorSCFZKDtbJyExbGU1TzpRSSInLC1wU10kMz8jXDcrWUo8XU1uXm9RYCI/JWhsW2JbIUpDZCxaOC1aLVN0aWtDMUxvVG8jSWZdNmlocSpUMCdbLD9eLDEvIylRQzU3aklfIjNOXCJEbm1zcj1JLFRTKXNTJWxYQTk2Z2pIcGE7X2QmQS1FQC5NcidqIyNUZ3FUWig9WlFbYEwxKDZDVEc4VlNoNS81TkNFVURPRExNb1ViJTpoJiJYNSM/N09qQl1CZnNXUD4qM0NnP0pMaC8hVDtLRHMoWGRwI2EkOF4lbmEiSk8xQTpSJFRAI1cyNnMrXV9wdWZFdU5VYVIhOjssX15YX2EzVVxocT1LKGNFTz1bdT9BbCRgIVRPJVpCKmQ4ISxUKWMhS1VTJGU+OilzR0ZuYTduaV50Ml5GWU8vYjxcQkByUiJTYi5SMF5vcVYoaTNOT2E1NWVlanJLIkBaLFhMVGU9LWFnWlJsRilLPVg3JUdSKzw7K2pQLSJackk6bzhlWCdPXU1rWGdSQi0tLmwnc2dGYk1hWkU9Y1lPXjUkM2hDK1kqZU9jXDszNmVVSzAkTkM8bEo8Wz9JcTA7Ky1XR05iQyklZCkrdEZcVT9GVW1cKVxVWFVXJzw1cj4jR1ImTUpRZCY7NGZNRTwnUXR1LGBPcy00cF1VVCZAQ1NJOGpwOTw9a2dRbTxvXjpAQm9TOV0vcVBQLSs8bjRAS3BQJTgnKURHLmRnUDc6aCNYOU1WMztvUTBNVmcmZlsvYHFxJSNbcm9OPWxuazUwMEkzKy5MRSxdRGw0ZERLXVxaIk82LTpoNjg2YipbWGBbdE0xTyduY0xEb285U0gmamtXamtfazlPU2BFLXQlQj9qJ0M0YjJNM1JPMmsyUV0lUXVLRiFYOGAzaSpOPm1MYDdqRSZjJURpRE5LLTEtaFY7OHAycFZOV1hwNyRTbyQwWl9YWyE4bVZNKzpyUlxbZVBlKk5rY1ZeaCpcPj1PN0Q8QlwrJycjSm4xSj8pYStUcyYkRE8xP2RDTTckSzw0TFJdRlQtTUduK0hCNjlHNi8uVFNWIlBXQFk8Wm5LZHBTJUR0Mk5abiJyJiI9W0U0ajgmTjtoIkE1ZWtXNSs7cz1XWkdePFAiPE1aIUtuMSMiZz0tXlY8UVInRnUzTGZKViFpXEBwTDk6X2wyaG9mZD1LO1owQSpeYTVQNWpdY2leJ18zcyJxTGk1ZUokaytuJGY4YDRQQVdqWWl0aEhZbVknWG84OVxWZ1onckwxVzRRPl11VnJBZlokI1dpaUUsJ0VXTkpDSDBVRGRiTSc5amQpbUBMP1xmZk88aWU2TFA6QVoodXUwT0FbQkY4Jy5DYG9gJmkqIWxcPm80UVQvTDNROGVjQDNTJDYpSWhzcVFEZyZYLyZuLHNFITkmXm1cZDc9PWI7IT5nLmhNZW5uJz5SbWFhbWluKjZYZSIwJlYsdGRzPj50MCZFVypvQnInKl1fV1IjYkEman4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUyNCAwMDAwMCBuIAowMDAwMDAwNTkyIDAwMDAwIG4gCjAwMDAwMDA4OTMgMDAwMDAgbiAKMDAwMDAwMDk1MiAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzwyMDNmMTRlOTZjMDFiNjE5MGQ2MWM5NjE3YjE1ZjJhMj48MjAzZjE0ZTk2YzAxYjYxOTBkNjFjOTYxN2IxNWYyYTI+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjQzMzQKJSVFT0YK';
+$('#cvb').addEventListener('click',async()=>{try{const d=window.claude&&await claude.use('downloads');if(d){const u=Uint8Array.from(atob(CV),c=>c.charCodeAt(0));await d.save({filename:'Kansab_Mohammed_Nabil_CV.pdf',data:new Blob([u],{type:'application/pdf'})});return}}catch(e){if(e&&e.code==='declined')return}window.open('/_blob/cc6d12436881b78e2f7b8f3626332062','_blank')});
+// scroll-written text
+$$('.sw').forEach(e=>{const t=e.textContent,c=e.dataset.ch;e.setAttribute('aria-label',t);e.innerHTML=(c?[...t]:t.split(' ')).map(w=>`<span class="w" aria-hidden="true">${c?(w===' '?'&nbsp;':w):w+' '}</span>`).join('')});
+function sw(){$$('.sw').forEach(e=>{const r=e.getBoundingClientRect(),ws=e.children,p=rm?1:Math.max(0,Math.min(1,(innerHeight*.88-r.top)/(r.height+innerHeight*.25))),n=Math.round(p*ws.length);for(let i=0;i<ws.length;i++)ws[i].classList.toggle('on',i<n)})}
+// nav, progress, active, back to top
+const nav=$('#nav'),tl=$('#tl'),tp=$('#top');
+function sc(){sw();const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('s',y>30);$('#pb').style.width=(y/h*100)+'%';tp.classList.toggle('show',y>600);
+const r=tl.getBoundingClientRect();tl.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)))}
+addEventListener('scroll',sc,{passive:true});sc();tp.onclick=()=>scrollTo({top:0});
+const links=$$('nav a.l'),so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section').forEach(s=>so.observe(s));
+const bt=$('#bg2'),mn=$('#menu');bt.onclick=()=>{const o=mn.classList.toggle('open');bt.classList.toggle('x',o);bt.setAttribute('aria-expanded',o)};
+links.forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');bt.classList.remove('x')}));
+// form
+$('#f').addEventListener('submit',e=>{e.preventDefault();const n=$('#n'),m=$('#e'),t=$('#m');let ok=1;
+[[n,n.value.trim().length>1,'Please enter your name.'],[m,/^\S+@\S+\.\S+$/.test(m.value),'Please enter a valid email.'],[t,t.value.trim().length>9,'Message should be at least 10 characters.']].forEach(([i,v,msg])=>{i.classList.toggle('bad',!v);i.nextElementSibling.textContent=v?'':msg;if(!v)ok=0});
+if(!ok)return;$('#ok').classList.add('show');location.href=`mailto:pm_kansab@esi.dz?subject=${encodeURIComponent('Portfolio message from '+n.value)}&body=${encodeURIComponent(t.value+'\n\n'+m.value)}`});
+</script></body></html>
