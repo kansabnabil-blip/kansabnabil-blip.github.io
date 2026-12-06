@@ -1,2 +1,2 @@
 # kansabnabil-blip.github.io
-what you to want know about me 
+what you want to know about me 
