@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأستاذ عادل مصباح | أستاذ الرياضيات - التعليم الثانوي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13203f; --ink-2:#3c4a6b; --muted:#6b7794;
+    --paper:#f6f8fc; --card:#ffffff; --line:#e3e8f2;
+    --primary:#2f4bd8; --primary-2:#1f36b0; --primary-soft:#eaeefe;
+    --accent:#f5a524; --accent-soft:#fff4de;
+    --green:#16a37a; --red:#e04848;
+    --board:#0f1d3a; --board-2:#16284f; --chalk:#e9eefb;
+    --radius:16px; --shadow:0 10px 30px rgba(19,32,63,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cairo',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;
+    background-image:
+      linear-gradient(rgba(47,75,216,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(47,75,216,.05) 1px,transparent 1px);
+    background-size:28px 28px;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  .container{width:min(1180px,92%);margin-inline:auto}
+
+  /* ===== Demo ribbon ===== */
+  .demo-ribbon{background:var(--accent);color:#3b2700;text-align:center;font-size:.85rem;font-weight:700;padding:6px 12px}
+
+  /* ===== Header ===== */
+  header{position:sticky;top:0;z-index:50;background:rgba(15,29,58,.92);backdrop-filter:blur(10px);color:#fff}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem}
+  .brand-logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#6a7ff0);display:grid;place-items:center;font-family:'Amiri',serif;font-size:1.5rem;font-style:italic}
+  .nav-links{display:flex;gap:26px;font-weight:600;font-size:.95rem}
+  .nav-links a{opacity:.85;transition:.2s}
+  .nav-links a:hover{opacity:1;color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;padding:10px 18px;font-weight:700;font-size:.95rem;transition:.2s;white-space:nowrap}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-2);transform:translateY(-1px)}
+  .btn-accent{background:var(--accent);color:#2d1d00}
+  .btn-accent:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18)}
+  .btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}
+  .btn-outline:hover{background:var(--primary-soft)}
+  .btn-danger{background:#fff;color:var(--red);border:1.5px solid #f3c4c4}
+  .btn-danger:hover{background:#fdeeee}
+  .btn-sm{padding:7px 12px;font-size:.85rem;border-radius:10px}
+  .menu-toggle{display:none;background:none;border:none;color:#fff;font-size:1.6rem}
+
+  /* ===== Teacher bar ===== */
+  .teacher-bar{display:none;background:var(--green);color:#fff;font-weight:700;font-size:.9rem}
+  .teacher-bar .container{display:flex;align-items:center;justify-content:space-between;padding:8px 0;gap:10px;flex-wrap:wrap}
+  body.is-teacher .teacher-bar{display:block}
+
+  /* ===== Hero (chalkboard) ===== */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 80% -10%,var(--board-2),var(--board));color:var(--chalk);padding:80px 0 110px}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:40px 40px}
+  .hero-curve{position:absolute;inset:auto 0 0 0;width:100%;height:220px;opacity:.35}
+  .formula{position:absolute;font-family:'Amiri',serif;font-style:italic;color:rgba(233,238,251,.18);user-select:none;white-space:nowrap;direction:ltr}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:50px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,165,36,.15);color:var(--accent);border:1px solid rgba(245,165,36,.35);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
+  .hero h1{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.3;margin:18px 0 12px;font-weight:800;color:#fff}
+  .hero h1 span{color:var(--accent)}
+  .hero p.lead{font-size:1.1rem;color:#c3cbe3;max-width:560px}
+  .hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .stats{display:flex;gap:32px;margin-top:40px;flex-wrap:wrap}
+  .stat b{display:block;font-size:1.8rem;color:#fff;font-weight:800;line-height:1.2}
+  .stat span{color:#aab4d1;font-size:.9rem}
+  .portrait-wrap{position:relative;display:grid;place-items:center}
+  .orbit{position:absolute;width:340px;height:340px;border:1.5px dashed rgba(233,238,251,.2);border-radius:50%;animation:spin 40s linear infinite}
+  .orbit span{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--board-2);border:1px solid rgba(233,238,251,.25);display:grid;place-items:center;font-family:'Amiri',serif;font-size:1.4rem;color:var(--accent);animation:spin 40s linear infinite reverse}
+  .orbit span:nth-child(1){top:-23px;left:calc(50% - 23px)}
+  .orbit span:nth-child(2){bottom:-23px;left:calc(50% - 23px)}
+  .orbit span:nth-child(3){left:-23px;top:calc(50% - 23px)}
+  .orbit span:nth-child(4){right:-23px;top:calc(50% - 23px)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .portrait{width:260px;height:260px;border-radius:50%;background:linear-gradient(145deg,#2a3f78,#1a2b55);border:6px solid rgba(255,255,255,.12);display:grid;place-items:center;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+  .portrait .initials{font-size:4rem;font-weight:800;color:#fff;line-height:1}
+  .portrait small{display:block;color:#9fb0dc;font-size:.8rem;margin-top:8px}
+
+  /* ===== Sections ===== */
+  section{padding:80px 0}
+  .section-head{text-align:center;margin-bottom:44px}
+  .section-head .kicker{color:var(--primary);font-weight:800;font-size:.9rem;letter-spacing:.5px}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-top:4px}
+  .section-head p{color:var(--muted);max-width:620px;margin:8px auto 0}
+
+  /* Levels */
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .level-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.25s}
+  .level-card:hover{transform:translateY(-4px);border-color:#c9d3f5}
+  .level-card .num{position:absolute;left:18px;top:6px;font-family:'Amiri',serif;font-size:5rem;color:var(--primary-soft);font-weight:700;line-height:1}
+  .level-card h3{font-size:1.25rem;font-weight:800;position:relative}
+  .level-card .sub{color:var(--muted);font-size:.9rem;margin-bottom:16px;position:relative}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+  .chip{background:var(--primary-soft);color:var(--primary-2);border:1px solid transparent;border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:700;transition:.2s}
+  .chip:hover{border-color:var(--primary);background:#fff}
+  .level-card.bac{background:linear-gradient(160deg,#fff,var(--accent-soft))}
+  .level-card.bac .num{color:#ffe7b8}
+  .bac-tag{display:inline-block;background:var(--accent);color:#2d1d00;font-size:.75rem;font-weight:800;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+
+  /* Resources */
+  #resources{background:linear-gradient(180deg,transparent,rgba(47,75,216,.04))}
+  .upload-panel{display:none;background:#e9f8f2;border:1.5px dashed var(--green);border-radius:var(--radius);padding:18px 22px;margin-bottom:22px;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  body.is-teacher .upload-panel{display:flex}
+  .upload-panel b{color:#0d6e52}
+  .filters{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:.82rem;font-weight:700;color:var(--ink-2)}
+  .input,select{font-family:inherit;font-size:.95rem;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink);outline:none;transition:.2s;width:100%}
+  .input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+  .tab{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.9rem;color:var(--ink-2);transition:.2s}
+  .tab:hover{border-color:var(--primary)}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tab .count{opacity:.6;font-size:.8rem;margin-inline-start:4px}
+  .results-info{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .res{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px;transition:.25s;position:relative}
+  .res:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .res-top{display:flex;gap:14px;align-items:flex-start}
+  .res-icon{flex:none;width:48px;height:56px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.75rem;color:#fff;position:relative}
+  .res-icon::after{content:"PDF";position:absolute;bottom:5px;font-size:.6rem;opacity:.85}
+  .res-icon i{font-style:normal;font-size:1.3rem;margin-top:-10px;font-family:'Amiri',serif}
+  .t-summary{background:linear-gradient(160deg,#4f6cf0,#2f4bd8)}
+  .t-exam{background:linear-gradient(160deg,#f07a5a,#e04848)}
+  .t-test{background:linear-gradient(160deg,#a66cf0,#7a45d8)}
+  .t-bac{background:linear-gradient(160deg,#f5b94a,#e08f0b)}
+  .t-series{background:linear-gradient(160deg,#2fc49a,#16a37a)}
+  .res h4{font-size:1.02rem;font-weight:800;line-height:1.5}
+  .res .type{font-size:.78rem;font-weight:800;color:var(--muted)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px}
+  .meta span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:2px 9px;font-size:.78rem;font-weight:600;color:var(--ink-2)}
+  .res-foot{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+  .res-foot small{color:var(--muted);font-size:.8rem}
+  .res-actions{display:flex;gap:6px}
+  .res-actions .btn{flex:1}
+  .res .btn-danger{display:none}
+  body.is-teacher .res .btn-danger{display:inline-flex}
+  .new-badge{position:absolute;top:14px;left:14px;background:var(--green);color:#fff;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px}
+  .empty{text-align:center;padding:50px 20px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+  .empty .big{font-family:'Amiri',serif;font-size:3rem;color:var(--primary)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .about-text h2{font-size:2rem;font-weight:800;margin-bottom:12px}
+  .about-text p{color:var(--ink-2);margin-bottom:12px}
+  .features{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .feature .ic{width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-family:'Amiri',serif;font-size:1.5rem;margin-bottom:10px}
+  .feature h4{font-weight:800;margin-bottom:4px}
+  .feature p{color:var(--muted);font-size:.9rem}
+  .quote{margin-top:20px;padding:18px 22px;border-right:4px solid var(--accent);background:var(--accent-soft);border-radius:12px;font-weight:600;color:#5a3d00}
+
+  /* Contact */
+  .contact{background:var(--board);color:var(--chalk);position:relative;overflow:hidden}
+  .contact .section-head h2{color:#fff}
+  .contact .section-head p{color:#aab4d1}
+  .contact .section-head .kicker{color:var(--accent)}
+  .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+  .contact-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px;text-align:center;transition:.25s}
+  .contact-card:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+  .contact-card .ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-size:1.4rem;font-weight:800}
+  .contact-card h4{color:#fff;font-weight:800}
+  .contact-card p{color:#aab4d1;font-size:.9rem;direction:ltr}
+  .placeholder{color:var(--accent)!important;font-size:.8rem!important;direction:rtl!important}
+
+  footer{background:#0a1530;color:#8f9bbd;text-align:center;padding:24px 0;font-size:.9rem}
+  footer b{color:#fff}
+
+  /* Modal */
+  .modal-bg{position:fixed;inset:0;background:rgba(10,21,48,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal-bg.open{display:flex}
+  .modal{background:#fff;border-radius:20px;width:min(440px,100%);padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:pop .25s ease}
+  @keyframes pop{from{transform:scale(.95);opacity:0}}
+  .modal h3{font-size:1.4rem;font-weight:800;margin-bottom:4px}
+  .modal .hint{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+  .modal form{display:flex;flex-direction:column;gap:14px}
+  .modal .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .modal-actions{display:flex;gap:10px;margin-top:6px}
+  .modal-actions .btn{flex:1}
+  .demo-note{background:var(--accent-soft);color:#6b4a00;border-radius:10px;padding:8px 12px;font-size:.82rem;font-weight:600}
+  .dropzone{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:.9rem;cursor:pointer;transition:.2s}
+  .dropzone:hover{border-color:var(--primary);background:var(--primary-soft)}
+  .dropzone b{color:var(--primary)}
+
+  /* Toast */
+  .toast{visibility:hidden;opacity:0;position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;z-index:200;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90%;text-align:center}
+  .toast.show{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* Responsive */
+  @media (max-width:960px){
+    .hero-grid,.about-grid{grid-template-columns:1fr}
+    .portrait-wrap{order:-1;margin-bottom:20px}
+    .levels{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr 1fr}
+    .filters{grid-template-columns:1fr 1fr}
+    .filters .field:first-child{grid-column:1/-1}
+  }
+  @media (max-width:760px){
+    .nav-links{display:none;position:absolute;top:68px;right:0;left:0;background:var(--board);flex-direction:column;padding:18px 6%;gap:14px}
+    .nav-links.open{display:flex}
+    .menu-toggle{display:block}
+    .nav .btn-ghost .txt{display:none}
+    .hero{padding:50px 0 90px;text-align:center}
+    .hero p.lead{margin-inline:auto}
+    .hero-actions,.stats{justify-content:center}
+    .orbit{width:260px;height:260px}
+    .portrait{width:200px;height:200px}
+    .features{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .filters{grid-template-columns:1fr}
+    section{padding:60px 0}
+  }
+  @media (prefers-reduced-motion:reduce){.orbit,.orbit span{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="demo-ribbon">⚠️ نسخة تجريبية للعرض فقط — التصميم والواجهة (بدون قاعدة بيانات)</div>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="brand"><div class="brand-logo">π</div><span>الأستاذ عادل مصباح</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">الرئيسية</a>
+      <a href="#levels">المستويات</a>
+      <a href="#resources">الدروس والامتحانات</a>
+      <a href="#about">عن الأستاذ</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn btn-ghost btn-sm" id="loginBtn">🔒 <span class="txt">دخول الأستاذ</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="teacher-bar">
+  <div class="container">
+    <span>✅ أنت متصل بصفتك <u>الأستاذ</u> — يمكنك رفع وحذف الملفات</span>
+    <button class="btn btn-sm" style="background:#fff;color:var(--green)" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="formula" style="top:12%;right:4%;font-size:2rem">f'(x) = lim<sub>h→0</sub> (f(x+h) − f(x)) / h</div>
+  <div class="formula" style="top:70%;right:38%;font-size:1.8rem">∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)</div>
+  <div class="formula" style="top:30%;left:3%;font-size:2.2rem">e<sup>iπ</sup> + 1 = 0</div>
+  <div class="formula" style="top:82%;left:6%;font-size:1.7rem">u<sub>n</sub> = u<sub>0</sub> + n·r</div>
+  <div class="formula" style="top:5%;left:35%;font-size:1.6rem">Δ = b² − 4ac</div>
+  <div class="formula" style="top:55%;left:28%;font-size:1.5rem">ln(ab) = ln a + ln b</div>
+  <svg class="hero-curve" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,110 C100,20 200,20 300,110 S500,200 600,110 S800,20 900,110 S1100,200 1200,110" fill="none" stroke="#f5a524" stroke-width="2.5"/>
+    <path d="M0,180 Q600,-60 1200,180" fill="none" stroke="#6a7ff0" stroke-width="2" stroke-dasharray="6 8"/>
+  </svg>
+
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">∑ أستاذ الرياضيات — التعليم الثانوي</span>
+      <h1>تعلّم الرياضيات <span>بخطوات واضحة</span><br>نحو النجاح في البكالوريا</h1>
+      <p class="lead">ملخصات الدروس، الفروض والاختبارات، ومواضيع البكالوريا لجميع شعب التعليم الثانوي — متاحة للقراءة والتحميل مجاناً.</p>
+      <div class="hero-actions">
+        <a href="#resources" class="btn btn-accent">📚 تصفح الدروس والامتحانات</a>
+        <a href="#contact" class="btn btn-ghost">📞 تواصل مع الأستاذ</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statFiles">0</b><span>ملف متاح</span></div>
+        <div class="stat"><b>3</b><span>مستويات</span></div>
+        <div class="stat"><b>8</b><span>شعب</span></div>
+      </div>
+    </div>
+    <div class="portrait-wrap">
+      <div class="orbit"><span>π</span><span>∞</span><span>√</span><span>∑</span></div>
+      <div class="portrait"><div><div class="initials">ع.م</div><small>صورة الأستاذ</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEVELS ===== -->
+<section id="levels">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">المستويات والشعب</div>
+      <h2>اختر مستواك وشعبتك</h2>
+      <p>اضغط على شعبتك لعرض الملفات الخاصة بها مباشرة</p>
+    </div>
+    <div class="levels" id="levelsGrid"></div>
+  </div>
+</section>
+
+<!-- ===== RESOURCES ===== -->
+<section id="resources">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">المكتبة</div>
+      <h2>الدروس والامتحانات</h2>
+      <p>اقرأ مباشرة على الموقع أو حمّل الملف على جهازك</p>
+    </div>
+
+    <div class="upload-panel">
+      <div><b>📤 لوحة الأستاذ</b><br><small>أضف ملخصاً أو امتحاناً جديداً ليظهر فوراً للتلاميذ</small></div>
+      <button class="btn btn-primary" id="openUpload">+ رفع ملف جديد</button>
+    </div>
+
+    <div class="filters">
+      <div class="field"><label>🔍 بحث</label><input class="input" id="search" placeholder="ابحث عن درس أو موضوع... مثلاً: الدالة الأسية"></div>
+      <div class="field"><label>المستوى</label><select id="fLevel"></select></div>
+      <div class="field"><label>الشعبة</label><select id="fBranch"></select></div>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="results-info" id="resultsInfo"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <div class="section-head" style="text-align:right;margin-bottom:10px"><div class="kicker">عن الأستاذ</div></div>
+      <h2>الأستاذ عادل مصباح</h2>
+      <p>أستاذ مادة الرياضيات في التعليم الثانوي بالجزائر. <span style="color:var(--accent);font-weight:700">[نبذة قصيرة عن الأستاذ — سنوات الخبرة، المؤسسة، الولاية]</span></p>
+      <p>هدف هذا الموقع هو توفير مكان واحد منظم يجد فيه التلميذ كل ما يحتاجه: ملخصات الدروس، سلاسل التمارين، الفروض والاختبارات ومواضيع البكالوريا مع الحلول.</p>
+      <div class="quote">« الرياضيات ليست حفظاً، بل فهمٌ وتدرّب »</div>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="ic">∑</div><h4>ملخصات مركّزة</h4><p>كل درس في صفحات قليلة واضحة.</p></div>
+      <div class="feature"><div class="ic">✎</div><h4>فروض واختبارات</h4><p>نماذج الفصول الثلاثة مع الحلول.</p></div>
+      <div class="feature"><div class="ic">★</div><h4>تحضير البكالوريا</h4><p>مواضيع السنوات السابقة لكل الشعب.</p></div>
+      <div class="feature"><div class="ic">⬇</div><h4>تحميل مجاني</h4><p>بدون حساب وبدون تسجيل.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">تواصل</div>
+      <h2>تواصل مع الأستاذ</h2>
+      <p>للاستفسار عن الدروس أو الدروس الخصوصية</p>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card" href="#" onclick="return demoLink(event)">
+        <div class="ic" style="background:#16a37a33;color:#2fe0a8">☎</div>
+        <h4>الهاتف</h4><p class="placeholder">[رقم الهاتف]</p>
+      </a>
+      <a class="contact-card" href="#" onclick="return demoLink(event)">
+        <div class="ic" style="background:#1877f233;color:#5aa2ff">f</div>
+        <h4>فيسبوك</h4><p class="placeholder">[رابط صفحة الفيسبوك]</p>
+      </a>
+      <a class="contact-card" href="#" onclick="return demoLink(event)">
+        <div class="ic" style="background:#e1306c33;color:#ff6fa0">◎</div>
+        <h4>إنستغرام</h4><p class="placeholder">[رابط حساب الإنستغرام]</p>
+      </a>
+      <a class="contact-card" href="#" onclick="return demoLink(event)">
+        <div class="ic" style="background:#f5a52433;color:#f5a524">📍</div>
+        <h4>العنوان</h4><p class="placeholder">[الولاية / المؤسسة]</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© <span id="year"></span> <b>الأستاذ عادل مصباح</b> — أستاذ الرياضيات · جميع الحقوق محفوظة</div>
+</footer>
+
+<!-- Login modal -->
+<div class="modal-bg" id="loginModal">
+  <div class="modal">
+    <h3>🔒 دخول الأستاذ</h3>
+    <p class="hint">هذه الصفحة مخصصة للأستاذ فقط. التلاميذ لا يحتاجون إلى حساب.</p>
+    <form id="loginForm">
+      <div class="field"><label>البريد الإلكتروني</label><input class="input" type="email" required placeholder="teacher@example.com" dir="ltr"></div>
+      <div class="field"><label>كلمة المرور</label><input class="input" type="password" required placeholder="••••••••" dir="ltr"></div>
+      <div class="demo-note">نسخة تجريبية: أدخل أي بريد وكلمة مرور للدخول</div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary">دخول</button>
+        <button type="button" class="btn btn-outline" data-close>إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Upload modal -->
+<div class="modal-bg" id="uploadModal">
+  <div class="modal">
+    <h3>📤 رفع ملف جديد</h3>
+    <p class="hint">سيظهر الملف للتلاميذ مباشرة بعد الرفع.</p>
+    <form id="uploadForm">
+      <div class="field"><label>عنوان الملف</label><input class="input" id="uTitle" required placeholder="مثلاً: ملخص درس الأعداد المركبة"></div>
+      <div class="row">
+        <div class="field"><label>المستوى</label><select id="uLevel"></select></div>
+        <div class="field"><label>الشعبة</label><select id="uBranch"></select></div>
+      </div>
+      <div class="field"><label>النوع</label><select id="uType"></select></div>
+      <label class="dropzone" for="uFile">📄 <b>اختر ملف PDF</b> أو اسحبه هنا<br><small id="uFileName">لم يتم اختيار أي ملف</small></label>
+      <input type="file" id="uFile" accept="application/pdf" hidden>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary">رفع الملف</button>
+        <button type="button" class="btn btn-outline" data-close>إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========= Data ========= */
+const LEVELS = {
+  "1": { name:"السنة الأولى ثانوي", short:"1 ثانوي", sub:"الجذوع المشتركة",
+         branches:["جذع مشترك علوم وتكنولوجيا","جذع مشترك آداب"] },
+  "2": { name:"السنة الثانية ثانوي", short:"2 ثانوي", sub:"الشعب",
+         branches:["علوم تجريبية","رياضيات","تقني رياضي","تسيير واقتصاد","آداب وفلسفة","لغات أجنبية"] },
+  "3": { name:"السنة الثالثة ثانوي", short:"3 ثانوي", sub:"الشعب — قسم البكالوريا", bac:true,
+         branches:["علوم تجريبية","رياضيات","تقني رياضي","تسيير واقتصاد","آداب وفلسفة","لغات أجنبية"] }
+};
+const TYPES = {
+  summary:{ name:"ملخص درس", plural:"ملخصات", cls:"t-summary", sym:"∑" },
+  series: { name:"سلسلة تمارين", plural:"سلاسل تمارين", cls:"t-series", sym:"✎" },
+  test:   { name:"فرض محروس", plural:"فروض", cls:"t-test", sym:"f" },
+  exam:   { name:"اختبار فصلي", plural:"اختبارات", cls:"t-exam", sym:"∫" },
+  bac:    { name:"موضوع بكالوريا", plural:"بكالوريا", cls:"t-bac", sym:"★" }
+};
+
+let resources = [
+  {id:1, title:"ملخص درس الدوال المرجعية", level:"1", branch:"جذع مشترك علوم وتكنولوجيا", type:"summary", date:"2026-10-02", size:"1.2 MB"},
+  {id:2, title:"سلسلة تمارين: المعادلات والمتراجحات", level:"1", branch:"جذع مشترك علوم وتكنولوجيا", type:"series", date:"2026-10-10", size:"0.8 MB"},
+  {id:3, title:"الفرض الأول للفصل الأول + الحل", level:"1", branch:"جذع مشترك آداب", type:"test", date:"2026-10-25", size:"0.6 MB"},
+  {id:4, title:"ملخص درس الاشتقاقية", level:"2", branch:"علوم تجريبية", type:"summary", date:"2026-10-05", size:"1.5 MB"},
+  {id:5, title:"ملخص درس المتتاليات العددية", level:"2", branch:"رياضيات", type:"summary", date:"2026-11-03", size:"1.1 MB"},
+  {id:6, title:"اختبار الفصل الأول في الرياضيات", level:"2", branch:"تقني رياضي", type:"exam", date:"2026-12-01", size:"0.9 MB"},
+  {id:7, title:"سلسلة تمارين: الجداء السلمي", level:"2", branch:"رياضيات", type:"series", date:"2026-11-15", size:"0.7 MB"},
+  {id:8, title:"ملخص درس الدالة الأسية", level:"3", branch:"علوم تجريبية", type:"summary", date:"2026-11-20", size:"1.8 MB"},
+  {id:9, title:"ملخص درس الأعداد المركبة", level:"3", branch:"رياضيات", type:"summary", date:"2026-11-28", size:"2.1 MB"},
+  {id:10, title:"موضوع بكالوريا 2025 مع الحل المفصل", level:"3", branch:"علوم تجريبية", type:"bac", date:"2026-09-15", size:"2.4 MB"},
+  {id:11, title:"موضوع بكالوريا 2025 مع الحل المفصل", level:"3", branch:"رياضيات", type:"bac", date:"2026-09-15", size:"2.6 MB"},
+  {id:12, title:"الفرض الأول: النهايات والاستمرارية", level:"3", branch:"تقني رياضي", type:"test", date:"2026-10-30", size:"0.7 MB"},
+  {id:13, title:"اختبار الفصل الأول + التصحيح", level:"3", branch:"تسيير واقتصاد", type:"exam", date:"2026-12-03", size:"1.0 MB"},
+  {id:14, title:"ملخص درس الدالة اللوغاريتمية", level:"3", branch:"آداب وفلسفة", type:"summary", date:"2026-12-05", size:"1.3 MB"}
+];
+
+const state = { q:"", level:"", branch:"", type:"" };
+const $ = s => document.querySelector(s);
+
+/* ========= Levels cards ========= */
+function renderLevels(){
+  $("#levelsGrid").innerHTML = Object.entries(LEVELS).map(([k,l]) => `
+    <div class="level-card ${l.bac?'bac':''}">
+      <div class="num">${k}</div>
+      <h3>${l.name}${l.bac?'<span class="bac-tag">BAC</span>':''}</h3>
+      <div class="sub">${l.sub}</div>
+      <div class="chips">${l.branches.map(b=>`<button class="chip" data-level="${k}" data-branch="${b}">${b}</button>`).join("")}</div>
+    </div>`).join("");
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+    state.level = c.dataset.level; fillBranches(); state.branch = c.dataset.branch;
+    $("#fLevel").value = state.level; $("#fBranch").value = state.branch;
+    render(); $("#resources").scrollIntoView({behavior:"smooth"});
+  });
+}
+
+/* ========= Filters ========= */
+function fillLevelSelect(sel, withAll){
+  sel.innerHTML = (withAll?'<option value="">كل المستويات</option>':'') +
+    Object.entries(LEVELS).map(([k,l])=>`<option value="${k}">${l.name}</option>`).join("");
+}
+function branchOptions(level, withAll){
+  const list = level ? LEVELS[level].branches : [...new Set(Object.values(LEVELS).flatMap(l=>l.branches))];
+  return (withAll?'<option value="">كل الشعب</option>':'') + list.map(b=>`<option>${b}</option>`).join("");
+}
+function fillBranches(){ $("#fBranch").innerHTML = branchOptions(state.level, true); state.branch = ""; }
+
+function renderTabs(base){
+  const all = [["","الكل",base.length], ...Object.entries(TYPES).map(([k,t])=>[k,t.plural,base.filter(r=>r.type===k).length])];
+  $("#tabs").innerHTML = all.map(([k,n,c])=>`<button class="tab ${state.type===k?'active':''}" data-type="${k}">${n}<span class="count">(${c})</span></button>`).join("");
+  document.querySelectorAll(".tab").forEach(t => t.onclick = () => { state.type = t.dataset.type; render(); });
+}
+
+/* ========= Resources grid ========= */
+function fmtDate(d){ return new Date(d).toLocaleDateString("ar-DZ",{year:"numeric",month:"long",day:"numeric"}); }
+
+function render(){
+  const q = state.q.trim();
+  const base = resources.filter(r =>
+    (!state.level || r.level===state.level) &&
+    (!state.branch || r.branch===state.branch) &&
+    (!q || r.title.includes(q) || r.branch.includes(q)));
+  renderTabs(base);
+  const list = base.filter(r => !state.type || r.type===state.type).sort((a,b)=>b.date.localeCompare(a.date));
+
+  $("#resultsInfo").textContent = `${list.length} ملف` + (state.level?` · ${LEVELS[state.level].name}`:"") + (state.branch?` · ${state.branch}`:"");
+  $("#statFiles").textContent = resources.length;
+
+  if(!list.length){
+    $("#grid").innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="big">∅</div>لا توجد ملفات مطابقة لبحثك حالياً</div>`;
+    return;
+  }
+  $("#grid").innerHTML = list.map(r => {
+    const t = TYPES[r.type];
+    return `<article class="res">
+      ${r.isNew?'<span class="new-badge">جديد</span>':''}
+      <div class="res-top">
+        <div class="res-icon ${t.cls}"><i>${t.sym}</i></div>
+        <div><div class="type">${t.name}</div><h4>${r.title}</h4></div>
+      </div>
+      <div class="meta"><span>${LEVELS[r.level].short}</span><span>${r.branch}</span></div>
+      <div class="res-foot">
+        <small>${fmtDate(r.date)} · ${r.size}</small>
+        <div class="res-actions">
+          <button class="btn btn-danger btn-sm" onclick="removeRes(${r.id})">حذف</button>
+          <button class="btn btn-outline btn-sm" onclick="demoAction('قراءة')">👁 قراءة</button>
+          <button class="btn btn-primary btn-sm" onclick="demoAction('تحميل')">⬇ تحميل</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+/* ========= Actions ========= */
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2600); }
+function demoAction(a){ toast(`نسخة تجريبية: زر «${a}» سيفتح ملف PDF الحقيقي بعد ربط الموقع`); }
+function demoLink(e){ e.preventDefault(); toast("سيتم إضافة معلومات التواصل الحقيقية للأستاذ"); return false; }
+function removeRes(id){
+  if(!document.body.classList.contains("is-teacher")) return;
+  if(!confirm("هل تريد حذف هذا الملف؟")) return;
+  resources = resources.filter(r=>r.id!==id); render(); toast("تم حذف الملف 🗑");
+}
+
+function openModal(id){ $(id).classList.add("open"); }
+function closeModals(){ document.querySelectorAll(".modal-bg").forEach(m=>m.classList.remove("open")); }
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModals);
+document.querySelectorAll(".modal-bg").forEach(m=>m.onclick=e=>{ if(e.target===m) closeModals(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModals(); });
+
+$("#loginBtn").onclick = () => document.body.classList.contains("is-teacher") ? $("#resources").scrollIntoView({behavior:"smooth"}) : openModal("#loginModal");
+$("#loginForm").onsubmit = e => {
+  e.preventDefault(); document.body.classList.add("is-teacher"); closeModals();
+  $("#loginBtn").innerHTML = '👨‍🏫 <span class="txt">لوحة الأستاذ</span>';
+  toast("مرحباً أستاذ عادل 👋 يمكنك الآن رفع الملفات"); $("#resources").scrollIntoView({behavior:"smooth"});
+};
+$("#logoutBtn").onclick = () => {
+  document.body.classList.remove("is-teacher");
+  $("#loginBtn").innerHTML = '🔒 <span class="txt">دخول الأستاذ</span>'; toast("تم تسجيل الخروج — أنت الآن تشاهد الموقع كتلميذ");
+};
+
+/* Upload */
+fillLevelSelect($("#uLevel"), false);
+const syncUBranch = () => $("#uBranch").innerHTML = branchOptions($("#uLevel").value, false);
+$("#uLevel").onchange = syncUBranch; syncUBranch();
+$("#uType").innerHTML = Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join("");
+$("#uFile").onchange = e => $("#uFileName").textContent = e.target.files[0]?.name || "لم يتم اختيار أي ملف";
+$("#openUpload").onclick = () => openModal("#uploadModal");
+$("#uploadForm").onsubmit = e => {
+  e.preventDefault();
+  const f = $("#uFile").files[0];
+  resources.push({ id:Date.now(), title:$("#uTitle").value.trim(), level:$("#uLevel").value, branch:$("#uBranch").value,
+    type:$("#uType").value, date:new Date().toISOString().slice(0,10), size: f ? (f.size/1048576).toFixed(1)+" MB" : "—", isNew:true });
+  e.target.reset(); syncUBranch(); $("#uFileName").textContent="لم يتم اختيار أي ملف";
+  closeModals(); state.level=state.branch=state.type=state.q=""; $("#search").value=""; $("#fLevel").value=""; fillBranches();
+  render(); toast("تم رفع الملف بنجاح ✅");
+};
+
+/* Filters wiring */
+fillLevelSelect($("#fLevel"), true); fillBranches();
+$("#fLevel").onchange = e => { state.level = e.target.value; fillBranches(); render(); };
+$("#fBranch").onchange = e => { state.branch = e.target.value; render(); };
+$("#search").oninput = e => { state.q = e.target.value; render(); };
+
+/* Mobile menu */
+$("#menuToggle").onclick = () => $("#navLinks").classList.toggle("open");
+document.querySelectorAll("#navLinks a").forEach(a=>a.onclick=()=>$("#navLinks").classList.remove("open"));
+
+$("#year").textContent = new Date().getFullYear();
+renderLevels(); render();
+</script>
+</body>
+</html>
