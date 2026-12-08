@@ -1,0 +1,15 @@
+# Only needed if you deploy with the Wrangler command line.
+# With the Cloudflare dashboard you can ignore this file (see SETUP.md).
+name = "nabil-math-files"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "nabil-math-files"
+
+[vars]
+SUPABASE_URL = "https://YOUR-PROJECT.supabase.co"
+SUPABASE_ANON_KEY = "YOUR-ANON-OR-PUBLISHABLE-KEY"
+ALLOWED_ORIGINS = "https://kansabnabil-blip.github.io"
+MAX_UPLOAD_MB = "50"

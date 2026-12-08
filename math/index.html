@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة الرياضيات | نبيل كنساب</title>
+<meta name="description" content="ملخصات الدروس، سلاسل التمارين، الفروض والاختبارات ومواضيع البكالوريا في الرياضيات لجميع شعب التعليم الثانوي — قراءة وتحميل مجاني.">
+<link rel="icon" href="../assets/logo/nk-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&family=Crimson+Pro:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Apply the saved (or system) theme before the page paints.
+  (function(){ var t = localStorage.getItem("ml-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", t); })();
+</script>
+</head>
+<body>
+
+<div class="demo-bar" id="demoBar" hidden>
+  وضع العرض التجريبي — الموقع غير مربوط بعد بـ Supabase و Cloudflare. الملفات أمثلة، وأي كلمة مرور تعمل لدخول المشرف.
+</div>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="../assets/logo/nk-mark.svg" alt="" class="brand-mark" id="brandMark">
+      <span class="brand-text"><b id="brandName">نبيل كنساب</b><small id="brandTag">مكتبة رياضيات التعليم الثانوي</small></span>
+    </a>
+    <nav class="links" id="links">
+      <a href="#library">المكتبة</a>
+      <a href="#about">من أنا</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" title="الوضع الليلي / النهاري" aria-label="تغيير المظهر">☾</button>
+      <button class="btn btn-outline btn-sm" id="loginBtn"><span aria-hidden="true">⚿</span> <span class="lbl">دخول المشرف</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="kicker"><i>◇</i> مكتبة رياضيات التعليم الثانوي — مجانية</span>
+      <h1>كل ما تحتاجه في الرياضيات<br><span class="hl">في مكان واحد<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 4, 140 4, 297 10"/></svg></span></h1>
+      <p class="lead">ملخصات الدروس، سلاسل التمارين، الفروض والاختبارات ومواضيع البكالوريا — لكل المستويات والشعب. اقرأ على الموقع أو حمّل الملف بضغطة واحدة، بدون حساب.</p>
+
+      <form class="hero-search" id="heroSearch" role="search">
+        <span class="s-ico" aria-hidden="true">⌕</span>
+        <input id="heroQ" type="search" placeholder="ابحث عن درس، تمرين أو موضوع بكالوريا…" aria-label="بحث">
+        <button class="btn btn-solid">بحث</button>
+      </form>
+      <div class="quick" id="quick"></div>
+
+      <div class="stats">
+        <div><b id="sDocs">0</b><span>ملف</span></div>
+        <div><b id="sBac">0</b><span>موضوع بكالوريا</span></div>
+        <div><b>3</b><span>مستويات</span></div>
+        <div><b>8</b><span>شعب</span></div>
+      </div>
+    </div>
+
+    <figure class="construction" aria-label="إنشاء هندسي للدائرة المحيطة بمثلث">
+      <svg id="geo" viewBox="0 0 420 420"></svg>
+      <figcaption>
+        <span class="f">∠BOC = 2·∠BAC</span>
+        <small>الدائرة المحيطة بالمثلث <b dir="ltr">ABC</b> — مركزها <b>O</b> نقطة تقاطع المحاور</small>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= ADMIN PANEL ================= -->
+<section class="admin" id="admin" hidden>
+  <div class="wrap">
+    <div class="admin-card">
+      <div class="admin-head">
+        <div>
+          <h2>لوحة المشرف</h2>
+          <p id="adminHello">مرحباً — يمكنك رفع ملفات جديدة أو حذفها.</p>
+        </div>
+        <div class="quota">
+          <div class="quota-txt"><span>المساحة المستعملة</span><b id="quotaTxt">0 MB</b></div>
+          <div class="quota-bar"><i id="quotaBar"></i></div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="logoutBtn">تسجيل الخروج</button>
+      </div>
+
+      <form class="upload" id="uploadForm">
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+          <span class="drop-ico">⤒</span>
+          <b id="dropTitle">اسحب ملف PDF إلى هنا</b>
+          <small id="dropSub">أو اضغط لاختيار ملف — الحد الأقصى <span id="maxMb">50</span> MB</small>
+        </label>
+        <div class="upload-fields">
+          <div class="field full"><label for="uTitle">عنوان الملف</label><input class="input" id="uTitle" required minlength="3" maxlength="200" placeholder="مثلاً: ملخص درس الأعداد المركبة"></div>
+          <div class="field"><label for="uLevel">المستوى</label><select class="input" id="uLevel"></select></div>
+          <div class="field"><label for="uBranch">الشعبة</label><select class="input" id="uBranch"></select></div>
+          <div class="field"><label for="uType">النوع</label><select class="input" id="uType"></select></div>
+          <div class="field submit"><button class="btn btn-solid" id="uBtn">رفع الملف</button></div>
+          <div class="progress full" id="progress" hidden><i id="progressBar"></i><span id="progressTxt">0%</span></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIBRARY ================= -->
+<section class="library" id="library">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker"><i>◇</i> المكتبة</span>
+      <h2>اختر مستواك على محور الأعداد</h2>
+      <p>ثم اختر شعبتك ونوع الملف</p>
+    </div>
+
+    <div class="numline" id="numline" role="tablist" aria-label="المستوى"></div>
+    <div class="branches" id="branches"></div>
+
+    <div class="toolbar">
+      <div class="types" id="types"></div>
+      <div class="tool-right">
+        <input class="input search-sm" id="q" type="search" placeholder="بحث…" aria-label="بحث في المكتبة">
+        <select class="input" id="sort" aria-label="الترتيب">
+          <option value="new">الأحدث أولاً</option>
+          <option value="old">الأقدم أولاً</option>
+          <option value="az">حسب العنوان</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="count" id="count"></p>
+    <div class="docs" id="docs" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo">
+      <img id="avatar" src="../assets/logo/nk-mark.svg" alt="">
+      <span class="orbit o1">π</span><span class="orbit o2">√</span><span class="orbit o3">∞</span>
+    </div>
+    <div>
+      <span class="kicker"><i>◇</i> من أنا</span>
+      <h2 id="ownerName">كنساب محمد نبيل</h2>
+      <div id="bio" class="bio"></div>
+      <ul class="promise">
+        <li><b>∑</b>ملخصات واضحة ومركّزة</li>
+        <li><b>✎</b>تمارين مع الحلول</li>
+        <li><b>★</b>مواضيع البكالوريا لكل الشعب</li>
+        <li><b>⤓</b>تحميل مجاني بدون حساب</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker"><i>◇</i> تواصل</span>
+      <h2>لديك سؤال أو اقتراح؟</h2>
+    </div>
+    <div class="contacts" id="contacts"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span id="year"></span> <b id="footName">نبيل كنساب</b> — مكتبة الرياضيات</span>
+    <span class="mode" id="modeBadge"></span>
+  </div>
+</footer>
+
+<!-- Login -->
+<div class="modal" id="loginModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <h3 id="loginTitle">دخول المشرف</h3>
+    <p class="muted">هذه الصفحة للمشرف فقط. التلاميذ لا يحتاجون إلى حساب.</p>
+    <form id="loginForm">
+      <div class="field"><label for="lEmail">البريد الإلكتروني</label><input class="input" id="lEmail" type="email" required dir="ltr" autocomplete="username"></div>
+      <div class="field"><label for="lPass">كلمة المرور</label><input class="input" id="lPass" type="password" required dir="ltr" autocomplete="current-password"></div>
+      <p class="form-err" id="loginErr" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-solid" id="loginSubmit">دخول</button>
+        <button type="button" class="btn btn-outline" data-close>إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script defer src="config.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>
