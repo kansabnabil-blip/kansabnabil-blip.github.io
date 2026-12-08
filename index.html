@@ -167,6 +167,14 @@ section{padding:clamp(90px,12vw,170px) 0}
 .ab{display:grid;grid-template-columns:1fr 2.4fr;gap:40px}
 @media(max-width:860px){.ab{grid-template-columns:1fr}}
 .ab .pic{position:sticky;top:110px;align-self:start}
+@media(max-width:860px){
+  .ab .pic,.score{position:static}
+  .id{display:grid;grid-template-columns:88px 1fr;grid-template-rows:auto auto;gap:2px 18px}
+  .id .av-nk{width:88px;margin:0;grid-row:1/3;grid-column:1}
+  .id h3,.id>p{grid-column:2;align-self:end}
+  .id>p{align-self:start}
+  .id ul{grid-column:1/-1}
+}
 .id{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:22px;overflow:hidden}
 .sig{display:flex;align-items:center;gap:18px}
 .sig .nm{font:italic 400 clamp(30px,3.4vw,42px)/1 var(--serif);letter-spacing:-.01em}
@@ -323,6 +331,10 @@ footer b{color:var(--ink);font-weight:500}
 .top-btn{cursor:pointer;background:none;border:0;color:var(--mut);font:inherit}
 .top-btn:hover{color:var(--acc)}
 
+html.lite #bits{display:none}
+html.lite body{background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:30px 30px;background-position:15px 15px}
+html.lite header.s{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--bg) 96%,transparent)}
+html.lite .bx,html.lite .cc,html.lite .chl{transition:none}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}.sp .w>span{transform:none}
@@ -609,6 +621,7 @@ footer b{color:var(--ink);font-weight:500}
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(pointer:fine)').matches;
+const LITE=!FINE||innerWidth<760;if(LITE)document.documentElement.classList.add('lite');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $('#yr').textContent=new Date().getFullYear();
 let C={};const readC=()=>{const s=getComputedStyle(document.documentElement);C={ink:s.getPropertyValue('--ink').trim(),dot:s.getPropertyValue('--dot').trim(),acc:s.getPropertyValue('--acc').trim(),mut:s.getPropertyValue('--mut').trim()}};readC();
@@ -648,7 +661,7 @@ $('#mq').innerHTML=[...mq,...mq].map(t=>`<span>${t}</span>`).join('');
 /* ---------- background: dot grid that turns into bits near the cursor ---------- */
 const bc=$('#bits'),bx=bc.getContext('2d');let BW,BH,D,G=30,cells=[],mx=-1e4,my=-1e4,tx=-1e4,ty=-1e4,t0=performance.now();
 function bres(){D=Math.min(devicePixelRatio||1,2);BW=bc.width=innerWidth*D;BH=bc.height=innerHeight*D;cells=[];for(let y=G/2;y<innerHeight+G;y+=G)for(let x=G/2;x<innerWidth+G;x+=G)cells.push({x,y,b:Math.random()<.5?'0':'1'})}
-bres();addEventListener('resize',bres);
+let lastW=innerWidth;if(!LITE){bres();addEventListener('resize',()=>{if(innerWidth!==lastW||Math.abs(innerHeight*D-BH)>150*D){lastW=innerWidth;bres()}})}
 addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
 function bdraw(now){
   mx+=(tx-mx)*.12;my+=(ty-my)*.12;
@@ -667,7 +680,7 @@ function bdraw(now){
 const tc=$('#tor'),tx2=tc.getContext('2d');let TW,TH,cols=64,rows=36,A=1,B=1,spA=.035,spB=.018,torVis=true;
 const CH='.,-~:;=!*#$@';
 function tres(){const r=tc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);TW=tc.width=r.width*d;TH=tc.height=r.height*d;cols=r.width<380?48:64;rows=Math.round(cols*.62)}
-tres();addEventListener('resize',tres);
+let tW=innerWidth;tres();addEventListener('resize',()=>{if(innerWidth!==tW){tW=innerWidth;tres()}});
 new IntersectionObserver(e=>torVis=e[0].isIntersecting).observe(tc);
 tc.addEventListener('mousemove',e=>{const r=tc.getBoundingClientRect();spB=((e.clientX-r.left)/r.width-.5)*.09;spA=((e.clientY-r.top)/r.height-.5)*.09+.02});
 tc.addEventListener('mouseleave',()=>{spA=.035;spB=.018});
@@ -675,8 +688,9 @@ function tdraw(){
   const out=new Array(cols*rows).fill(-1),zb=new Float32Array(cols*rows);
   const R1=1,R2=2,K2=5,cw=TW/cols,chh=TH/rows,K1y=rows*K2*.33/(R1+R2),K1x=K1y*chh/cw;
   const cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B);
-  for(let th=0;th<6.283;th+=.07){const ct=Math.cos(th),st=Math.sin(th);
-    for(let ph=0;ph<6.283;ph+=.02){const cp=Math.cos(ph),sp=Math.sin(ph);
+  const STH=LITE?.11:.07,SPH=LITE?.035:.02;
+  for(let th=0;th<6.283;th+=STH){const ct=Math.cos(th),st=Math.sin(th);
+    for(let ph=0;ph<6.283;ph+=SPH){const cp=Math.cos(ph),sp=Math.sin(ph);
       const cx=R2+R1*ct,cy=R1*st;
       const x=cx*(cB*cp+sA*sB*sp)-cy*cA*sB,y=cx*(sB*cp-sA*cB*sp)+cy*cA*cB,z=K2+cA*cx*sp+cy*sA,oz=1/z;
       const xp=Math.floor(cols/2+K1x*oz*x),yp=Math.floor(rows/2-K1y*oz*y);
@@ -692,7 +706,7 @@ function tdraw(){
 }
 let last=0;
 function loop(now){
-  if(now-last>32){last=now;bdraw(now);if(torVis){A+=spA;B+=spB;tdraw()}}
+  if(now-last>(LITE?45:32)){last=now;if(!LITE)bdraw(now);if(torVis){A+=spA;B+=spB;tdraw()}}
   if(!RM)requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
