@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root{
+    --mode-color:#4f6cf0;
     --ink:#13203f; --ink-2:#3c4a6b; --muted:#6b7794;
     --paper:#f6f8fc; --card:#ffffff; --line:#e3e8f2;
     --primary:#2f4bd8; --primary-2:#1f36b0; --primary-soft:#eaeefe;
@@ -210,49 +211,136 @@
   .hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(47,75,216,.35),transparent 65%);top:-200px;left:-150px;pointer-events:none}
   .hero-glow.g2{background:radial-gradient(circle,rgba(245,165,36,.18),transparent 65%);top:auto;bottom:-300px;left:auto;right:-100px}
 
-  /* ===== Pomodoro ===== */
-  .pomo{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
-  .pomo-card{position:relative;overflow:hidden;background:radial-gradient(800px 400px at 100% 0,var(--board-2),var(--board));color:var(--chalk);border-radius:24px;padding:32px;box-shadow:0 25px 60px rgba(15,29,58,.25);text-align:center}
-  .pomo-card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
-  .pomo-card > *{position:relative}
-  .modes{display:inline-flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:5px;gap:4px;flex-wrap:wrap;justify-content:center}
-  .mode{background:none;border:none;color:#aab4d1;font-weight:700;padding:8px 16px;border-radius:10px;font-size:.92rem;transition:.2s}
-  .mode.active{background:var(--mode-color,var(--primary));color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-  .ring-wrap{position:relative;width:290px;height:290px;margin:28px auto 22px}
-  .ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
-  .ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:14}
-  .ring-fg{fill:none;stroke:var(--mode-color,var(--primary));stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .5s linear,stroke .4s;filter:drop-shadow(0 0 10px var(--mode-color,var(--primary)))}
-  .ring-ticks line{stroke:rgba(255,255,255,.18);stroke-width:2}
-  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .time{font-size:4.2rem;font-weight:800;color:#fff;direction:ltr;letter-spacing:2px;font-variant-numeric:tabular-nums;line-height:1.1}
-  .time-label{color:#aab4d1;font-weight:700}
-  .pomo-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  .btn-big{padding:13px 34px;font-size:1.05rem;border-radius:14px;min-width:150px}
-  .sessions{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:#aab4d1;font-weight:600;font-size:.92rem}
-  .dots{display:flex;gap:6px}
-  .dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.15);transition:.3s}
-  .dots i.on{background:var(--accent);box-shadow:0 0 10px var(--accent)}
-  .pomo-side{display:flex;flex-direction:column;gap:18px}
-  .panel{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-  .panel h4{font-weight:800;margin-bottom:12px}
-  .steps{list-style:none;display:flex;flex-direction:column;gap:10px}
-  .steps li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2);font-size:.93rem}
-  .steps b{flex:none;width:26px;height:26px;border-radius:8px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:.85rem}
-  .settings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .settings .input{text-align:center;padding:8px}
-  .switch{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-weight:700;font-size:.9rem;color:var(--ink-2)}
-  .switch input{width:44px;height:24px;appearance:none;background:var(--line);border-radius:999px;position:relative;cursor:pointer;transition:.2s}
-  .switch input::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-  .switch input:checked{background:var(--green)}
-  .switch input:checked::after{right:23px}
+  /* ===== Focus Lab (Pomodoro) ===== */
+  .lab{position:relative;overflow:hidden;border-radius:28px;color:var(--chalk);padding:22px;border:1px solid rgba(255,255,255,.08);
+    background:radial-gradient(900px 500px at 85% -10%,#22397a 0%,transparent 60%),radial-gradient(700px 500px at 0% 110%,#3a2a10 0%,transparent 55%),linear-gradient(160deg,#0f1d3a,#0a1530);
+    box-shadow:0 30px 80px rgba(15,29,58,.35)}
+  .lab::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px}
+  .lab > *{position:relative}
+  .lab-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 4px 18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:20px}
+  .lab-title{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;font-size:1.05rem}
+  .lab-title small{font-weight:600;color:#8f9bbd;font-size:.8rem;background:rgba(255,255,255,.06);padding:2px 10px;border-radius:999px}
+  .live{width:10px;height:10px;border-radius:50%;background:#5b6b95}
+  .lab.running .live{background:#2fe0a8;animation:ping 1.6s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,224,168,.6)}70%,100%{box-shadow:0 0 0 10px rgba(47,224,168,0)}}
+  .modes{display:inline-flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:4px;gap:4px}
+  .mode{background:none;border:none;color:#aab4d1;font-weight:700;padding:7px 14px;border-radius:10px;font-size:.88rem;transition:.2s}
+  .mode:hover{color:#fff}
+  .mode.active{background:var(--mode-color);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .lab-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sounds{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:4px}
+  .icon-btn{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#dfe6fb;display:grid;place-items:center;font-size:1rem;transition:.2s}
+  .icon-btn:hover{background:rgba(255,255,255,.15)}
+  .icon-btn.on{background:var(--mode-color);border-color:transparent;color:#fff}
+  .icon-btn.lg{width:52px;height:52px;border-radius:50%;font-size:1.3rem}
+  .vol{width:80px;accent-color:var(--accent);margin:0 6px}
+  .lab-settings{display:none;flex-wrap:wrap;gap:14px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 18px;margin-bottom:20px;font-size:.88rem;font-weight:700;color:#cfd8f3}
+  .lab-settings.open{display:flex}
+  .lab-settings label{display:flex;align-items:center;gap:8px}
+  .dark-input{min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:8px 12px;font-family:inherit;font-size:.88rem;outline:none;transition:.2s}
+  .dark-input:focus{border-color:var(--accent);background:rgba(255,255,255,.1)}
+  .dark-input option{color:var(--ink)}
+  .dark-input.num{width:64px;text-align:center;padding:6px}
+  .lab-settings input[type=checkbox]{accent-color:var(--green);width:17px;height:17px}
+
+  .lab-grid{display:grid;grid-template-columns:290px 1fr 290px;gap:20px;align-items:start}
+  .glass{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:18px;backdrop-filter:blur(6px)}
+  .glass h4{color:#fff;font-weight:800;font-size:1rem;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .glass h4 small{color:#8f9bbd;font-weight:600;font-size:.76rem}
+
+  /* tasks */
+  .task-form{display:flex;gap:6px;margin-bottom:12px}
+  .task-form .dark-input:first-child{flex:1}
+  .task-form select{width:62px;padding:8px 4px}
+  .add-btn{width:38px;flex:none;border:none;border-radius:10px;background:var(--accent);color:#2d1d00;font-size:1.3rem;font-weight:800}
+  .tasks{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:290px;overflow:auto;padding-left:2px}
+  .task{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1.5px solid transparent;cursor:pointer;transition:.2s}
+  .task:hover{background:rgba(255,255,255,.08)}
+  .task.active{border-color:var(--mode-color);background:rgba(79,108,240,.14)}
+  .chk{width:20px;height:20px;border-radius:6px;border:2px solid #5d6a90;flex:none;display:grid;place-items:center;font-size:.7rem;color:#fff;background:none;padding:0}
+  .task.ok .chk{background:var(--green);border-color:var(--green)}
+  .task.ok .tname{text-decoration:line-through;opacity:.45}
+  .tname{flex:1;font-size:.88rem;color:#e6ebfa;line-height:1.45}
+  .tprog{display:flex;gap:3px;flex-wrap:wrap;max-width:70px;justify-content:flex-end}
+  .tprog i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15)}
+  .tprog i.f{background:var(--accent)}
+  .tdel{background:none;border:none;color:#6f7ca3;font-size:.95rem;opacity:0;transition:.2s;padding:0 2px}
+  .task:hover .tdel{opacity:1}
+  .tdel:hover{color:var(--red)}
+  .side-hint{color:#6f7ca3;font-size:.76rem;margin-top:12px;line-height:1.6}
+
+  /* trig clock */
+  .clock-col{text-align:center}
+  .trig{position:relative;width:min(400px,100%);aspect-ratio:1;margin:-6px auto 0}
+  .trig svg{width:100%;height:100%;overflow:visible;direction:ltr}
+  .ax{stroke:rgba(233,238,251,.28);stroke-width:1.2}
+  .unit{fill:none;stroke:rgba(233,238,251,.13);stroke-width:2}
+  .tk{stroke:rgba(233,238,251,.3);stroke-width:1.5}
+  .tk.major{stroke:rgba(233,238,251,.6);stroke-width:2}
+  .rl{fill:rgba(233,238,251,.6);font:italic 16px Amiri,serif}
+  .sector{fill:url(#secGrad)}
+  .arc{fill:none;stroke:var(--mode-color);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 8px var(--mode-color))}
+  .rad{stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+  .proj{stroke-dasharray:4 5;stroke-width:1.6}
+  .proj.c{stroke:#2fe0a8}.proj.s{stroke:var(--accent)}
+  .dot-c{fill:#2fe0a8}.dot-s{fill:var(--accent)}
+  .inner{fill:#0b1730;stroke:rgba(255,255,255,.1);stroke-width:1.5}
+  .pt{fill:#fff}.pt-glow{fill:var(--mode-color);opacity:.35}
+  .lab.running .pt-glow{animation:glow 1.4s ease-in-out infinite}
+  @keyframes glow{50%{opacity:.1}}
+  #secGrad stop{stop-color:var(--mode-color)}
+  .trig-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+  .big-time{font-size:clamp(2.2rem,5vw,3.1rem);font-weight:800;color:#fff;direction:ltr;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:1px}
+  .mode-name{font-size:.8rem;color:#9fb0dc;font-weight:700;margin-top:6px}
+  .readout{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;direction:ltr;font-family:'Amiri',serif;font-style:italic;font-size:1.02rem;margin:2px 0 14px}
+  .readout span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1px 12px;color:#cfd8f3;font-variant-numeric:tabular-nums}
+  .readout .c{color:#2fe0a8}.readout .s{color:var(--accent)}
+  .current-task{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.2);border-radius:999px;padding:6px 16px;font-size:.88rem;color:#cfd8f3;margin-bottom:18px;max-width:100%}
+  .current-task b{color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ctrls{display:flex;align-items:center;justify-content:center;gap:20px}
+  .play{width:80px;height:80px;border-radius:50%;border:none;background:linear-gradient(145deg,#ffc35a,#e8850b);color:#2d1d00;font-size:1.7rem;box-shadow:0 14px 34px rgba(245,165,36,.45),inset 0 -4px 0 rgba(0,0,0,.15);transition:.2s;display:grid;place-items:center}
+  .play:hover{transform:scale(1.06)}
+  .play:active{transform:scale(.97)}
+  .cycle{display:flex;justify-content:center;gap:10px;margin-top:20px}
+  .cycle span{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-family:'Amiri',serif;font-size:1.25rem;background:rgba(255,255,255,.05);color:#4e5b82;border:1px solid rgba(255,255,255,.08);transition:.4s}
+  .cycle span.on{background:rgba(245,165,36,.15);color:var(--accent);border-color:rgba(245,165,36,.45);box-shadow:0 0 16px rgba(245,165,36,.3)}
+  .kbd-hint{color:#6f7ca3;font-size:.78rem;margin-top:12px}
+  kbd{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-bottom-width:3px;border-radius:6px;padding:0 7px;font-family:inherit;color:#dfe6fb;font-size:.75rem}
+  .burst{position:absolute;left:50%;top:50%;font-family:'Amiri',serif;font-weight:700;pointer-events:none;animation:burst 1.5s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes burst{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1.1);opacity:0}}
+
+  /* stats */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+  .kpi{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 4px;text-align:center}
+  .kpi b{display:block;color:#fff;font-size:1.35rem;font-weight:800;line-height:1.2}
+  .kpi span{font-size:.7rem;color:#8f9bbd}
+  .week{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:22px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+  .bar i{width:100%;max-width:24px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#7d8ff5,#2f4bd8);min-height:4px;position:relative;transition:height .6s cubic-bezier(.2,.8,.3,1)}
+  .bar.today i{background:linear-gradient(180deg,#ffd27a,#f5a524);box-shadow:0 0 14px rgba(245,165,36,.45)}
+  .bar i::before{content:attr(data-v);position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:.64rem;color:#9fb0dc;font-style:normal;white-space:nowrap}
+  .bar small{font-size:.66rem;color:#8f9bbd}
+  .bar.today small{color:var(--accent);font-weight:800}
+  .quote-card{margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(245,165,36,.12),rgba(79,108,240,.1));border:1px solid rgba(255,255,255,.08);transition:opacity .4s}
+  .quote-card p{font-size:.92rem;color:#e6ebfa;line-height:1.8}
+  .quote-card small{display:block;margin-top:6px;color:var(--accent);font-weight:700;font-size:.78rem}
+
+  /* full screen focus mode */
+  .lab.fs{position:fixed;inset:0;z-index:300;border-radius:0;overflow:auto;display:flex;flex-direction:column}
+  .lab.fs .lab-grid{grid-template-columns:1fr;flex:1;align-content:center}
+  .lab.fs .lab-side{display:none}
+  .lab.fs .trig{width:min(560px,70vh)}
+  .lab.fs .big-time{font-size:clamp(3rem,7vw,4.6rem)}
+
   .pomo-pill{position:fixed;bottom:20px;left:20px;z-index:90;background:var(--board);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:10px 18px;font-weight:800;display:none;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);direction:ltr}
   .pomo-pill.show{display:flex}
-  .pomo-pill .pd{width:10px;height:10px;border-radius:50%;background:var(--mode-color,var(--primary));animation:pulse 1.2s infinite}
+  .pomo-pill .pd{width:10px;height:10px;border-radius:50%;background:var(--mode-color);animation:pulse 1.2s infinite}
   @keyframes pulse{50%{opacity:.3}}
 
   /* Responsive */
   @media (max-width:960px){
-    .pomo{grid-template-columns:1fr}
+    .lab-grid{grid-template-columns:1fr 1fr}
+    .clock-col{grid-column:1/-1;order:-1}
     .hero-grid,.about-grid{grid-template-columns:1fr}
     .portrait-wrap{order:-1;margin-bottom:20px}
     .levels{grid-template-columns:1fr}
@@ -261,10 +349,15 @@
     .filters .field:first-child{grid-column:1/-1}
   }
   @media (max-width:760px){
-    .ring-wrap{width:240px;height:240px}
+    .lab-grid{grid-template-columns:1fr}
+    .lab{padding:16px;border-radius:22px}
+    .lab-top{justify-content:center}
+    .vol{display:none}
+    .modes{width:100%}
+    .mode{flex:1;padding:7px 6px;font-size:.8rem;white-space:nowrap}
+    .kbd-hint{display:none}
     .hero-canvas{opacity:.35;-webkit-mask-image:none;mask-image:none}
     .formula{display:none}
-    .time{font-size:3.4rem}
     .b3{display:none}
     .nav-links{display:none;position:absolute;top:68px;right:0;left:0;background:var(--board);flex-direction:column;padding:18px 6%;gap:14px}
     .nav-links.open{display:flex}
@@ -390,52 +483,112 @@
   <div class="container">
     <div class="section-head">
       <div class="kicker">ركّز أكثر، راجع أفضل</div>
-      <h2>⏱ مؤقت المراجعة — بومودورو</h2>
-      <p>25 دقيقة تركيز كامل، ثم 5 دقائق راحة. بعد 4 جلسات خذ راحة طويلة.</p>
+      <h2>🧪 مختبر التركيز</h2>
+      <p>مؤقت بومودورو على شكل <b>دائرة مثلثية</b>: الزاوية θ تدور مع الوقت — مع قائمة مهام، أصوات تساعد على التركيز وإحصائيات أسبوعية.</p>
     </div>
-    <div class="pomo">
-      <div class="pomo-card" id="pomoCard">
+
+    <div class="lab" id="lab">
+      <div class="lab-top">
+        <div class="lab-title"><span class="live"></span>مختبر التركيز <small id="labStatus">جاهز</small></div>
         <div class="modes">
           <button class="mode active" data-mode="focus">🎯 تركيز</button>
           <button class="mode" data-mode="short">☕ راحة قصيرة</button>
           <button class="mode" data-mode="long">🌙 راحة طويلة</button>
         </div>
-        <div class="ring-wrap">
-          <svg viewBox="0 0 300 300">
-            <g class="ring-ticks" id="ticks"></g>
-            <circle class="ring-bg" cx="150" cy="150" r="120"/>
-            <circle class="ring-fg" id="ringFg" cx="150" cy="150" r="120"/>
-          </svg>
-          <div class="ring-center">
-            <div class="time" id="pomoTime">25:00</div>
-            <div class="time-label" id="pomoLabel">وقت التركيز</div>
+        <div class="lab-tools">
+          <div class="sounds">
+            <button class="icon-btn snd on" data-snd="off" title="بدون صوت">🔇</button>
+            <button class="icon-btn snd" data-snd="rain" title="صوت المطر">🌧</button>
+            <button class="icon-btn snd" data-snd="waves" title="أمواج البحر">🌊</button>
+            <button class="icon-btn snd" data-snd="brown" title="ضجيج هادئ">📻</button>
+            <input type="range" class="vol" id="vol" min="0" max="1" step="0.05" value="0.5" title="مستوى الصوت">
           </div>
+          <button class="icon-btn" id="setBtn" title="الإعدادات">⚙️</button>
+          <button class="icon-btn" id="fsBtn" title="وضع التركيز الكامل">⛶</button>
         </div>
-        <div class="pomo-controls">
-          <button class="btn btn-accent btn-big" id="pomoStart">▶ ابدأ</button>
-          <button class="btn btn-ghost" id="pomoReset" title="إعادة">↺ إعادة</button>
-          <button class="btn btn-ghost" id="pomoSkip" title="تخطي">⏭ تخطي</button>
-        </div>
-        <div class="sessions"><span>الدورة:</span><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><span>· جلسات اليوم: <b id="todayCount" style="color:#fff">0</b></span></div>
       </div>
-      <div class="pomo-side">
-        <div class="panel">
-          <h4>📐 كيف تستعمله؟</h4>
-          <ol class="steps">
-            <li><b>1</b>اختر درساً أو تمريناً واحداً فقط.</li>
-            <li><b>2</b>اضغط «ابدأ» وركّز 25 دقيقة بدون هاتف.</li>
-            <li><b>3</b>عند الجرس خذ 5 دقائق راحة.</li>
-            <li><b>4</b>بعد 4 جلسات خذ راحة طويلة 15 دقيقة.</li>
-          </ol>
+
+      <div class="lab-settings" id="labSettings">
+        <span>⏱ المدة بالدقائق:</span>
+        <label>تركيز <input type="number" class="dark-input num" id="cFocus" min="1" max="90"></label>
+        <label>راحة قصيرة <input type="number" class="dark-input num" id="cShort" min="1" max="30"></label>
+        <label>راحة طويلة <input type="number" class="dark-input num" id="cLong" min="1" max="60"></label>
+        <label><input type="checkbox" id="cAuto"> بدء الجلسة التالية تلقائياً</label>
+        <label><input type="checkbox" id="cBell"> 🔔 جرس النهاية</label>
+      </div>
+
+      <div class="lab-grid">
+        <!-- Tasks -->
+        <div class="lab-side glass">
+          <h4>📋 مهام المراجعة <small id="taskSummary"></small></h4>
+          <form class="task-form" id="taskForm">
+            <input class="dark-input" id="taskName" placeholder="ماذا ستراجع اليوم؟" maxlength="60" required>
+            <select class="dark-input" id="taskEst" title="عدد الجلسات المتوقعة">
+              <option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option><option value="4">×4</option><option value="5">×5</option><option value="6">×6</option>
+            </select>
+            <button class="add-btn" title="إضافة">+</button>
+          </form>
+          <ul class="tasks" id="tasks"></ul>
+          <p class="side-hint">💡 اضغط على مهمة لتصبح «المهمة الحالية» — كل جلسة تركيز تكتمل تُضاف إليها تلقائياً.</p>
         </div>
-        <div class="panel">
-          <h4>⚙️ المدة (بالدقائق)</h4>
-          <div class="settings">
-            <div class="field"><label>تركيز</label><input class="input" type="number" min="1" max="90" id="dFocus" value="25"></div>
-            <div class="field"><label>راحة قصيرة</label><input class="input" type="number" min="1" max="30" id="dShort" value="5"></div>
-            <div class="field"><label>راحة طويلة</label><input class="input" type="number" min="1" max="60" id="dLong" value="15"></div>
+
+        <!-- Trig clock -->
+        <div class="clock-col">
+          <div class="trig" id="trig">
+            <svg viewBox="0 0 400 400" aria-hidden="true">
+              <defs>
+                <radialGradient id="secGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="40%" style="stop-opacity:.05"/>
+                  <stop offset="100%" style="stop-opacity:.38"/>
+                </radialGradient>
+              </defs>
+              <path class="sector" id="sector"/>
+              <line class="ax" x1="20" y1="200" x2="380" y2="200"/>
+              <line class="ax" x1="200" y1="20" x2="200" y2="380"/>
+              <polygon points="380,200 372,196 372,204" fill="rgba(233,238,251,.4)"/>
+              <polygon points="200,20 196,28 204,28" fill="rgba(233,238,251,.4)"/>
+              <circle class="unit" cx="200" cy="200" r="150"/>
+              <g id="trigTicks"></g>
+              <text class="rl" x="362" y="190" text-anchor="middle">0</text>
+              <text class="rl" x="222" y="42" text-anchor="middle">π/2</text>
+              <text class="rl" x="36" y="190" text-anchor="middle">π</text>
+              <text class="rl" x="228" y="372" text-anchor="middle">3π/2</text>
+              <path class="arc" id="arc"/>
+              <line class="proj c" id="projC"/>
+              <line class="proj s" id="projS"/>
+              <circle class="dot-c" id="dotC" r="5"/>
+              <circle class="dot-s" id="dotS" r="5"/>
+              <line class="rad" id="radius" x1="200" y1="200"/>
+              <circle class="inner" cx="200" cy="200" r="84"/>
+              <circle class="pt-glow" id="ptGlow" r="15"/>
+              <circle class="pt" id="pt" r="6.5"/>
+            </svg>
+            <div class="trig-center">
+              <div class="big-time" id="bigTime">25:00</div>
+              <div class="mode-name" id="modeName">وقت التركيز</div>
+            </div>
           </div>
-          <label class="switch">🔔 تنبيه صوتي عند الانتهاء <input type="checkbox" id="pomoSound" checked></label>
+          <div class="readout"><span id="rTh">θ = 0.00 rad</span><span class="c" id="rCos">cos θ = 1.00</span><span class="s" id="rSin">sin θ = 0.00</span></div>
+          <div class="current-task">🎯 المهمة الحالية: <b id="curTask">—</b></div>
+          <div class="ctrls">
+            <button class="icon-btn lg" id="resetBtn" title="إعادة">↺</button>
+            <button class="play" id="playBtn" aria-label="ابدأ">▶</button>
+            <button class="icon-btn lg" id="skipBtn" title="تخطي">⏭</button>
+          </div>
+          <div class="cycle" id="cycle" title="الدورة: 4 جلسات ثم راحة طويلة"><span>π</span><span>π</span><span>π</span><span>π</span></div>
+          <div class="kbd-hint">اضغط <kbd>Space</kbd> للبدء أو الإيقاف</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="lab-side glass">
+          <h4>📈 إحصائياتك <small id="weekTotal"></small></h4>
+          <div class="kpis">
+            <div class="kpi"><b id="kMin">0</b><span>دقيقة اليوم</span></div>
+            <div class="kpi"><b id="kSes">0</b><span>جلسات اليوم</span></div>
+            <div class="kpi"><b id="kStreak">0</b><span>🔥 أيام متتالية</span></div>
+          </div>
+          <div class="week" id="week"></div>
+          <div class="quote-card" id="quote"></div>
         </div>
       </div>
     </div>
@@ -761,71 +914,219 @@ renderLevels(); render();
   draw();
 })();
 
-/* ========= Pomodoro ========= */
+/* ========= Focus Lab (Pomodoro) ========= */
 (function(){
-  const MODES={ focus:{label:"وقت التركيز",color:"#2f4bd8",input:"#dFocus"},
-                short:{label:"راحة قصيرة",color:"#16a37a",input:"#dShort"},
-                long:{label:"راحة طويلة",color:"#f5a524",input:"#dLong"} };
-  const C=2*Math.PI*120, fg=$("#ringFg"); fg.style.strokeDasharray=C;
-  $("#ticks").innerHTML=Array.from({length:60},(_,i)=>{const a=i*6*Math.PI/180,r1=136,r2=i%5?141:145;
-    return `<line x1="${150+r1*Math.cos(a)}" y1="${150+r1*Math.sin(a)}" x2="${150+r2*Math.cos(a)}" y2="${150+r2*Math.sin(a)}"/>`}).join("");
-  const todayKey="pomo-"+new Date().toISOString().slice(0,10);
-  let mode="focus", total=0, left=0, endAt=0, timer=null, cycle=0, today=+(localStorage.getItem(todayKey)||0);
-  const baseTitle=document.title;
-  const mins=m=>Math.max(1,Math.min(90,parseInt($(MODES[m].input).value)||1));
-  const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  const MODES={ focus:{label:"وقت التركيز",short:"تركيز",color:"#4f6cf0"},
+                short:{label:"راحة قصيرة",short:"راحة",color:"#2fc49a"},
+                long:{label:"راحة طويلة",short:"راحة طويلة",color:"#f5a524"} };
+  const LS=k=>{ try{ return JSON.parse(localStorage.getItem("lab-"+k)); }catch(e){ return null; } };
+  const SS=(k,v)=>localStorage.setItem("lab-"+k,JSON.stringify(v));
+  const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const TODAY=dk(new Date());
 
+  const cfg=Object.assign({focus:25,short:5,long:15,auto:false,bell:true},LS("cfg")||{});
+  let tasks=LS("tasks")||[
+    {id:1,name:"مراجعة درس الدالة الأسية",est:2,done:1,ok:false},
+    {id:2,name:"حل تمارين الأعداد المركبة",est:3,done:0,ok:false},
+    {id:3,name:"موضوع بكالوريا 2025 — علوم تجريبية",est:4,done:0,ok:false}];
+  let activeId=LS("active") ?? (tasks[0]&&tasks[0].id);
+  let hist=LS("hist");
+  if(!hist){ // demo data so the chart is not empty (remove in the real version)
+    hist={}; [45,75,25,100,50,125].forEach((m,i)=>{ const d=new Date(); d.setDate(d.getDate()-(6-i)); hist[dk(d)]={m,s:Math.round(m/25)}; });
+  }
+
+  const lab=$("#lab"), CX=200, R=150;
+  let mode="focus", totalMs=0, leftMs=0, endAt=0, timer=null, cycle=0, visible=false;
+  const baseTitle=document.title;
+
+  /* ---- static ticks every π/12, major every π/2 ---- */
+  $("#trigTicks").innerHTML=Array.from({length:24},(_,i)=>{const a=i*Math.PI/12, major=i%6===0, r1=R-(major?9:5), r2=R+(major?9:5);
+    return `<line class="tk ${major?'major':''}" x1="${CX+r1*Math.cos(a)}" y1="${CX-r1*Math.sin(a)}" x2="${CX+r2*Math.cos(a)}" y2="${CX-r2*Math.sin(a)}"/>`}).join("");
+
+  const set=(id,attrs)=>{ const el=document.getElementById(id); for(const k in attrs) el.setAttribute(k,attrs[k]); };
+  function drawClock(frac){
+    frac=Math.min(Math.max(frac,0),1);
+    const th=frac*2*Math.PI, x=CX+R*Math.cos(th), y=CX-R*Math.sin(th), large=th>Math.PI?1:0;
+    let sec="",arc="";
+    if(frac>=0.9995){ sec=arc=`M${CX+R},${CX} A${R},${R} 0 1 0 ${CX-R},${CX} A${R},${R} 0 1 0 ${CX+R},${CX}`; }
+    else if(frac>0){ arc=`M${CX+R},${CX} A${R},${R} 0 ${large} 0 ${x},${y}`; sec=`M${CX},${CX} L${CX+R},${CX} A${R},${R} 0 ${large} 0 ${x},${y} Z`; }
+    set("sector",{d:sec}); set("arc",{d:arc});
+    set("radius",{x2:x,y2:y}); set("pt",{cx:x,cy:y}); set("ptGlow",{cx:x,cy:y});
+    set("projC",{x1:x,y1:y,x2:x,y2:CX}); set("projS",{x1:x,y1:y,x2:CX,y2:y});
+    set("dotC",{cx:x,cy:CX}); set("dotS",{cx:CX,cy:y});
+    $("#rTh").textContent=`θ = ${th.toFixed(2)} rad`;
+    $("#rCos").textContent=`cos θ = ${Math.cos(th).toFixed(2)}`;
+    $("#rSin").textContent=`sin θ = ${Math.sin(th).toFixed(2)}`;
+  }
+
+  const fmt=ms=>{ const s=Math.ceil(ms/1000); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
   function paint(){
-    const txt=fmt(left); $("#pomoTime").textContent=txt; $("#pillTime").textContent=txt;
-    fg.style.strokeDashoffset = C*(1-left/total);
-    document.documentElement.style.setProperty("--mode-color",MODES[mode].color);
-    $("#pomoLabel").textContent=MODES[mode].label;
-    document.title = timer ? `⏱ ${txt} — ${MODES[mode].label}` : baseTitle;
-    document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i<cycle));
-    $("#todayCount").textContent=today;
-    $("#pomoStart").textContent = timer ? "⏸ إيقاف مؤقت" : (left<total ? "▶ متابعة" : "▶ ابدأ");
-    updatePill();
+    const txt=fmt(leftMs);
+    $("#bigTime").textContent=txt; $("#pillTime").textContent=txt;
+    drawClock(1-leftMs/totalMs);
+    $("#modeName").textContent=MODES[mode].label;
+    $("#playBtn").textContent=timer?"❚❚":"▶";
+    $("#labStatus").textContent=timer?"قيد التشغيل":(leftMs<totalMs?"متوقف مؤقتاً":"جاهز");
+    lab.classList.toggle("running",!!timer);
+    document.title=timer?`⏱ ${txt} — ${MODES[mode].short}`:baseTitle;
+    document.querySelectorAll("#cycle span").forEach((d,i)=>d.classList.toggle("on",i<cycle));
+    $("#pomoPill").classList.toggle("show",!!timer&&!visible);
   }
   function setMode(m){
-    stop(); mode=m; total=left=mins(m)*60;
-    document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===m)); paint();
+    stop(); mode=m; totalMs=leftMs=cfg[m]*60000;
+    document.documentElement.style.setProperty("--mode-color",MODES[m].color);
+    document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));
+    paint();
   }
-  function tick(){ left=Math.max(0,Math.round((endAt-Date.now())/1000)); if(left===0) finish(); else paint(); }
-  function start(){ endAt=Date.now()+left*1000; timer=setInterval(tick,250); paint(); }
+  function tick(){ leftMs=Math.max(0,endAt-Date.now()); if(leftMs<=0) complete(false); else paint(); }
+  function start(){ ensureAudio(); endAt=Date.now()+leftMs; timer=setInterval(tick,100); paint(); }
   function stop(){ clearInterval(timer); timer=null; }
-  function beep(){
-    if(!$("#pomoSound").checked) return;
-    try{ const a=new (window.AudioContext||window.webkitAudioContext)();
-      [0,0.35,0.7].forEach((d,i)=>{ const o=a.createOscillator(), g=a.createGain(); o.frequency.value=[660,880,1046][i];
-        o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(0.0001,a.currentTime+d);
-        g.gain.exponentialRampToValueAtTime(0.3,a.currentTime+d+0.02); g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+d+0.3);
-        o.start(a.currentTime+d); o.stop(a.currentTime+d+0.32); }); }catch(e){}
-  }
-  function finish(skipped){
-    stop(); if(!skipped) beep();
+
+  function complete(skipped){
+    stop();
     if(mode==="focus"){
-      if(!skipped){ today++; localStorage.setItem(todayKey,today); }
-      cycle++; const next = cycle>=4 ? "long" : "short";
-      if(!skipped) toast(next==="long" ? "🎉 أحسنت! 4 جلسات — خذ راحة طويلة" : "✅ انتهت جلسة التركيز — خذ 5 دقائق راحة");
-      setMode(next);
-    } else {
+      if(!skipped){
+        bell(); burst();
+        const h=hist[TODAY]||(hist[TODAY]={m:0,s:0}); h.m+=cfg.focus; h.s++; SS("hist",hist);
+        const t=tasks.find(t=>t.id===activeId); if(t){ t.done++; if(t.done>=t.est&&!t.ok) toast(`🏁 أكملت الجلسات المتوقعة لـ «${t.name}»`); saveTasks(); }
+        cycle++; renderStats(); nextQuote();
+        toast(cycle>=4?"🎉 رائع! أكملت 4 جلسات — خذ راحة طويلة":"✅ انتهت جلسة التركيز — خذ استراحة قصيرة");
+      }
+      setMode(cycle>=4?"long":"short");
+    }else{
+      if(!skipped){ bell(); toast("💪 انتهت الراحة — هيا نعود للتركيز!"); }
       if(mode==="long") cycle=0;
-      if(!skipped) toast("💪 انتهت الراحة — هيا نعود للتركيز!");
       setMode("focus");
     }
+    if(cfg.auto&&!skipped) start();
   }
-  $("#pomoStart").onclick=()=>{ timer ? (stop(),paint()) : start(); };
-  $("#pomoReset").onclick=()=>setMode(mode);
-  $("#pomoSkip").onclick=()=>finish(true);
-  document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
-  ["#dFocus","#dShort","#dLong"].forEach(id=>$(id).onchange=()=>{ if(!timer) setMode(mode); });
 
-  // floating pill when timer runs and section is off-screen
-  let visible=true;
-  new IntersectionObserver(([e])=>{ visible=e.isIntersecting; updatePill(); },{threshold:.2}).observe($("#pomoCard"));
-  function updatePill(){ $("#pomoPill").classList.toggle("show", !!timer && !visible); }
+  /* ---- confetti of math symbols ---- */
+  function burst(){
+    const syms=["π","∑","∫","√","∞","Δ","θ","e","★","+","="], box=$("#trig");
+    for(let i=0;i<34;i++){
+      const s=document.createElement("span"); s.className="burst"; s.textContent=syms[i%syms.length];
+      const a=Math.random()*Math.PI*2, d=120+Math.random()*170;
+      s.style.setProperty("--x",Math.cos(a)*d+"px"); s.style.setProperty("--y",Math.sin(a)*d+"px"); s.style.setProperty("--r",(Math.random()*540-270)+"deg");
+      s.style.fontSize=(16+Math.random()*20)+"px"; s.style.color=["#f5a524","#4f6cf0","#2fe0a8","#ff6fa0","#fff"][i%5];
+      box.appendChild(s); setTimeout(()=>s.remove(),1600);
+    }
+  }
+
+  /* ---- audio: bell + ambient sounds (generated, no files) ---- */
+  let actx=null, master=null, nodes=[], vol=0.5, gainMul=1, soundKind="off";
+  function ensureAudio(){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); }catch(e){} return actx; }
+  function bell(){
+    if(!cfg.bell||!ensureAudio()) return;
+    [0,.28,.56].forEach((d,i)=>{ const o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime+d;
+      o.type="sine"; o.frequency.value=[784,988,1319][i]; o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.35,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.9);
+      o.start(t); o.stop(t+.95); });
+  }
+  function stopSound(){ nodes.forEach(n=>{ try{n.stop&&n.stop();}catch(e){} try{n.disconnect();}catch(e){} }); nodes=[]; }
+  function setSound(kind){
+    soundKind=kind; stopSound();
+    document.querySelectorAll(".snd").forEach(b=>b.classList.toggle("on",b.dataset.snd===kind));
+    if(kind==="off"||!ensureAudio()) return;
+    const len=actx.sampleRate*3, buf=actx.createBuffer(1,len,actx.sampleRate), data=buf.getChannelData(0);
+    let last=0; for(let i=0;i<len;i++){ const w=Math.random()*2-1; data[i]= kind==="brown" ? (last=(last+0.02*w)/1.02)*3.5 : w; }
+    const src=actx.createBufferSource(); src.buffer=buf; src.loop=true;
+    master=actx.createGain(); master.connect(actx.destination); nodes.push(src,master);
+    const bq=(type,f,q=0.7)=>{ const b=actx.createBiquadFilter(); b.type=type; b.frequency.value=f; b.Q.value=q; nodes.push(b); return b; };
+    if(kind==="rain"){ const hp=bq("highpass",900), lp=bq("lowpass",7000); src.connect(hp); hp.connect(lp); lp.connect(master); gainMul=.35; }
+    if(kind==="brown"){ const lp=bq("lowpass",500); src.connect(lp); lp.connect(master); gainMul=1; }
+    if(kind==="waves"){ const lp=bq("lowpass",650), g=actx.createGain(), lfo=actx.createOscillator(), lg=actx.createGain();
+      g.gain.value=.55; lfo.frequency.value=.11; lg.gain.value=.45; lfo.connect(lg); lg.connect(g.gain);
+      src.connect(lp); lp.connect(g); g.connect(master); lfo.start(); nodes.push(g,lfo,lg); gainMul=.9; }
+    master.gain.value=vol*gainMul; src.start();
+  }
+  document.querySelectorAll(".snd").forEach(b=>b.onclick=()=>setSound(b.dataset.snd));
+  $("#vol").oninput=e=>{ vol=+e.target.value; if(master) master.gain.value=vol*gainMul; };
+
+  /* ---- tasks ---- */
+  function saveTasks(){ SS("tasks",tasks); SS("active",activeId); renderTasks(); }
+  function renderTasks(){
+    const t=tasks.find(t=>t.id===activeId);
+    $("#curTask").textContent=t?t.name:"اختر مهمة من القائمة";
+    $("#taskSummary").textContent=`${tasks.filter(t=>t.ok).length}/${tasks.length} منجزة`;
+    $("#tasks").innerHTML=tasks.length?tasks.map(t=>`
+      <li class="task ${t.id===activeId?'active':''} ${t.ok?'ok':''}" data-id="${t.id}">
+        <button class="chk" data-act="ok" title="تم">${t.ok?'✓':''}</button>
+        <span class="tname">${t.name.replace(/</g,"&lt;")}</span>
+        <span class="tprog" title="${t.done}/${t.est} جلسات">${Array.from({length:Math.max(t.est,t.done)},(_,i)=>`<i class="${i<t.done?'f':''}"></i>`).join("")}</span>
+        <button class="tdel" data-act="del" title="حذف">✕</button>
+      </li>`).join(""):`<li class="side-hint" style="text-align:center">لا توجد مهام — أضف أول مهمة ✍️</li>`;
+  }
+  $("#tasks").onclick=e=>{
+    const li=e.target.closest(".task"); if(!li) return; const id=+li.dataset.id, t=tasks.find(t=>t.id===id), act=e.target.dataset.act;
+    if(act==="ok") t.ok=!t.ok;
+    else if(act==="del"){ tasks=tasks.filter(x=>x.id!==id); if(activeId===id) activeId=tasks[0]?tasks[0].id:null; }
+    else activeId=id;
+    saveTasks();
+  };
+  $("#taskForm").onsubmit=e=>{
+    e.preventDefault(); const name=$("#taskName").value.trim(); if(!name) return;
+    const t={id:Date.now(),name,est:+$("#taskEst").value,done:0,ok:false}; tasks.push(t); activeId=t.id;
+    $("#taskName").value=""; saveTasks();
+  };
+
+  /* ---- stats ---- */
+  const DAYS=["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+  function renderStats(){
+    const today=hist[TODAY]||{m:0,s:0};
+    $("#kMin").textContent=today.m; $("#kSes").textContent=today.s;
+    let streak=0; const d=new Date(); if(!(hist[dk(d)]&&hist[dk(d)].m)) d.setDate(d.getDate()-1);
+    while(hist[dk(d)]&&hist[dk(d)].m>0){ streak++; d.setDate(d.getDate()-1); }
+    $("#kStreak").textContent=streak;
+    const days=[...Array(7)].map((_,i)=>{ const x=new Date(); x.setDate(x.getDate()-(6-i)); return {k:dk(x),day:DAYS[x.getDay()],m:(hist[dk(x)]||{m:0}).m}; });
+    const max=Math.max(60,...days.map(x=>x.m)), total=days.reduce((a,x)=>a+x.m,0);
+    $("#weekTotal").textContent=`هذا الأسبوع: ${Math.floor(total/60)}س ${total%60}د`;
+    $("#week").innerHTML=days.map(x=>`<div class="bar ${x.k===TODAY?'today':''}" title="${x.m} دقيقة"><i data-v="${x.m||''}" style="height:${Math.max(4,x.m/max*100)}%"></i><small>${x.day}</small></div>`).join("");
+  }
+  const QUOTES=[
+    ["«الرياضيات هي اللغة التي كُتب بها كتاب الطبيعة.»","غاليليو غاليلي"],
+    ["«لا يوجد طريق ملكي إلى الهندسة.»","إقليدس"],
+    ["«في الرياضيات، فنّ طرح السؤال أهم من حلّه.»","جورج كانتور"],
+    ["«لا تقلق بشأن صعوباتك في الرياضيات، أؤكد لك أن صعوباتي أكبر.»","ألبرت أينشتاين"],
+    ["«جلسة واحدة مركّزة أفضل من ثلاث ساعات مع الهاتف.»","نصيحة اليوم"],
+    ["«حلّ تمريناً واحداً بنفسك أفضل من قراءة عشرة حلول.»","نصيحة اليوم"]];
+  let qi=Math.floor(Math.random()*QUOTES.length);
+  function nextQuote(){ const q=$("#quote"); q.style.opacity=0; setTimeout(()=>{ qi=(qi+1)%QUOTES.length; q.innerHTML=`<p>${QUOTES[qi][0]}</p><small>— ${QUOTES[qi][1]}</small>`; q.style.opacity=1; },400); }
+  setInterval(nextQuote,15000);
+
+  /* ---- settings ---- */
+  const cIds={cFocus:"focus",cShort:"short",cLong:"long"};
+  Object.entries(cIds).forEach(([id,k])=>{ const el=$("#"+id); el.value=cfg[k];
+    el.onchange=()=>{ cfg[k]=Math.max(1,Math.min(+el.max,parseInt(el.value)||1)); el.value=cfg[k]; SS("cfg",cfg); if(!timer&&mode===k) setMode(k); }; });
+  $("#cAuto").checked=cfg.auto; $("#cAuto").onchange=e=>{ cfg.auto=e.target.checked; SS("cfg",cfg); };
+  $("#cBell").checked=cfg.bell; $("#cBell").onchange=e=>{ cfg.bell=e.target.checked; SS("cfg",cfg); };
+  $("#setBtn").onclick=()=>{ $("#labSettings").classList.toggle("open"); $("#setBtn").classList.toggle("on"); };
+
+  /* ---- controls ---- */
+  $("#playBtn").onclick=()=>{ timer?(stop(),paint()):start(); };
+  $("#resetBtn").onclick=()=>setMode(mode);
+  $("#skipBtn").onclick=()=>complete(true);
+  document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  document.addEventListener("keydown",e=>{
+    if(e.code!=="Space"||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)) return;
+    if(!visible&&!lab.classList.contains("fs")) return;
+    e.preventDefault(); $("#playBtn").click();
+  });
+
+  /* ---- full screen ---- */
+  function exitFs(){ lab.classList.remove("fs"); $("#fsBtn").classList.remove("on"); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }
+  $("#fsBtn").onclick=()=>{
+    if(lab.classList.contains("fs")) return exitFs();
+    lab.classList.add("fs"); $("#fsBtn").classList.add("on");
+    if(lab.requestFullscreen) lab.requestFullscreen().catch(()=>{});
+  };
+  document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement&&lab.classList.contains("fs")) exitFs(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&lab.classList.contains("fs")) exitFs(); });
+
+  new IntersectionObserver(([e])=>{ visible=e.isIntersecting; paint(); },{threshold:.25}).observe(lab);
   $("#pomoPill").onclick=()=>$("#pomodoro").scrollIntoView({behavior:"smooth"});
-  setMode("focus");
+
+  renderTasks(); renderStats(); nextQuote(); setMode("focus");
 })();
 </script>
 </body>
