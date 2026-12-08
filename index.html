@@ -164,7 +164,7 @@ section{padding:clamp(90px,12vw,170px) 0}
 .id:hover .av::after{opacity:0}
 .id .av span{position:absolute;left:10px;bottom:10px;font:500 11px var(--mono);color:#fff;background:rgba(17,17,16,.7);padding:4px 8px;border-radius:6px;backdrop-filter:blur(6px)}
 .id .av span b{color:var(--acc);font-weight:500}
-.sig{display:flex;align-items:center;gap:18px;margin-top:70px}
+.sig{display:flex;align-items:center;gap:18px}
 .sig img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--acc)}
 .sig .nm{font:italic 400 clamp(30px,3.4vw,42px)/1 var(--serif);letter-spacing:-.01em}
 .sig small{display:block;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:6px}
@@ -289,20 +289,32 @@ footer .fs img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 .contact{text-align:left}
 .contact h2{font-size:clamp(56px,11vw,180px);line-height:.88;font-weight:600;letter-spacing:-.065em}
 .contact h2 em{color:var(--acc)}
-.mail{display:inline-flex;align-items:center;gap:20px;margin-top:50px;font-size:clamp(24px,4vw,56px);font-weight:500;letter-spacing:-.04em;position:relative}
-.mail::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--ink);transform-origin:right;transition:transform .6s var(--ease)}
-.mail:hover::after{transform:scaleX(0)}
-.mail .ar{width:clamp(46px,5vw,72px);height:clamp(46px,5vw,72px);border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;transition:transform .6s var(--ease)}
-.mail:hover .ar{transform:rotate(-45deg)}
-.mail .ar svg{width:45%;height:45%}
-.clinks{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid var(--line)}
-.clinks>*{padding:26px 20px 26px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:color .3s}
-.clinks>*+*{padding-left:20px;border-left:1px solid var(--line)}
-.clinks b{display:block;font-weight:500;font-size:17px;margin-top:6px}
-.clinks a:hover b{color:var(--acc)}
-.clinks svg{width:20px;height:20px;color:var(--mut);flex:none;transition:transform .4s var(--ease),color .3s}
-.clinks a:hover svg{transform:translate(3px,-3px);color:var(--acc)}
-@media(max-width:760px){.clinks{grid-template-columns:1fr}.clinks>*+*{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.c-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:44px}
+.c-intro p{color:var(--mut);max-width:480px;font-size:18px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+@media(max-width:980px){.cgrid{grid-template-columns:1fr}}
+.cc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:28px;overflow:hidden;transition:border-color .4s,transform .6s var(--ease),box-shadow .6s var(--ease)}
+.cc:hover{border-color:color-mix(in srgb,var(--ink) 28%,var(--line));transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.22)}
+.cc::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.cc:hover::after{transform:none}
+.cc-top{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.ci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:var(--bg);flex:none;transition:background .4s,transform .6s var(--ease)}
+.cc:hover .ci{background:var(--acc);color:#fff;transform:rotate(-6deg)}
+.ci svg{width:21px;height:21px}
+.cc-top .st{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font:500 11.5px var(--mono);letter-spacing:.04em;color:var(--mut);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+.cc-top .st i{width:6px;height:6px;border-radius:50%;background:#22c55e}
+.cv{display:block;font-size:clamp(22px,2.1vw,28px);font-weight:600;letter-spacing:-.035em;line-height:1.15;word-break:break-word;font-variant-numeric:tabular-nums}
+.cs{margin-top:8px;color:var(--mut);font-size:14.5px;flex:1}
+.cs b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.ca{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:20px;border-top:1px dashed var(--line)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;font:500 14px var(--sans);border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.pill svg{width:15px;height:15px}
+.pill:hover{border-color:var(--ink)}
+.pill.pr{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.pr:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill.ok{background:#22c55e;border-color:#22c55e;color:#fff}
+.sig-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin-top:64px;padding-top:34px;border-top:1px solid var(--line)}
+.sig-row .sig{margin-top:0}
 footer{border-top:1px solid var(--line);padding:30px 0 40px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut)}
 footer b{color:var(--ink);font-weight:500}
@@ -558,12 +570,30 @@ footer b{color:var(--ink);font-weight:500}
   <div class="wrap">
     <span class="lbl" style="display:block;margin-bottom:30px"><b class="acc" style="font-weight:500">06</b> / Contact</span>
     <h2 class="sp">Let's build<br>something <em>great.</em></h2>
-    <a class="mail rv mag" href="mailto:pm_kansab@esi.dz">pm_kansab@esi.dz <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-    <div class="sig rv"><img src="assets/avatar-sm.jpg" alt="" width="64" height="64"><div><span class="nm">Kansab Mohammed Nabil</span><small>Computer Science Student · Vibe Coder</small></div></div>
-    <div class="clinks rv">
-      <a href="https://github.com/kansabnabil-blip" target="_blank" rel="noopener"><span><span class="lbl">GitHub</span><b>kansabnabil-blip</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a href="mailto:pm_kansab@esi.dz"><span><span class="lbl">Email</span><b>pm_kansab@esi.dz</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <div><span><span class="lbl">Location</span><b>Algiers, Algeria</b></span></div>
+    <div class="c-intro rv"><p>Datathon team, hackathon, internship or a project idea: reach out through any channel below.</p><span class="lbl">Algiers · GMT+1</span></div>
+    <div class="cgrid">
+      <div class="cc rv">
+        <div class="cc-top"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span class="lbl">Email</span><span class="st"><i></i>Preferred</span></div>
+        <a class="cv" href="mailto:pm_kansab@esi.dz">pm_kansab@esi.dz</a>
+        <p class="cs">Academic address · École nationale Supérieure d'Informatique</p>
+        <div class="ca"><a class="pill pr" href="mailto:pm_kansab@esi.dz">Send an email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><button class="pill" data-copy="pm_kansab@esi.dz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div>
+      </div>
+      <div class="cc rv" style="--d:.08s">
+        <div class="cc-top"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="lbl">Phone</span><span class="st">Mobile</span></div>
+        <a class="cv" href="tel:+213563718298">+213 563 71 82 98</a>
+        <p class="cs">Algeria · calls &amp; messages</p>
+        <div class="ca"><a class="pill pr" href="tel:+213563718298">Call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><button class="pill" data-copy="+213563718298"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div>
+      </div>
+      <div class="cc rv" style="--d:.16s">
+        <div class="cc-top"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="lbl">Location</span><span class="st">GMT+1</span></div>
+        <span class="cv">Algiers, Algeria</span>
+        <p class="cs">ESI campus, Oued Smar · local time <b id="ltime">--:--</b></p>
+        <div class="ca"><a class="pill pr" href="https://www.google.com/maps/search/?api=1&amp;query=Algiers%2C%20Algeria" target="_blank" rel="noopener">View on map <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </div>
+    </div>
+    <div class="sig-row rv">
+      <div class="sig"><img src="assets/avatar-sm.jpg" alt="" width="64" height="64"><div><span class="nm">Kansab Mohammed Nabil</span><small>Computer Science Student · Vibe Coder</small></div></div>
+      <a class="pill" href="https://github.com/kansabnabil-blip" target="_blank" rel="noopener">github.com/kansabnabil-blip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </section>
@@ -690,6 +720,9 @@ addEventListener('scroll',sc,{passive:true});sc();
 $('#burger').onclick=()=>$('#menu').classList.toggle('open');
 links.forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
 $('#totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* copy buttons + local time */
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){const t=document.createElement('textarea');t.value=b.dataset.copy;document.body.append(t);t.select();document.execCommand('copy');t.remove()}const l=b.querySelector('span');b.classList.add('ok');l.textContent='Copied';setTimeout(()=>{b.classList.remove('ok');l.textContent='Copy'},1600)}));
+const lt=()=>{try{$('#ltime').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}};lt();setInterval(lt,30000);
 })();
 </script>
 </body>
