@@ -65,7 +65,6 @@
   .hero::before{content:"";position:absolute;inset:0;
     background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
     background-size:40px 40px}
-  .hero-curve{position:absolute;inset:auto 0 0 0;width:100%;height:220px;opacity:.35}
   .formula{position:absolute;font-family:'Amiri',serif;font-style:italic;color:rgba(233,238,251,.18);user-select:none;white-space:nowrap;direction:ltr}
   .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:50px;align-items:center}
   .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,165,36,.15);color:var(--accent);border:1px solid rgba(245,165,36,.35);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
@@ -198,8 +197,62 @@
   .toast{visibility:hidden;opacity:0;position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;z-index:200;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90%;text-align:center}
   .toast.show{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* ===== Animated math background ===== */
+  .bg-math{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 26s ease-in-out infinite alternate}
+  .b1{width:520px;height:520px;background:#c9d3ff;top:-120px;right:-140px}
+  .b2{width:460px;height:460px;background:#ffe3b0;bottom:-140px;left:-120px;animation-duration:32s}
+  .b3{width:380px;height:380px;background:#c8f1e3;top:40%;left:35%;animation-duration:38s;opacity:.35}
+  @keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
+  .sym{position:absolute;bottom:-60px;font-family:'Amiri',serif;color:rgba(47,75,216,.13);font-weight:700;animation:floatUp linear infinite;direction:ltr;white-space:nowrap}
+  @keyframes floatUp{from{transform:translateY(0) rotate(0)}to{transform:translateY(-115vh) rotate(25deg)}}
+  .hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9;-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,.18) 0%,rgba(0,0,0,.35) 35%,#000 62%);mask-image:linear-gradient(to left,rgba(0,0,0,.18) 0%,rgba(0,0,0,.35) 35%,#000 62%)}
+  .hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(47,75,216,.35),transparent 65%);top:-200px;left:-150px;pointer-events:none}
+  .hero-glow.g2{background:radial-gradient(circle,rgba(245,165,36,.18),transparent 65%);top:auto;bottom:-300px;left:auto;right:-100px}
+
+  /* ===== Pomodoro ===== */
+  .pomo{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
+  .pomo-card{position:relative;overflow:hidden;background:radial-gradient(800px 400px at 100% 0,var(--board-2),var(--board));color:var(--chalk);border-radius:24px;padding:32px;box-shadow:0 25px 60px rgba(15,29,58,.25);text-align:center}
+  .pomo-card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+  .pomo-card > *{position:relative}
+  .modes{display:inline-flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:5px;gap:4px;flex-wrap:wrap;justify-content:center}
+  .mode{background:none;border:none;color:#aab4d1;font-weight:700;padding:8px 16px;border-radius:10px;font-size:.92rem;transition:.2s}
+  .mode.active{background:var(--mode-color,var(--primary));color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .ring-wrap{position:relative;width:290px;height:290px;margin:28px auto 22px}
+  .ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:14}
+  .ring-fg{fill:none;stroke:var(--mode-color,var(--primary));stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .5s linear,stroke .4s;filter:drop-shadow(0 0 10px var(--mode-color,var(--primary)))}
+  .ring-ticks line{stroke:rgba(255,255,255,.18);stroke-width:2}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .time{font-size:4.2rem;font-weight:800;color:#fff;direction:ltr;letter-spacing:2px;font-variant-numeric:tabular-nums;line-height:1.1}
+  .time-label{color:#aab4d1;font-weight:700}
+  .pomo-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn-big{padding:13px 34px;font-size:1.05rem;border-radius:14px;min-width:150px}
+  .sessions{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:#aab4d1;font-weight:600;font-size:.92rem}
+  .dots{display:flex;gap:6px}
+  .dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.15);transition:.3s}
+  .dots i.on{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  .pomo-side{display:flex;flex-direction:column;gap:18px}
+  .panel{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .panel h4{font-weight:800;margin-bottom:12px}
+  .steps{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .steps li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2);font-size:.93rem}
+  .steps b{flex:none;width:26px;height:26px;border-radius:8px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:.85rem}
+  .settings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .settings .input{text-align:center;padding:8px}
+  .switch{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-weight:700;font-size:.9rem;color:var(--ink-2)}
+  .switch input{width:44px;height:24px;appearance:none;background:var(--line);border-radius:999px;position:relative;cursor:pointer;transition:.2s}
+  .switch input::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .switch input:checked{background:var(--green)}
+  .switch input:checked::after{right:23px}
+  .pomo-pill{position:fixed;bottom:20px;left:20px;z-index:90;background:var(--board);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:10px 18px;font-weight:800;display:none;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);direction:ltr}
+  .pomo-pill.show{display:flex}
+  .pomo-pill .pd{width:10px;height:10px;border-radius:50%;background:var(--mode-color,var(--primary));animation:pulse 1.2s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+
   /* Responsive */
   @media (max-width:960px){
+    .pomo{grid-template-columns:1fr}
     .hero-grid,.about-grid{grid-template-columns:1fr}
     .portrait-wrap{order:-1;margin-bottom:20px}
     .levels{grid-template-columns:1fr}
@@ -208,6 +261,11 @@
     .filters .field:first-child{grid-column:1/-1}
   }
   @media (max-width:760px){
+    .ring-wrap{width:240px;height:240px}
+    .hero-canvas{opacity:.35;-webkit-mask-image:none;mask-image:none}
+    .formula{display:none}
+    .time{font-size:3.4rem}
+    .b3{display:none}
     .nav-links{display:none;position:absolute;top:68px;right:0;left:0;background:var(--board);flex-direction:column;padding:18px 6%;gap:14px}
     .nav-links.open{display:flex}
     .menu-toggle{display:block}
@@ -222,10 +280,12 @@
     .filters{grid-template-columns:1fr}
     section{padding:60px 0}
   }
-  @media (prefers-reduced-motion:reduce){.orbit,.orbit span{animation:none}}
+  @media (prefers-reduced-motion:reduce){.orbit,.orbit span,.blob,.sym{animation:none}}
 </style>
 </head>
 <body>
+
+<div class="bg-math" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="symbols"></div></div>
 
 <div class="demo-ribbon">⚠️ نسخة تجريبية للعرض فقط — التصميم والواجهة (بدون قاعدة بيانات)</div>
 
@@ -236,6 +296,7 @@
       <a href="#home">الرئيسية</a>
       <a href="#levels">المستويات</a>
       <a href="#resources">الدروس والامتحانات</a>
+      <a href="#pomodoro">مؤقت المراجعة</a>
       <a href="#about">عن الأستاذ</a>
       <a href="#contact">تواصل</a>
     </nav>
@@ -255,16 +316,14 @@
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="home">
-  <div class="formula" style="top:12%;right:4%;font-size:2rem">f'(x) = lim<sub>h→0</sub> (f(x+h) − f(x)) / h</div>
-  <div class="formula" style="top:70%;right:38%;font-size:1.8rem">∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)</div>
+  <div class="formula" style="top:88%;right:30%;font-size:1.6rem">f'(x) = lim<sub>h→0</sub> (f(x+h) − f(x)) / h</div>
+  <div class="formula" style="top:72%;right:46%;font-size:1.6rem">∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)</div>
   <div class="formula" style="top:30%;left:3%;font-size:2.2rem">e<sup>iπ</sup> + 1 = 0</div>
   <div class="formula" style="top:82%;left:6%;font-size:1.7rem">u<sub>n</sub> = u<sub>0</sub> + n·r</div>
   <div class="formula" style="top:5%;left:35%;font-size:1.6rem">Δ = b² − 4ac</div>
   <div class="formula" style="top:55%;left:28%;font-size:1.5rem">ln(ab) = ln a + ln b</div>
-  <svg class="hero-curve" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,110 C100,20 200,20 300,110 S500,200 600,110 S800,20 900,110 S1100,200 1200,110" fill="none" stroke="#f5a524" stroke-width="2.5"/>
-    <path d="M0,180 Q600,-60 1200,180" fill="none" stroke="#6a7ff0" stroke-width="2" stroke-dasharray="6 8"/>
-  </svg>
+  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-glow"></div><div class="hero-glow g2"></div>
 
   <div class="container hero-grid">
     <div>
@@ -327,6 +386,64 @@
 </section>
 
 <!-- ===== ABOUT ===== -->
+<section id="pomodoro">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">ركّز أكثر، راجع أفضل</div>
+      <h2>⏱ مؤقت المراجعة — بومودورو</h2>
+      <p>25 دقيقة تركيز كامل، ثم 5 دقائق راحة. بعد 4 جلسات خذ راحة طويلة.</p>
+    </div>
+    <div class="pomo">
+      <div class="pomo-card" id="pomoCard">
+        <div class="modes">
+          <button class="mode active" data-mode="focus">🎯 تركيز</button>
+          <button class="mode" data-mode="short">☕ راحة قصيرة</button>
+          <button class="mode" data-mode="long">🌙 راحة طويلة</button>
+        </div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 300 300">
+            <g class="ring-ticks" id="ticks"></g>
+            <circle class="ring-bg" cx="150" cy="150" r="120"/>
+            <circle class="ring-fg" id="ringFg" cx="150" cy="150" r="120"/>
+          </svg>
+          <div class="ring-center">
+            <div class="time" id="pomoTime">25:00</div>
+            <div class="time-label" id="pomoLabel">وقت التركيز</div>
+          </div>
+        </div>
+        <div class="pomo-controls">
+          <button class="btn btn-accent btn-big" id="pomoStart">▶ ابدأ</button>
+          <button class="btn btn-ghost" id="pomoReset" title="إعادة">↺ إعادة</button>
+          <button class="btn btn-ghost" id="pomoSkip" title="تخطي">⏭ تخطي</button>
+        </div>
+        <div class="sessions"><span>الدورة:</span><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><span>· جلسات اليوم: <b id="todayCount" style="color:#fff">0</b></span></div>
+      </div>
+      <div class="pomo-side">
+        <div class="panel">
+          <h4>📐 كيف تستعمله؟</h4>
+          <ol class="steps">
+            <li><b>1</b>اختر درساً أو تمريناً واحداً فقط.</li>
+            <li><b>2</b>اضغط «ابدأ» وركّز 25 دقيقة بدون هاتف.</li>
+            <li><b>3</b>عند الجرس خذ 5 دقائق راحة.</li>
+            <li><b>4</b>بعد 4 جلسات خذ راحة طويلة 15 دقيقة.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h4>⚙️ المدة (بالدقائق)</h4>
+          <div class="settings">
+            <div class="field"><label>تركيز</label><input class="input" type="number" min="1" max="90" id="dFocus" value="25"></div>
+            <div class="field"><label>راحة قصيرة</label><input class="input" type="number" min="1" max="30" id="dShort" value="5"></div>
+            <div class="field"><label>راحة طويلة</label><input class="input" type="number" min="1" max="60" id="dLong" value="15"></div>
+          </div>
+          <label class="switch">🔔 تنبيه صوتي عند الانتهاء <input type="checkbox" id="pomoSound" checked></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="pomo-pill" id="pomoPill"><span class="pd"></span><span id="pillTime">25:00</span> ⏱</button>
+
 <section id="about">
   <div class="container about-grid">
     <div class="about-text">
@@ -586,6 +703,130 @@ document.querySelectorAll("#navLinks a").forEach(a=>a.onclick=()=>$("#navLinks")
 
 $("#year").textContent = new Date().getFullYear();
 renderLevels(); render();
+
+/* ========= Floating math symbols (page background) ========= */
+(function(){
+  const syms=["π","∑","∫","√","∞","Δ","θ","λ","f(x)","x²","e^x","ln","dx","≠","≤","∈","ℝ","α","lim","u_n","%","÷","±","∂"];
+  const box=$("#symbols"); const n = innerWidth<760 ? 12 : 24;
+  for(let i=0;i<n;i++){
+    const el=document.createElement("span"); el.className="sym";
+    el.textContent=syms[i%syms.length];
+    el.style.left=(Math.random()*96)+"%";
+    el.style.fontSize=(18+Math.random()*34)+"px";
+    const d=22+Math.random()*28; el.style.animationDuration=d+"s"; el.style.animationDelay=(-Math.random()*d)+"s";
+    box.appendChild(el);
+  }
+})();
+
+/* ========= Hero canvas: live graph with tangent ========= */
+(function(){
+  const c=$("#heroCanvas"), ctx=c.getContext("2d"); let W,H,dpr,t=0;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){ dpr=Math.min(devicePixelRatio||1,2); W=c.clientWidth; H=c.clientHeight; c.width=W*dpr; c.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  addEventListener("resize",size); size();
+  const f=(x)=>Math.sin(x*0.012+t)*H*0.12 + Math.sin(x*0.004-t*0.6)*H*0.06;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const oy=H*0.72, ox=W*0.08;
+    // axes
+    ctx.strokeStyle="rgba(233,238,251,.22)"; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(W,oy); ctx.moveTo(ox,0); ctx.lineTo(ox,H); ctx.stroke();
+    ctx.fillStyle="rgba(233,238,251,.25)";
+    for(let x=ox%40;x<W;x+=40){ ctx.fillRect(x,oy-3,1,6); }
+    for(let y=oy%40;y<H;y+=40){ ctx.fillRect(ox-3,y,6,1); }
+    ctx.font="italic 16px Amiri,serif"; ctx.fillStyle="rgba(233,238,251,.35)";
+    ctx.fillText("x",W-20,oy-8); ctx.fillText("y",ox+8,16);
+    // parabola (dashed)
+    ctx.setLineDash([6,8]); ctx.strokeStyle="rgba(106,127,240,.55)"; ctx.lineWidth=2; ctx.beginPath();
+    for(let x=0;x<=W;x+=6){ const u=(x-W*0.55)/(W*0.35); const y=oy-H*0.55+u*u*H*0.45; x?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.stroke(); ctx.setLineDash([]);
+    // main curve
+    const g=ctx.createLinearGradient(0,0,W,0); g.addColorStop(0,"rgba(245,165,36,.15)"); g.addColorStop(.5,"rgba(245,165,36,.75)"); g.addColorStop(1,"rgba(245,165,36,.15)");
+    ctx.strokeStyle=g; ctx.lineWidth=2.6; ctx.beginPath();
+    for(let x=0;x<=W;x+=4){ const y=oy-H*0.18-f(x); x?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.stroke();
+    // moving point + tangent line
+    const px=(innerWidth<760?W*0.5:W*0.33)+Math.sin(t*0.5)*W*(innerWidth<760?0.35:0.24), py=oy-H*0.18-f(px);
+    const slope=-(f(px+1)-f(px-1))/2, L=90, k=Math.hypot(1,slope);
+    ctx.strokeStyle="rgba(47,224,168,.8)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(px-L/k,py-slope*L/k); ctx.lineTo(px+L/k,py+slope*L/k); ctx.stroke();
+    ctx.setLineDash([3,5]); ctx.strokeStyle="rgba(233,238,251,.3)"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px,oy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle="#2fe0a8"; ctx.beginPath(); ctx.arc(px,py,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="rgba(47,224,168,.25)"; ctx.beginPath(); ctx.arc(px,py,14,0,Math.PI*2); ctx.fill();
+    ctx.font="italic 17px Amiri,serif"; ctx.fillStyle="rgba(47,224,168,.95)";
+    ctx.fillText("f′(x) = "+(slope).toFixed(2), px+16, py-16);
+    if(!reduce){ t+=0.008; requestAnimationFrame(draw); }
+  }
+  draw();
+})();
+
+/* ========= Pomodoro ========= */
+(function(){
+  const MODES={ focus:{label:"وقت التركيز",color:"#2f4bd8",input:"#dFocus"},
+                short:{label:"راحة قصيرة",color:"#16a37a",input:"#dShort"},
+                long:{label:"راحة طويلة",color:"#f5a524",input:"#dLong"} };
+  const C=2*Math.PI*120, fg=$("#ringFg"); fg.style.strokeDasharray=C;
+  $("#ticks").innerHTML=Array.from({length:60},(_,i)=>{const a=i*6*Math.PI/180,r1=136,r2=i%5?141:145;
+    return `<line x1="${150+r1*Math.cos(a)}" y1="${150+r1*Math.sin(a)}" x2="${150+r2*Math.cos(a)}" y2="${150+r2*Math.sin(a)}"/>`}).join("");
+  const todayKey="pomo-"+new Date().toISOString().slice(0,10);
+  let mode="focus", total=0, left=0, endAt=0, timer=null, cycle=0, today=+(localStorage.getItem(todayKey)||0);
+  const baseTitle=document.title;
+  const mins=m=>Math.max(1,Math.min(90,parseInt($(MODES[m].input).value)||1));
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+
+  function paint(){
+    const txt=fmt(left); $("#pomoTime").textContent=txt; $("#pillTime").textContent=txt;
+    fg.style.strokeDashoffset = C*(1-left/total);
+    document.documentElement.style.setProperty("--mode-color",MODES[mode].color);
+    $("#pomoLabel").textContent=MODES[mode].label;
+    document.title = timer ? `⏱ ${txt} — ${MODES[mode].label}` : baseTitle;
+    document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i<cycle));
+    $("#todayCount").textContent=today;
+    $("#pomoStart").textContent = timer ? "⏸ إيقاف مؤقت" : (left<total ? "▶ متابعة" : "▶ ابدأ");
+    updatePill();
+  }
+  function setMode(m){
+    stop(); mode=m; total=left=mins(m)*60;
+    document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===m)); paint();
+  }
+  function tick(){ left=Math.max(0,Math.round((endAt-Date.now())/1000)); if(left===0) finish(); else paint(); }
+  function start(){ endAt=Date.now()+left*1000; timer=setInterval(tick,250); paint(); }
+  function stop(){ clearInterval(timer); timer=null; }
+  function beep(){
+    if(!$("#pomoSound").checked) return;
+    try{ const a=new (window.AudioContext||window.webkitAudioContext)();
+      [0,0.35,0.7].forEach((d,i)=>{ const o=a.createOscillator(), g=a.createGain(); o.frequency.value=[660,880,1046][i];
+        o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(0.0001,a.currentTime+d);
+        g.gain.exponentialRampToValueAtTime(0.3,a.currentTime+d+0.02); g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+d+0.3);
+        o.start(a.currentTime+d); o.stop(a.currentTime+d+0.32); }); }catch(e){}
+  }
+  function finish(skipped){
+    stop(); if(!skipped) beep();
+    if(mode==="focus"){
+      if(!skipped){ today++; localStorage.setItem(todayKey,today); }
+      cycle++; const next = cycle>=4 ? "long" : "short";
+      if(!skipped) toast(next==="long" ? "🎉 أحسنت! 4 جلسات — خذ راحة طويلة" : "✅ انتهت جلسة التركيز — خذ 5 دقائق راحة");
+      setMode(next);
+    } else {
+      if(mode==="long") cycle=0;
+      if(!skipped) toast("💪 انتهت الراحة — هيا نعود للتركيز!");
+      setMode("focus");
+    }
+  }
+  $("#pomoStart").onclick=()=>{ timer ? (stop(),paint()) : start(); };
+  $("#pomoReset").onclick=()=>setMode(mode);
+  $("#pomoSkip").onclick=()=>finish(true);
+  document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  ["#dFocus","#dShort","#dLong"].forEach(id=>$(id).onchange=()=>{ if(!timer) setMode(mode); });
+
+  // floating pill when timer runs and section is off-screen
+  let visible=true;
+  new IntersectionObserver(([e])=>{ visible=e.isIntersecting; updatePill(); },{threshold:.2}).observe($("#pomoCard"));
+  function updatePill(){ $("#pomoPill").classList.toggle("show", !!timer && !visible); }
+  $("#pomoPill").onclick=()=>$("#pomodoro").scrollIntoView({behavior:"smooth"});
+  setMode("focus");
+})();
 </script>
 </body>
 </html>
