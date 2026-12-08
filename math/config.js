@@ -5,8 +5,8 @@
    ===================================================================== */
 window.SITE_CONFIG = {
   // --- Connection (see backend/SETUP.md) ---------------------------
-  supabaseUrl: "",      // e.g. "https://abcdefgh.supabase.co"
-  supabaseAnonKey: "",  // Project Settings -> API: anon / publishable key (safe to be public)
+  supabaseUrl: "https://sfwcxakoafxyfurxerpd.supabase.co",
+  supabaseAnonKey: "sb_publishable_mY0my4h1Lrs_gxjxtMS-oQ_i2lWLc0b", // publishable key: safe to be public
   workerUrl: "",        // e.g. "https://nabil-math-files.yourname.workers.dev"
   maxUploadMB: 50,      // keep the same as MAX_UPLOAD_MB in the Worker
   storageQuotaGB: 10,   // Cloudflare R2 free storage, used for the gauge in the admin panel
