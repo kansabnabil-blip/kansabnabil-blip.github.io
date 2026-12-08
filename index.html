@@ -72,6 +72,9 @@ header.s{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;letter-spacing:-.01em}
 .brand i{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 13px var(--sans);font-style:normal}
 .brand i b{color:var(--acc)}
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);transition:transform .5s var(--ease)}
+.brand:hover img{transform:rotate(-8deg) scale(1.08)}
+.avail img{width:26px;height:26px;border-radius:50%;object-fit:cover;margin-left:-4px}
 .nav ul{display:flex;gap:4px;list-style:none;padding:5px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--card) 70%,transparent)}
 .nav ul a{display:block;padding:7px 15px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mut);transition:color .3s,background .3s}
 .nav ul a:hover{color:var(--ink)}
@@ -154,9 +157,19 @@ section{padding:clamp(90px,12vw,170px) 0}
 @media(max-width:860px){.ab{grid-template-columns:1fr}}
 .ab .pic{position:sticky;top:110px;align-self:start}
 .id{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:22px;overflow:hidden}
-.id .av{aspect-ratio:1;border-radius:14px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 64px var(--sans);letter-spacing:-.05em;position:relative;overflow:hidden;margin-bottom:18px}
-.id .av em{color:var(--acc)}
-.id .av pre{position:absolute;inset:0;font:9px/1.15 var(--mono);color:var(--bg);opacity:.08;white-space:pre-wrap;word-break:break-all;padding:8px;overflow:hidden}
+.id .av{aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden;margin-bottom:18px;background:var(--ink)}
+.id .av img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transform:scale(1.04);transition:filter .8s var(--ease),transform 1.2s var(--ease)}
+.id:hover .av img{filter:none;transform:scale(1)}
+.id .av::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:1;transition:opacity .8s}
+.id:hover .av::after{opacity:0}
+.id .av span{position:absolute;left:10px;bottom:10px;font:500 11px var(--mono);color:#fff;background:rgba(17,17,16,.7);padding:4px 8px;border-radius:6px;backdrop-filter:blur(6px)}
+.id .av span b{color:var(--acc);font-weight:500}
+.sig{display:flex;align-items:center;gap:18px;margin-top:70px}
+.sig img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--acc)}
+.sig .nm{font:italic 400 clamp(30px,3.4vw,42px)/1 var(--serif);letter-spacing:-.01em}
+.sig small{display:block;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+footer .fs{display:inline-flex;align-items:center;gap:10px}
+footer .fs img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 .id h3{font-size:18px;font-weight:600;letter-spacing:-.02em}
 .id p{font-size:14px;color:var(--mut)}
 .id ul{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
@@ -313,7 +326,7 @@ footer b{color:var(--ink);font-weight:500}
 
 <header id="hd">
   <div class="wrap nav">
-    <a href="#top" class="brand"><i>N<b>.</b></i>Nabil Kansab</a>
+    <a href="#top" class="brand"><img src="assets/avatar-sm.jpg" alt="Kansab Mohammed Nabil" width="34" height="34">Nabil Kansab</a>
     <ul id="menu">
       <li><a href="#about">About</a></li>
       <li><a href="#stack">Stack</a></li>
@@ -336,7 +349,7 @@ footer b{color:var(--ink);font-weight:500}
 <div class="wrap hero">
   <div class="hero-g">
     <div>
-      <div class="avail rv"><i></i>Open to datathons, hackathons & team projects</div>
+      <div class="avail rv"><img src="assets/avatar-sm.jpg" alt="" width="26" height="26"><i></i>Open to datathons, hackathons & team projects</div>
       <h1 class="sp" id="h1">Kansab<br>Mohammed <em>Nabil</em></h1>
       <p class="tagline rv" style="--d:.35s">Computer Science Student at <b>ESI Algiers</b> &amp; <em>vibe coder</em>. I write
         <span class="rot" id="rot"><span class="on">C &amp; x86 assembly.</span><span>algorithms in C.</span><span>CTF write-ups.</span><span>ideas into code, fast.</span></span></p>
@@ -367,7 +380,7 @@ footer b{color:var(--ink);font-weight:500}
     <div class="ab">
       <div class="pic rv">
         <div class="id">
-          <div class="av"><pre>01001110 01000001 01000010 01001001 01001100 00100000 01001011 01000001 01001110 01010011 01000001 01000010 01001110 01000001 01000010 01001001 01001100 00100000 01001011 01000001 01001110 01010011 01000001 01000010 01001110 01000001 01000010 01001001 01001100 00100000 01001011 01000001 01001110 01010011 01000001 01000010 01001110 01000001 01000010 01001001 01001100 00100000 01001011 01000001 01001110 01010011 01000001 01000010 01001110 01000001 01000010 01001001 01001100 00100000 01001011 01000001 01001110 01010011 01000001 01000010</pre>KM<em>N</em></div>
+          <div class="av"><img src="assets/avatar.jpg" alt="Portrait of Kansab Mohammed Nabil" width="640" height="640" loading="lazy"><span>nabil<b>.</b>jpg · hover me</span></div>
           <h3>Kansab Mohammed Nabil</h3>
           <p>Computer Science Student &amp; Vibe Coder</p>
           <ul>
@@ -546,6 +559,7 @@ footer b{color:var(--ink);font-weight:500}
     <span class="lbl" style="display:block;margin-bottom:30px"><b class="acc" style="font-weight:500">06</b> / Contact</span>
     <h2 class="sp">Let's build<br>something <em>great.</em></h2>
     <a class="mail rv mag" href="mailto:pm_kansab@esi.dz">pm_kansab@esi.dz <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <div class="sig rv"><img src="assets/avatar-sm.jpg" alt="" width="64" height="64"><div><span class="nm">Kansab Mohammed Nabil</span><small>Computer Science Student · Vibe Coder</small></div></div>
     <div class="clinks rv">
       <a href="https://github.com/kansabnabil-blip" target="_blank" rel="noopener"><span><span class="lbl">GitHub</span><b>kansabnabil-blip</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <a href="mailto:pm_kansab@esi.dz"><span><span class="lbl">Email</span><b>pm_kansab@esi.dz</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
@@ -556,7 +570,7 @@ footer b{color:var(--ink);font-weight:500}
 </main>
 
 <footer>
-  <div class="wrap"><span>© <span id="yr"></span> <b>Kansab Mohammed Nabil</b> · Computer Science Student &amp; Vibe Coder</span><span>Built with HTML, CSS &amp; JS · <button class="top-btn" id="totop">Back to top ↑</button></span></div>
+  <div class="wrap"><span class="fs"><img src="assets/avatar-sm.jpg" alt="" width="24" height="24"><span>© <span id="yr"></span> <b>Kansab Mohammed Nabil</b> · Computer Science Student &amp; Vibe Coder</span></span><span>Built with HTML, CSS &amp; JS · <button class="top-btn" id="totop">Back to top ↑</button></span></div>
 </footer>
 
 <script>
