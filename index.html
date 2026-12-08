@@ -70,7 +70,7 @@ em,.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spac
 header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
 header.s{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap;font-weight:600;font-size:16px;letter-spacing:-.01em}
 .brand i{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 13px var(--sans);font-style:normal}
 .brand i b{color:var(--acc)}
 .nk .nk-bg{fill:var(--ink)}.nk .nk-fg{fill:var(--bg)}.nk .nk-cur{fill:var(--acc)}
@@ -86,13 +86,16 @@ footer .fs .nk{width:24px;height:24px}
 .nav ul a:hover{color:var(--ink)}
 .nav ul a.on{background:var(--ink);color:var(--bg)}
 .nr{display:flex;align-items:center;gap:14px}
-.clock{font:500 12px var(--mono);color:var(--mut);white-space:nowrap}
+.clock{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono);color:var(--mut);white-space:nowrap;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.clock b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}.clock .fl{font-size:14px;line-height:1}
+.clock .gmt{color:var(--acc)}
 .tg{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .5s var(--ease),border-color .3s}
 .tg:hover{transform:rotate(180deg);border-color:var(--ink)}
 .tg svg{width:17px;height:17px}
 #prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0}
 #burger{display:none}
-@media(max-width:1020px){.clock{display:none}}
+@media(max-width:1100px){.clock .gmt{display:none}}
+@media(max-width:560px){.clock{display:none}}
 @media(max-width:860px){
   .nav ul{position:fixed;top:72px;left:var(--pad);right:var(--pad);flex-direction:column;border-radius:18px;padding:10px;background:var(--card);box-shadow:0 30px 60px -20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(-10px);transition:opacity .3s,transform .4s var(--ease)}
   .nav ul.open{opacity:1;pointer-events:auto;transform:none}
@@ -345,7 +348,7 @@ footer b{color:var(--ink);font-weight:500}
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nr">
-      <span class="clock" id="clock">ALG --:--</span>
+      <span class="clock" title="Local time in Algeria (GMT+1)"><span class="fl">🇩🇿</span> ALGERIA · <b id="clock">--:--:--</b> <span class="gmt">GMT+1</span></span>
       <button class="tg" id="tg" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
       <button id="burger" aria-label="Menu"><span></span></button>
     </div>
@@ -624,7 +627,7 @@ if(RM){ld.style.display='none';start();}
 else{let p=0;const t=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*9));$('#ldn').textContent=String(p).padStart(3,'0');$('#ldb').style.width=p+'%';$('#ldt').textContent=msgs[Math.min(3,Math.floor(p/34))];if(p>=100){clearInterval(t);setTimeout(start,250)}},40);}
 
 /* clock */
-const clk=()=>{try{$('#clock').textContent='ALGIERS '+new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}catch(e){}};clk();setInterval(clk,1000);
+const clk=()=>{try{$('#clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}catch(e){}};clk();setInterval(clk,1000);
 
 /* theme */
 $('#tg').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}setTimeout(readC,20);document.querySelector('meta[name=theme-color]').content=n==='dark'?'#0f0f0e':'#f3f1ec'};
