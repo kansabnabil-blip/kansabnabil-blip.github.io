@@ -16,7 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kansabnabil-blip.github.io/og-image.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111110'/%3E%3Ctext x='50%25' y='57%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23ff5a1f'%3EN.%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/logo/nk-mark.svg">
+<link rel="apple-touch-icon" href="assets/logo/nk-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -72,9 +73,14 @@ header.s{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;letter-spacing:-.01em}
 .brand i{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 13px var(--sans);font-style:normal}
 .brand i b{color:var(--acc)}
-.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);transition:transform .5s var(--ease)}
-.brand:hover img{transform:rotate(-8deg) scale(1.08)}
-.avail img{width:26px;height:26px;border-radius:50%;object-fit:cover;margin-left:-4px}
+.nk .nk-bg{fill:var(--ink)}.nk .nk-fg{fill:var(--bg)}.nk .nk-cur{fill:var(--acc)}
+.nk.blink .nk-cur{animation:bl 1.1s steps(1) infinite}
+.brand .nk{width:34px;height:34px;transition:transform .5s var(--ease)}
+.brand:hover .nk{transform:rotate(-8deg) scale(1.08)}
+.brand:hover .nk-cur{animation:bl .8s steps(1) infinite}
+.id .av-nk{aspect-ratio:1;border-radius:14px;margin-bottom:18px;display:block;width:100%;height:auto}
+.sig .nk{width:64px;height:64px;flex:none}
+footer .fs .nk{width:24px;height:24px}
 .nav ul{display:flex;gap:4px;list-style:none;padding:5px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--card) 70%,transparent)}
 .nav ul a{display:block;padding:7px 15px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mut);transition:color .3s,background .3s}
 .nav ul a:hover{color:var(--ink)}
@@ -157,19 +163,10 @@ section{padding:clamp(90px,12vw,170px) 0}
 @media(max-width:860px){.ab{grid-template-columns:1fr}}
 .ab .pic{position:sticky;top:110px;align-self:start}
 .id{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:22px;overflow:hidden}
-.id .av{aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden;margin-bottom:18px;background:var(--ink)}
-.id .av img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transform:scale(1.04);transition:filter .8s var(--ease),transform 1.2s var(--ease)}
-.id:hover .av img{filter:none;transform:scale(1)}
-.id .av::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:1;transition:opacity .8s}
-.id:hover .av::after{opacity:0}
-.id .av span{position:absolute;left:10px;bottom:10px;font:500 11px var(--mono);color:#fff;background:rgba(17,17,16,.7);padding:4px 8px;border-radius:6px;backdrop-filter:blur(6px)}
-.id .av span b{color:var(--acc);font-weight:500}
 .sig{display:flex;align-items:center;gap:18px}
-.sig img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--acc)}
 .sig .nm{font:italic 400 clamp(30px,3.4vw,42px)/1 var(--serif);letter-spacing:-.01em}
 .sig small{display:block;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:6px}
 footer .fs{display:inline-flex;align-items:center;gap:10px}
-footer .fs img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 .id h3{font-size:18px;font-weight:600;letter-spacing:-.02em}
 .id p{font-size:14px;color:var(--mut)}
 .id ul{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
@@ -338,7 +335,7 @@ footer b{color:var(--ink);font-weight:500}
 
 <header id="hd">
   <div class="wrap nav">
-    <a href="#top" class="brand"><img src="assets/avatar-sm.jpg" alt="Kansab Mohammed Nabil" width="34" height="34">Nabil Kansab</a>
+    <a href="#top" class="brand"><svg class="nk " viewBox="0 0 512 512" aria-hidden="true"><rect class="nk-bg" width="512" height="512" rx="116"/><path class="nk-fg" transform="translate(68.1,343.0)" d="M153.72265625 -171.69921875V0.0H125.8359375L45.056640625 -116.962890625H43.55859375V0.0H12.4453125V-171.69921875H40.33203125L121.111328125 -54.736328125H122.609375V-171.69921875ZM163.27328125 0.0V-171.69921875H194.3865625V-92.763671875H196.46078125L263.52718749999997 -171.69921875H301.43929687499997L235.064296875 -94.607421875L302.01546874999997 0.0H264.56429687499997L213.400234375 -73.51953125L194.3865625 -51.048828125V0.0Z"/><rect class="nk-cur" x="385.9" y="300" width="58" height="43" rx="7"/></svg>Nabil Kansab</a>
     <ul id="menu">
       <li><a href="#about">About</a></li>
       <li><a href="#stack">Stack</a></li>
@@ -361,7 +358,7 @@ footer b{color:var(--ink);font-weight:500}
 <div class="wrap hero">
   <div class="hero-g">
     <div>
-      <div class="avail rv"><img src="assets/avatar-sm.jpg" alt="" width="26" height="26"><i></i>Open to datathons, hackathons & team projects</div>
+      <div class="avail rv"><i></i>Open to datathons, hackathons & team projects</div>
       <h1 class="sp" id="h1">Kansab<br>Mohammed <em>Nabil</em></h1>
       <p class="tagline rv" style="--d:.35s">Computer Science Student at <b>ESI Algiers</b> &amp; <em>vibe coder</em>. I write
         <span class="rot" id="rot"><span class="on">C &amp; x86 assembly.</span><span>algorithms in C.</span><span>CTF write-ups.</span><span>ideas into code, fast.</span></span></p>
@@ -392,7 +389,7 @@ footer b{color:var(--ink);font-weight:500}
     <div class="ab">
       <div class="pic rv">
         <div class="id">
-          <div class="av"><img src="assets/avatar.jpg" alt="Portrait of Kansab Mohammed Nabil" width="640" height="640" loading="lazy"><span>nabil<b>.</b>jpg · hover me</span></div>
+          <svg class="nk av-nk blink" viewBox="0 0 512 512" aria-hidden="true"><rect class="nk-bg" width="512" height="512" rx="116"/><path class="nk-fg" transform="translate(68.1,343.0)" d="M153.72265625 -171.69921875V0.0H125.8359375L45.056640625 -116.962890625H43.55859375V0.0H12.4453125V-171.69921875H40.33203125L121.111328125 -54.736328125H122.609375V-171.69921875ZM163.27328125 0.0V-171.69921875H194.3865625V-92.763671875H196.46078125L263.52718749999997 -171.69921875H301.43929687499997L235.064296875 -94.607421875L302.01546874999997 0.0H264.56429687499997L213.400234375 -73.51953125L194.3865625 -51.048828125V0.0Z"/><rect class="nk-cur" x="385.9" y="300" width="58" height="43" rx="7"/></svg>
           <h3>Kansab Mohammed Nabil</h3>
           <p>Computer Science Student &amp; Vibe Coder</p>
           <ul>
@@ -592,7 +589,7 @@ footer b{color:var(--ink);font-weight:500}
       </div>
     </div>
     <div class="sig-row rv">
-      <div class="sig"><img src="assets/avatar-sm.jpg" alt="" width="64" height="64"><div><span class="nm">Kansab Mohammed Nabil</span><small>Computer Science Student · Vibe Coder</small></div></div>
+      <div class="sig"><svg class="nk " viewBox="0 0 512 512" aria-hidden="true"><rect class="nk-bg" width="512" height="512" rx="116"/><path class="nk-fg" transform="translate(68.1,343.0)" d="M153.72265625 -171.69921875V0.0H125.8359375L45.056640625 -116.962890625H43.55859375V0.0H12.4453125V-171.69921875H40.33203125L121.111328125 -54.736328125H122.609375V-171.69921875ZM163.27328125 0.0V-171.69921875H194.3865625V-92.763671875H196.46078125L263.52718749999997 -171.69921875H301.43929687499997L235.064296875 -94.607421875L302.01546874999997 0.0H264.56429687499997L213.400234375 -73.51953125L194.3865625 -51.048828125V0.0Z"/><rect class="nk-cur" x="385.9" y="300" width="58" height="43" rx="7"/></svg><div><span class="nm">Kansab Mohammed Nabil</span><small>Computer Science Student · Vibe Coder</small></div></div>
       <a class="pill" href="https://github.com/kansabnabil-blip" target="_blank" rel="noopener">github.com/kansabnabil-blip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
@@ -600,7 +597,7 @@ footer b{color:var(--ink);font-weight:500}
 </main>
 
 <footer>
-  <div class="wrap"><span class="fs"><img src="assets/avatar-sm.jpg" alt="" width="24" height="24"><span>© <span id="yr"></span> <b>Kansab Mohammed Nabil</b> · Computer Science Student &amp; Vibe Coder</span></span><span>Built with HTML, CSS &amp; JS · <button class="top-btn" id="totop">Back to top ↑</button></span></div>
+  <div class="wrap"><span class="fs"><svg class="nk " viewBox="0 0 512 512" aria-hidden="true"><rect class="nk-bg" width="512" height="512" rx="116"/><path class="nk-fg" transform="translate(68.1,343.0)" d="M153.72265625 -171.69921875V0.0H125.8359375L45.056640625 -116.962890625H43.55859375V0.0H12.4453125V-171.69921875H40.33203125L121.111328125 -54.736328125H122.609375V-171.69921875ZM163.27328125 0.0V-171.69921875H194.3865625V-92.763671875H196.46078125L263.52718749999997 -171.69921875H301.43929687499997L235.064296875 -94.607421875L302.01546874999997 0.0H264.56429687499997L213.400234375 -73.51953125L194.3865625 -51.048828125V0.0Z"/><rect class="nk-cur" x="385.9" y="300" width="58" height="43" rx="7"/></svg><span>© <span id="yr"></span> <b>Kansab Mohammed Nabil</b> · Computer Science Student &amp; Vibe Coder</span></span><span>Built with HTML, CSS &amp; JS · <button class="top-btn" id="totop">Back to top ↑</button></span></div>
 </footer>
 
 <script>
