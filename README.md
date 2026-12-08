@@ -31,7 +31,7 @@ I like understanding how things work from the bits up, so my foundations are bui
 
 ### 🌐 This repository
 
-Source code of my portfolio, live at **[kansabnabil-blip.github.io](https://kansabnabil-blip.github.io/)**: a single-page site with a neural-network + binary-rain background, a boot-sequence intro and a typing terminal, built in plain HTML, CSS and JavaScript and deployed on GitHub Pages.
+Source code of my portfolio, live at **[kansabnabil-blip.github.io](https://kansabnabil-blip.github.io/)**: a single-page site with an editorial design, a real-time ASCII torus, an interactive binary dot-grid background and a light/dark theme, built in plain HTML, CSS and JavaScript and deployed on GitHub Pages.
 
 ```c
 while (1) { learn(); build(); capture_the_flag(); }
