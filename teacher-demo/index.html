@@ -89,7 +89,8 @@
   .portrait small{display:block;color:#9fb0dc;font-size:.8rem;margin-top:8px}
 
   /* ===== Sections ===== */
-  section{padding:80px 0}
+  section{padding:80px 0;scroll-margin-top:68px}
+  .grp{scroll-margin-top:80px}
   .section-head{text-align:center;margin-bottom:44px}
   .section-head .kicker{color:var(--primary);font-weight:800;font-size:.9rem;letter-spacing:.5px}
   .section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-top:4px}
@@ -337,6 +338,193 @@
   .pomo-pill .pd{width:10px;height:10px;border-radius:50%;background:var(--mode-color);animation:pulse 1.2s infinite}
   @keyframes pulse{50%{opacity:.3}}
 
+  /* ===== Announcement strip ===== */
+  .announce{background:linear-gradient(90deg,#fff4de,#ffe7b8);border-bottom:1px solid #f3d9a6;color:#5a3d00;font-weight:700;font-size:.9rem;cursor:pointer}
+  .announce .container{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 0;flex-wrap:wrap;text-align:center}
+  .announce b{color:var(--ink)}
+  .announce .go{background:var(--red);color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem}
+
+  /* ===== Teacher-only panels ===== */
+  .t-panel{display:none;background:#e9f8f2;border:1.5px dashed var(--green);border-radius:var(--radius);padding:16px 22px;margin-bottom:22px;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  body.is-teacher .t-panel{display:flex}
+  .t-panel b{color:#0d6e52}
+  .t-only{display:none!important}
+  body.is-teacher .t-only{display:inline-flex!important}
+
+  /* ===== Videos ===== */
+  #videos{background:linear-gradient(180deg,rgba(47,75,216,.04),transparent)}
+  .v-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s;cursor:pointer}
+  .vcard:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .vthumb{position:relative;aspect-ratio:16/9;background:radial-gradient(500px 200px at 80% 0,var(--board-2),var(--board));display:grid;place-items:center;overflow:hidden}
+  .vthumb::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px}
+  .vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .vthumb .fx{position:absolute;top:18%;font:italic 2.3rem Amiri,serif;color:rgba(255,255,255,.85);direction:ltr;white-space:nowrap}
+  .vplay{position:relative;width:62px;height:42px;border-radius:12px;background:#e5383b;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35);margin-top:46px;transition:.2s}
+  .vplay::after{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+  .vthumb.has-img .vplay{margin-top:0}
+  .vcard:hover .vplay{transform:scale(1.08)}
+  .vdur{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.8);color:#fff;font-size:.75rem;font-weight:700;padding:1px 7px;border-radius:6px;direction:ltr}
+  .vyt{position:absolute;top:10px;left:10px;background:#fff;color:#e5383b;font-size:.68rem;font-weight:800;padding:1px 8px;border-radius:6px;direction:ltr}
+  .vbody{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .vbody .ch{color:#e5383b;font-weight:800;font-size:.78rem}
+  .vbody h4{font-size:1.02rem;font-weight:800;line-height:1.5;margin-top:-6px}
+  .vbody .row-b{display:flex;gap:6px;margin-top:auto}
+  .vbody .row-b .btn{flex:1}
+  .player{width:min(900px,100%)!important;padding:0!important;overflow:hidden}
+  .screen{position:relative;aspect-ratio:16/9;background:radial-gradient(800px 380px at 80% 0,var(--board-2),var(--board));display:grid;place-items:center;color:#fff;text-align:center}
+  .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .screen .fx{font:italic 3.2rem Amiri,serif;direction:ltr}
+  .screen p{color:#aab4d1;font-size:.95rem;margin-top:8px}
+  .pinfo{padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .pinfo h3{font-size:1.2rem;font-weight:800;margin:0}
+  .pinfo p{color:var(--muted);font-size:.9rem}
+  .pdf-chip{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border:1px solid #f3d9a6;border-radius:12px;padding:8px 14px;font-weight:700;font-size:.88rem;cursor:pointer}
+  .ok-msg{color:var(--green);font-size:.8rem;font-weight:700}
+  .bad-msg{color:var(--red);font-size:.8rem;font-weight:700}
+  .yt-prev{display:none;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .yt-prev.show{display:block}
+  .yt-prev img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+
+  /* ===== Courses ===== */
+  .c-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .ccard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .ccard .ch{background:radial-gradient(400px 160px at 80% 0,var(--board-2),var(--board));color:#fff;padding:18px 18px 16px;position:relative}
+  .ctag{display:inline-block;background:rgba(245,165,36,.18);color:var(--accent);border:1px solid rgba(245,165,36,.4);border-radius:999px;font-size:.75rem;font-weight:800;padding:1px 10px}
+  .ctag.open{background:rgba(47,224,168,.15);color:#2fe0a8;border-color:rgba(47,224,168,.4)}
+  .ctag.full{background:rgba(224,72,72,.2);color:#ff8f8f;border-color:rgba(224,72,72,.5)}
+  .ctag.closed{background:rgba(255,255,255,.1);color:#c3cbe3;border-color:rgba(255,255,255,.25)}
+  .ccard h3{font-size:1.1rem;font-weight:800;margin-top:8px;line-height:1.5}
+  .ccard .bgfx{position:absolute;left:16px;top:10px;font:italic 1.8rem Amiri,serif;color:rgba(255,255,255,.18);direction:ltr}
+  .cb{padding:16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .crow{display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--ink-2);font-weight:600}
+  .crow i{font-style:normal;flex:none;width:28px;height:28px;border-radius:8px;background:var(--primary-soft);display:grid;place-items:center;font-size:.85rem}
+  .seats .t{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--muted);margin:4px 0 5px}
+  .seats .t b{color:var(--ink)}
+  .sbar{height:9px;background:#edf0f6;border-radius:999px;overflow:hidden}
+  .sbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),#2fc49a);transition:width .5s}
+  .sbar i.warn{background:linear-gradient(90deg,var(--accent),#f08a24)}
+  .sbar i.red{background:var(--red)}
+  .price{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted);font-weight:700}
+  .price b{color:var(--green);font-size:1.05rem}
+  .cta{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:8px}
+  .cta .btn{width:100%}
+  .btn-wait{background:var(--accent-soft);color:#8a5a00;border:1.5px solid #f3d9a6}
+  .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none!important}
+  .t-acts{display:none;gap:6px}
+  body.is-teacher .t-acts{display:flex}
+  .t-acts .btn{flex:1}
+
+  /* modal extras */
+  .modal{max-height:92vh;overflow:auto}
+  .modal.wide{width:min(720px,100%)}
+  .modal .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .m-head{margin:-30px -30px 18px;padding:20px 30px;background:radial-gradient(500px 160px at 80% 0,var(--board-2),var(--board));color:#fff}
+  .m-head h3{color:#fff}
+  .m-head p{color:#aab4d1;font-size:.9rem}
+  .note-ok{background:#eefaf5;border:1px solid #bfe9d8;color:#0d6e52;border-radius:12px;padding:10px 14px;font-size:.86rem;font-weight:600}
+  .note-warn{background:#fff4de;border:1px solid #f3d9a6;color:#6b4a00;border-radius:12px;padding:10px 14px;font-size:.86rem;font-weight:600}
+  .field small{color:var(--muted);font-weight:600;font-size:.78rem}
+  .stepper{display:flex;align-items:center;gap:8px}
+  .stepper button{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:1.3rem;font-weight:800;color:var(--primary)}
+  .stepper button:disabled{opacity:.35;cursor:not-allowed}
+  .stepper input{text-align:center;font-weight:800;font-size:1.1rem}
+  .checks{display:flex;flex-wrap:wrap;gap:8px}
+  .checks label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:700;cursor:pointer}
+  .checks input{accent-color:var(--primary)}
+  .checks label:has(input:checked){border-color:var(--primary);background:var(--primary-soft);color:var(--primary-2)}
+  .switch{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9rem;cursor:pointer}
+  .switch input{width:18px;height:18px;accent-color:var(--green)}
+  .ok-box{text-align:center}
+  .ok-box .bigc{width:70px;height:70px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:2.2rem;margin:0 auto 12px}
+  .ok-box.wait .bigc{background:var(--accent)}
+  .ok-box code{display:inline-block;background:var(--primary-soft);color:var(--primary);border-radius:8px;padding:2px 12px;font-weight:800;font-size:1.3rem;direction:ltr;margin:6px 0}
+  .ok-box p{color:var(--ink-2);font-size:.92rem}
+
+  /* ===== Teacher dashboard ===== */
+  #dashboard{display:none;padding:40px 0 50px;background:linear-gradient(180deg,#e9f8f2,transparent)}
+  body.is-teacher #dashboard{display:block}
+  .dash{background:#fff;border:1.5px dashed var(--green);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+  .dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .dash-head h2{font-size:1.5rem;font-weight:800;color:#0d6e52}
+  .dash-head p{color:var(--muted);font-size:.9rem}
+  .d-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+  .d-tab{background:#f1f4fa;border:none;border-radius:10px;padding:8px 16px;font-weight:800;font-size:.9rem;color:var(--ink-2)}
+  .d-tab.on{background:var(--green);color:#fff}
+  .d-tab.link{background:none;border:1.5px solid var(--line)}
+  .d-pane{display:none}.d-pane.on{display:block}
+  .d-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .d-top select{width:auto;min-width:280px;font-weight:700}
+  .seg{display:inline-flex;background:#f1f4fa;border-radius:12px;padding:4px}
+  .seg button{background:none;border:none;padding:7px 14px;border-radius:9px;font-weight:700;font-size:.88rem;color:var(--muted)}
+  .seg button.on{background:var(--ink);color:#fff}
+  .d-search{flex:1;min-width:180px}
+  .d-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+  .dk{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:#fbfcfe}
+  .dk span{font-size:.78rem;color:var(--muted);font-weight:700}
+  .dk b{display:block;font-size:1.5rem;font-weight:800;line-height:1.3}
+  .dk.g b{color:var(--green)}.dk.r b{color:var(--red)}.dk.a b{color:#c47f00}.dk.p b{color:var(--primary)}
+  .bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+  .bcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbfcfe;border-top:5px solid var(--c);cursor:pointer}
+  .bcard .top{display:flex;justify-content:space-between;align-items:center}
+  .bcard h4{font-weight:800;color:var(--c)}
+  .bcard .n{font-size:1.6rem;font-weight:800}
+  .bcard .sbar{height:7px;margin:6px 0}
+  .bcard .sbar i{background:var(--c)}
+  .pills{display:flex;gap:6px;flex-wrap:wrap;font-size:.76rem;font-weight:700}
+  .pills span{border-radius:999px;padding:1px 9px}
+  .pp{background:#e3f6ef;color:#0d6e52}.pu{background:#fdeeee;color:var(--red)}.pm{background:#f1f4fa;color:var(--ink-2)}.pw{background:#fff4de;color:#8a5a00}
+  .grp{border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden}
+  .gh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,#fff,color-mix(in srgb,var(--c) 10%,#fff));border-bottom:1px solid var(--line);border-right:6px solid var(--c)}
+  .gh h4{font-size:1.05rem;font-weight:800;color:var(--c)}
+  .gh .cnt{background:var(--c);color:#fff;border-radius:999px;padding:0 11px;font-weight:800;font-size:.85rem}
+  .gh .sm{font-size:.84rem;font-weight:700;color:var(--muted)}
+  .gh .acts{margin-inline-start:auto;display:flex;gap:6px}
+  .tbl-wrap{overflow-x:auto}
+  .dtable{width:100%;border-collapse:collapse;font-size:.88rem;min-width:760px}
+  .dtable th{background:#f6f8fc;color:var(--ink-2);font-weight:800;text-align:right;padding:8px 12px;font-size:.8rem;white-space:nowrap}
+  .dtable td{padding:8px 12px;border-top:1px solid var(--line);font-weight:600;vertical-align:middle}
+  .dtable td.ltr{direction:ltr;text-align:right;color:var(--ink-2);white-space:nowrap}
+  .dtable tr.wait td{background:#fffaf0}
+  .paybtn{display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:0;font-weight:800;font-size:.8rem}
+  .paybtn .box{width:20px;height:20px;border-radius:6px;border:2px solid #c3cbe0;display:grid;place-items:center;color:#fff;font-size:.72rem}
+  .paybtn.on .box{background:var(--green);border-color:var(--green)}
+  .paybtn .lbl{border-radius:999px;padding:1px 10px;background:#fdeeee;color:var(--red)}
+  .paybtn.on .lbl{background:#e3f6ef;color:#0d6e52}
+  .xbtn{border:none;background:none;color:#9aa5c0;font-size:1rem;padding:2px 6px;border-radius:6px}
+  .xbtn:hover{color:var(--red);background:#fdeeee}
+  .empty-s{padding:26px;text-align:center;color:var(--muted);font-weight:700}
+  .wl-head{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-weight:800;color:#8a5a00}
+  .clist{display:flex;flex-direction:column;gap:10px}
+  .citem{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+  .citem h4{font-weight:800}
+  .citem .sub{color:var(--muted);font-size:.85rem;font-weight:600}
+  .citem .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .st{border-radius:999px;padding:1px 10px;font-size:.75rem;font-weight:800;margin-inline-start:6px}
+  .st.open{background:#e3f6ef;color:#0d6e52}.st.full{background:#fdeeee;color:var(--red)}.st.closed{background:#f1f4fa;color:var(--muted)}
+  .sform{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;margin-bottom:14px}
+
+  @media (max-width:960px){
+    .d-kpis{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:760px){
+    .d-kpis{grid-template-columns:1fr 1fr}
+    .d-top select{min-width:0;width:100%}
+    .modal .row3{grid-template-columns:1fr}
+    .citem{grid-template-columns:1fr}
+    .citem .acts{justify-content:flex-start}
+    .sform{grid-template-columns:1fr}
+    .dash{padding:16px}
+    .dtable{min-width:0;font-size:.84rem}
+    .dtable .hm{display:none}
+    .dtable th,.dtable td{padding:8px 6px}
+    .paybtn .lbl{display:none}
+    .gh .acts{margin-inline-start:0;width:100%}
+    .gh .acts .btn{flex:1}
+    .m-head{margin:-30px -20px 18px;padding:18px 20px}
+    .modal{padding:30px 20px}
+  }
+
   /* Responsive */
   @media (max-width:960px){
     .lab-grid{grid-template-columns:1fr 1fr}
@@ -380,15 +568,16 @@
 
 <div class="bg-math" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="symbols"></div></div>
 
-<div class="demo-ribbon">⚠️ نسخة تجريبية للعرض فقط — التصميم والواجهة (بدون قاعدة بيانات)</div>
+<div class="demo-ribbon">⚠️ نسخة تجريبية للعرض فقط — التصميم والواجهة (بدون قاعدة بيانات، والتغييرات تُمحى عند تحديث الصفحة)</div>
 
 <header>
   <div class="container nav">
     <a href="#home" class="brand"><div class="brand-logo">π</div><span>الأستاذ عادل مصباح</span></a>
     <nav class="nav-links" id="navLinks">
       <a href="#home">الرئيسية</a>
-      <a href="#levels">المستويات</a>
       <a href="#resources">الدروس والامتحانات</a>
+      <a href="#videos">الفيديوهات</a>
+      <a href="#courses">الدورات</a>
       <a href="#pomodoro">مؤقت المراجعة</a>
       <a href="#about">عن الأستاذ</a>
       <a href="#contact">تواصل</a>
@@ -402,10 +591,61 @@
 
 <div class="teacher-bar">
   <div class="container">
-    <span>✅ أنت متصل بصفتك <u>الأستاذ</u> — يمكنك رفع وحذف الملفات</span>
+    <span>✅ أنت متصل بصفتك <u>الأستاذ</u> — يمكنك إدارة الملفات والفيديوهات والدورات والمسجّلين</span>
     <button class="btn btn-sm" style="background:#fff;color:var(--green)" id="logoutBtn">تسجيل الخروج</button>
   </div>
 </div>
+
+<div class="announce" id="announce" hidden><div class="container" id="announceIn"></div></div>
+
+<!-- ===== TEACHER DASHBOARD (teacher only) ===== -->
+<section id="dashboard">
+  <div class="container">
+    <div class="dash">
+      <div class="dash-head">
+        <div><h2>👨‍🏫 لوحة الأستاذ</h2><p>تظهر لك فقط — التلاميذ لا يرون هذه اللوحة ولا أرقام الهواتف</p></div>
+      </div>
+      <div class="d-tabs">
+        <button class="d-tab on" data-pane="regs">👥 المسجّلون</button>
+        <button class="d-tab" data-pane="courses">📢 الدورات</button>
+        <button class="d-tab" data-pane="schools">🏫 المؤسسات</button>
+        <button class="d-tab link" data-goto="#resources">📄 الملفات</button>
+        <button class="d-tab link" data-goto="#videos">🎬 الفيديوهات</button>
+      </div>
+
+      <div class="d-pane on" id="pane-regs">
+        <div class="d-top">
+          <select id="dCourse"></select>
+          <div class="seg" id="dView"><button data-v="one">قائمة واحدة</button><button data-v="branch" class="on">حسب الشعبة</button></div>
+          <input class="input d-search" id="dSearch" placeholder="🔍 ابحث عن تلميذ بالاسم أو الهاتف…">
+        </div>
+        <div class="d-kpis" id="dKpis"></div>
+        <div class="d-top">
+          <button class="btn btn-sm btn-outline" id="dExportAll">⬇ تحميل Excel (كل الشعب)</button>
+          <button class="btn btn-sm btn-outline" id="dPrintAll">🖨 طباعة القائمة كاملة</button>
+          <button class="btn btn-sm btn-outline" id="dEditCourse">✏️ تعديل المقاعد والسعر</button>
+        </div>
+        <div id="dList"></div>
+        <div id="dWait"></div>
+      </div>
+
+      <div class="d-pane" id="pane-courses">
+        <div class="d-top"><button class="btn btn-primary btn-sm" data-new-course>+ دورة جديدة</button><span class="results-info" style="margin:0">يمكنك تعديل المقاعد والسعر في أي وقت</span></div>
+        <div class="clist" id="dCourses"></div>
+      </div>
+
+      <div class="d-pane" id="pane-schools">
+        <p class="results-info">أضف المؤسسات التي تدرّس فيها — تظهر في إعلانات الدورات وفي استمارة التسجيل.</p>
+        <form class="sform" id="schoolForm">
+          <input class="input" id="sName" placeholder="اسم المؤسسة — مثلاً: ثانوية …" required minlength="3">
+          <input class="input" id="sPlace" placeholder="المدينة / الحي (اختياري)">
+          <button class="btn btn-primary">+ إضافة</button>
+        </form>
+        <div class="clist" id="dSchools"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="home">
@@ -425,11 +665,13 @@
       <p class="lead">ملخصات الدروس، الفروض والاختبارات، ومواضيع البكالوريا لجميع شعب التعليم الثانوي — متاحة للقراءة والتحميل مجاناً.</p>
       <div class="hero-actions">
         <a href="#resources" class="btn btn-accent">📚 تصفح الدروس والامتحانات</a>
+        <a href="#courses" class="btn btn-ghost">📢 الدورات المفتوحة</a>
         <a href="#contact" class="btn btn-ghost">📞 تواصل مع الأستاذ</a>
       </div>
       <div class="stats">
         <div class="stat"><b id="statFiles">0</b><span>ملف متاح</span></div>
-        <div class="stat"><b>3</b><span>مستويات</span></div>
+        <div class="stat"><b id="statVideos">0</b><span>فيديو</span></div>
+        <div class="stat"><b id="statCourses">0</b><span>دورة مفتوحة</span></div>
         <div class="stat"><b>8</b><span>شعب</span></div>
       </div>
     </div>
@@ -479,6 +721,46 @@
 </section>
 
 <!-- ===== ABOUT ===== -->
+<!-- ===== VIDEOS ===== -->
+<section id="videos">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">🎬 الفيديوهات</div>
+      <h2>شروحات الأستاذ بالفيديو</h2>
+      <p>شاهد الشرح مباشرة على الموقع، مع ملف PDF الخاص بالدرس</p>
+    </div>
+    <div class="t-panel">
+      <div><b>🎬 إضافة فيديو</b><br><small>الصق رابط الفيديو من يوتيوب (يمكن أن يكون «غير مدرج»)</small></div>
+      <button class="btn btn-primary" id="openVideo">+ إضافة فيديو</button>
+    </div>
+    <div class="filters">
+      <div class="field"><label>🔍 بحث</label><input class="input" id="vSearch" placeholder="ابحث عن فيديو... مثلاً: النهايات"></div>
+      <div class="field"><label>المستوى</label><select id="vLevel"></select></div>
+      <div class="field"><label>الشعبة</label><select id="vBranch"></select></div>
+    </div>
+    <div class="results-info" id="vInfo" style="margin-top:16px"></div>
+    <div class="v-grid" id="vGrid"></div>
+  </div>
+</section>
+
+<!-- ===== COURSES ===== -->
+<section id="courses">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">📢 الدورات</div>
+      <h2>الدورات المفتوحة للتسجيل</h2>
+      <p>سجّل في دقيقة — بدون حساب، والدفع نقداً في أول حصة</p>
+    </div>
+    <div class="t-panel">
+      <div><b>📢 إعلان دورة جديدة</b><br><small>حدّد المؤسسة، الشعب، عدد المقاعد والسعر</small></div>
+      <button class="btn btn-primary" data-new-course>+ دورة جديدة</button>
+    </div>
+    <div class="tabs" id="cSchools"></div>
+    <div class="c-grid" id="cGrid"></div>
+  </div>
+</section>
+
+
 <section id="pomodoro">
   <div class="container">
     <div class="section-head">
@@ -687,6 +969,89 @@
   </div>
 </div>
 
+<!-- Video add modal -->
+<div class="modal-bg" id="videoModal">
+  <div class="modal wide">
+    <h3>🎬 إضافة فيديو</h3>
+    <p class="hint">ارفع الفيديو على يوتيوب (يمكن جعله «غير مدرج»)، ثم الصق الرابط هنا.</p>
+    <form id="videoForm">
+      <div class="field"><label>رابط يوتيوب</label><input class="input" id="vUrl" dir="ltr" required placeholder="https://youtu.be/..."><span id="vUrlMsg"></span></div>
+      <div class="yt-prev" id="vPrev"><img alt=""></div>
+      <div class="field"><label>عنوان الفيديو</label><input class="input" id="vTitle" required minlength="3" placeholder="مثلاً: شرح النهايات — الجزء 1"></div>
+      <div class="row3">
+        <div class="field"><label>المستوى</label><select id="vfLevel"></select></div>
+        <div class="field"><label>الشعبة</label><select id="vfBranch"></select></div>
+        <div class="field"><label>المحور / الدرس</label><input class="input" id="vChapter" placeholder="مثلاً: الدوال"></div>
+      </div>
+      <div class="field"><label>ملف PDF مرفق <small>(اختياري)</small></label><select id="vPdf"></select></div>
+      <div class="modal-actions"><button class="btn btn-primary">نشر الفيديو</button><button type="button" class="btn btn-outline" data-close>إلغاء</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Video player -->
+<div class="modal-bg" id="playerModal">
+  <div class="modal player">
+    <div class="screen" id="pScreen"></div>
+    <div class="pinfo"><div><h3 id="pTitle"></h3><p id="pMeta"></p></div><div style="display:flex;gap:8px;align-items:center"><div id="pPdf"></div><button class="btn btn-outline btn-sm" data-close>إغلاق</button></div></div>
+  </div>
+</div>
+
+<!-- Registration -->
+<div class="modal-bg" id="regModal">
+  <div class="modal wide">
+    <div class="m-head"><h3 id="rTitle"></h3><p id="rSub"></p></div>
+    <form id="regForm">
+      <div class="row3" style="grid-template-columns:1fr 1fr">
+        <div class="field"><label>الاسم واللقب</label><input class="input" id="rName" required minlength="5" placeholder="مثلاً: محمد بن علي"></div>
+        <div class="field"><label>المؤسسة (الثانوية)</label><select id="rSchool"></select></div>
+        <div class="field"><label>رقم هاتف التلميذ</label><input class="input" id="rPhone" dir="ltr" inputmode="tel" required placeholder="06 12 34 56 78"></div>
+        <div class="field"><label>رقم هاتف الولي <small>(اختياري)</small></label><input class="input" id="rParent" dir="ltr" inputmode="tel" placeholder="05 12 34 56 78"></div>
+        <div class="field"><label>المستوى</label><input class="input" id="rLevel" disabled></div>
+        <div class="field"><label>الشعبة</label><select id="rBranch"></select></div>
+      </div>
+      <div class="note-ok" id="rNote"></div>
+      <div class="modal-actions"><button class="btn btn-primary" id="rSubmit">✓ تأكيد التسجيل</button><button type="button" class="btn btn-outline" data-close>إلغاء</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-bg" id="regOkModal">
+  <div class="modal"><div class="ok-box" id="okBox"></div><div class="modal-actions"><button class="btn btn-primary" data-close>حسناً</button></div></div>
+</div>
+
+<!-- Course create / edit -->
+<div class="modal-bg" id="courseModal">
+  <div class="modal wide">
+    <h3 id="cfHead">📢 دورة جديدة</h3>
+    <p class="hint">ستظهر الدورة للتلاميذ فور الحفظ.</p>
+    <form id="courseForm">
+      <div class="field"><label>عنوان الدورة</label><input class="input" id="cfTitle" required minlength="4" placeholder="مثلاً: دورة مراجعة — الدالة الأسية"></div>
+      <div class="row3" style="grid-template-columns:1fr 1fr">
+        <div class="field"><label>المؤسسة <small>(من قائمتك)</small></label><select id="cfSchool"></select></div>
+        <div class="field"><label>القاعة / المكان <small>(اختياري)</small></label><input class="input" id="cfRoom" placeholder="مثلاً: القاعة 12"></div>
+      </div>
+      <div class="field"><label>المستوى</label><select id="cfLevel"></select></div>
+      <div class="field"><label>الشعب المعنية</label><div class="checks" id="cfBranches"></div></div>
+      <div class="row3">
+        <div class="field"><label>اليوم والتوقيت</label><input class="input" id="cfWhen" required placeholder="كل سبت · 14:00 – 16:00"></div>
+        <div class="field"><label>عدد الحصص</label><input class="input" id="cfSessions" type="number" min="1" value="4"></div>
+        <div class="field"><label>آخر أجل للتسجيل</label><input class="input" id="cfDeadline" type="date" required></div>
+      </div>
+      <div class="row3" style="grid-template-columns:1fr 1fr">
+        <div class="field"><label>👥 عدد المقاعد</label>
+          <div class="stepper"><button type="button" id="cfMinus">−</button><input class="input" id="cfSeats" type="number" min="1" value="30"><button type="button" id="cfPlus">+</button></div>
+          <small id="cfSeatsHint"></small></div>
+        <div class="field"><label>💵 السعر (دج) — يُدفع نقداً</label><input class="input" id="cfPrice" type="number" min="0" step="100" value="2000"></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="cfWait" checked> فتح قائمة انتظار عندما تمتلئ المقاعد</label>
+      <label class="switch"><input type="checkbox" id="cfOpen" checked> التسجيل مفتوح</label>
+      <div class="note-warn" id="cfWarn" hidden></div>
+      <div class="modal-actions"><button class="btn btn-primary">💾 حفظ</button><button type="button" class="btn btn-outline" data-close>إلغاء</button></div>
+    </form>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -816,11 +1181,11 @@ document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModals);
 document.querySelectorAll(".modal-bg").forEach(m=>m.onclick=e=>{ if(e.target===m) closeModals(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModals(); });
 
-$("#loginBtn").onclick = () => document.body.classList.contains("is-teacher") ? $("#resources").scrollIntoView({behavior:"smooth"}) : openModal("#loginModal");
+$("#loginBtn").onclick = () => document.body.classList.contains("is-teacher") ? $("#dashboard").scrollIntoView({behavior:"smooth"}) : openModal("#loginModal");
 $("#loginForm").onsubmit = e => {
   e.preventDefault(); document.body.classList.add("is-teacher"); closeModals();
   $("#loginBtn").innerHTML = '👨‍🏫 <span class="txt">لوحة الأستاذ</span>';
-  toast("مرحباً أستاذ عادل 👋 يمكنك الآن رفع الملفات"); $("#resources").scrollIntoView({behavior:"smooth"});
+  toast("مرحباً أستاذ عادل 👋 هذه لوحتك"); setTimeout(()=>$("#dashboard").scrollIntoView({behavior:"smooth"}),30);
 };
 $("#logoutBtn").onclick = () => {
   document.body.classList.remove("is-teacher");
@@ -1127,6 +1492,394 @@ renderLevels(); render();
   $("#pomoPill").onclick=()=>$("#pomodoro").scrollIntoView({behavior:"smooth"});
 
   renderTasks(); renderStats(); nextQuote(); setMode("focus");
+})();
+</script>
+<script>
+/* ===================================================================
+   Videos, courses, registrations and schools (demo: data lives in
+   this page only and resets on reload — the real site will use Supabase)
+   =================================================================== */
+(function(){
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isTeacher = () => document.body.classList.contains("is-teacher");
+const TODAY = new Date().toISOString().slice(0,10);
+const BCOLOR = {"علوم تجريبية":"#16a37a","رياضيات":"#2f4bd8","تقني رياضي":"#c46a00","تسيير واقتصاد":"#7a45d8","آداب وفلسفة":"#d63c5e","لغات أجنبية":"#0e8fb0","جذع مشترك علوم وتكنولوجيا":"#16a37a","جذع مشترك آداب":"#d63c5e"};
+const bc = b => BCOLOR[b] || "#3c4a6b";
+const money = n => Number(n).toLocaleString("en-US") + " دج";
+
+/* ---------- Data ---------- */
+let schools = [
+  {id:1, name:"ثانوية الإخوة …", place:"[المدينة]"},
+  {id:2, name:"ثانوية الأمير …", place:"[المدينة]"},
+  {id:3, name:"مدرسة الدعم …", place:"[الحي]"}
+];
+let videos = [
+  {id:1, title:"شرح النهايات — الجزء 1", chapter:"النهايات والاستمرارية", level:"3", branch:"علوم تجريبية", dur:"18:42", fx:"lim f(x)", pdf:12, date:"2026-12-01"},
+  {id:2, title:"الدالة الأسية: الخواص والتمارين", chapter:"الدالة الأسية", level:"3", branch:"رياضيات", dur:"24:10", fx:"eˣ", pdf:8, date:"2026-11-24"},
+  {id:3, title:"الأعداد المركبة من الصفر", chapter:"الأعداد المركبة", level:"3", branch:"رياضيات", dur:"31:05", fx:"z = a + ib", pdf:9, date:"2026-11-29"},
+  {id:4, title:"المتتاليات الحسابية والهندسية", chapter:"المتتاليات", level:"2", branch:"رياضيات", dur:"21:37", fx:"uₙ₊₁ = q·uₙ", pdf:5, date:"2026-11-05"},
+  {id:5, title:"الاشتقاقية وتطبيقاتها", chapter:"الاشتقاقية", level:"2", branch:"علوم تجريبية", dur:"19:50", fx:"f′(x)", pdf:4, date:"2026-10-08"},
+  {id:6, title:"الدوال المرجعية خطوة بخطوة", chapter:"الدوال", level:"1", branch:"جذع مشترك علوم وتكنولوجيا", dur:"15:12", fx:"y = x²", pdf:1, date:"2026-10-03"}
+];
+let courses = [
+  {id:1, code:"EXP", title:"دورة مراجعة: الدالة الأسية واللوغاريتمية", school:1, room:"القاعة 12", level:"3", branches:["علوم تجريبية","رياضيات","تقني رياضي"], when:"كل سبت · 14:00 – 16:00", sessions:4, deadline:"2026-12-20", seats:30, price:2000, waitlist:true, open:true, fx:"eˣ"},
+  {id:2, code:"CPX", title:"تحضير البكالوريا: الأعداد المركبة", school:2, room:"", level:"3", branches:["رياضيات","تقني رياضي"], when:"كل ثلاثاء · 16:00 – 18:00", sessions:6, deadline:"2026-12-18", seats:25, price:3000, waitlist:true, open:true, fx:"z"},
+  {id:3, code:"SEQ", title:"دعم: المتتاليات العددية", school:3, room:"", level:"2", branches:["علوم تجريبية"], when:"كل جمعة · 09:00 – 11:00", sessions:4, deadline:"2026-12-25", seats:20, price:2000, waitlist:true, open:true, fx:"uₙ"}
+];
+let regs = [];
+(function seed(){
+  const names = ["أمين","سارة","يونس","إيناس","رياض","هبة","عبد الرحمن","ليلى","وسيم","أنس","مريم","إسحاق","نور الهدى","بلال","شيماء","زكرياء","آية","حمزة","ياسمين","أيوب","رانية","عماد","خديجة","مهدي","سلمى","إلياس","دعاء","وليد","أسماء","نبيل"];
+  const plan = [[1,{"علوم تجريبية":10,"رياضيات":5,"تقني رياضي":3},0],[2,{"رياضيات":15,"تقني رياضي":7},0],[3,{"علوم تجريبية":20},3]];
+  let k = 0;
+  plan.forEach(([cid, dist, wait]) => {
+    const c = courses.find(x=>x.id===cid); let n = 0;
+    const add = (branch, waiting) => {
+      n++; k++;
+      regs.push({id:k, course:cid, num:n, name:names[k % names.length] + " …", school:((k*7)%3)+1,
+        phone:`0${5+k%3} •• •• •• ${String(10+(k*37)%90)}`, parent:`0${5+(k+1)%3} •• •• •• ${String(10+(k*53)%90)}`,
+        branch, date:`2026-12-0${1+(k%9)}`, paid: !waiting && (k%3!==0), waiting});
+    };
+    Object.entries(dist).forEach(([b,cnt]) => { for(let i=0;i<cnt;i++) add(b,false); });
+    for(let i=0;i<wait;i++) add(c.branches[i % c.branches.length], true);
+  });
+})();
+
+const courseRegs = cid => regs.filter(r=>r.course===cid && !r.waiting);
+const courseWait = cid => regs.filter(r=>r.course===cid && r.waiting).sort((a,b)=>a.id-b.id);
+const schoolName = id => schools.find(s=>s.id===id)?.name || "—";
+function status(c){
+  const n = courseRegs(c.id).length;
+  if(!c.open || c.deadline < TODAY) return "closed";
+  if(n >= c.seats) return "full";
+  return "open";
+}
+function promote(c){
+  let moved = 0;
+  while(courseRegs(c.id).length < c.seats && courseWait(c.id).length){ courseWait(c.id)[0].waiting = false; moved++; }
+  return moved;
+}
+
+/* ---------- Videos ---------- */
+const vs = {q:"", level:"", branch:""};
+const ytId = url => { const m = String(url).trim().match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([\w-]{11})/); return m ? m[1] : null; };
+function renderVideos(){
+  const q = vs.q.trim();
+  const list = videos.filter(v => (!vs.level||v.level===vs.level) && (!vs.branch||v.branch===vs.branch) && (!q || v.title.includes(q) || v.chapter.includes(q)))
+                     .sort((a,b)=>b.date.localeCompare(a.date));
+  $("#vInfo").textContent = `${list.length} فيديو`;
+  $("#statVideos").textContent = videos.length;
+  if(!list.length){ $("#vGrid").innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="big">∅</div>لا توجد فيديوهات مطابقة حالياً</div>`; return; }
+  $("#vGrid").innerHTML = list.map(v => `
+    <article class="vcard" data-vid="${v.id}">
+      <div class="vthumb ${v.yt?'has-img':''}">${v.yt?`<img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy">`:`<span class="fx">${esc(v.fx)}</span>`}
+        <span class="vyt">▶ YouTube</span><div class="vplay"></div>${v.dur?`<span class="vdur">${esc(v.dur)}</span>`:""}</div>
+      <div class="vbody"><div class="ch">${esc(v.chapter||"فيديو")}</div><h4>${esc(v.title)}</h4>
+        <div class="meta"><span>${LEVELS[v.level].short}</span><span>${esc(v.branch)}</span>${v.pdf?'<span>📄 PDF مرفق</span>':''}</div>
+        <div class="row-b"><button class="btn btn-danger btn-sm t-only" data-vdel="${v.id}">حذف</button><button class="btn btn-primary btn-sm">▶ مشاهدة</button></div>
+      </div>
+    </article>`).join("");
+}
+function openPlayer(id){
+  const v = videos.find(x=>x.id===id); if(!v) return;
+  $("#pScreen").innerHTML = v.yt
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(v.title)}"></iframe>`
+    : `<div><div class="fx">${esc(v.fx)}</div><p>نسخة تجريبية — هنا يظهر فيديو الأستاذ من يوتيوب ويُشغَّل داخل الموقع</p></div>`;
+  $("#pTitle").textContent = v.title;
+  $("#pMeta").textContent = `${LEVELS[v.level].name} · ${v.branch}${v.chapter?" · "+v.chapter:""}`;
+  const pdf = resources.find(r=>r.id===v.pdf);
+  $("#pPdf").innerHTML = pdf ? `<span class="pdf-chip" onclick="demoAction('تحميل')">📄 ${esc(pdf.title)} ⬇</span>` : "";
+  openModal("#playerModal");
+}
+new MutationObserver(() => { if(!$("#playerModal").classList.contains("open")) $("#pScreen").innerHTML = ""; })
+  .observe($("#playerModal"), {attributes:true, attributeFilter:["class"]});
+
+$("#vGrid").onclick = e => {
+  const del = e.target.closest("[data-vdel]");
+  if(del){ e.stopPropagation(); if(confirm("هل تريد حذف هذا الفيديو من الموقع؟ (يبقى على يوتيوب)")){ videos = videos.filter(v=>v.id!==+del.dataset.vdel); renderVideos(); toast("تم حذف الفيديو 🗑"); } return; }
+  const card = e.target.closest(".vcard"); if(card) openPlayer(+card.dataset.vid);
+};
+fillLevelSelect($("#vLevel"), true);
+const fillVBranch = () => { $("#vBranch").innerHTML = branchOptions(vs.level, true); vs.branch = ""; };
+fillVBranch();
+$("#vLevel").onchange = e => { vs.level = e.target.value; fillVBranch(); renderVideos(); };
+$("#vBranch").onchange = e => { vs.branch = e.target.value; renderVideos(); };
+$("#vSearch").oninput = e => { vs.q = e.target.value; renderVideos(); };
+
+/* add video */
+fillLevelSelect($("#vfLevel"), false);
+const syncVfBranch = () => $("#vfBranch").innerHTML = branchOptions($("#vfLevel").value, false);
+$("#vfLevel").onchange = syncVfBranch; syncVfBranch();
+$("#openVideo").onclick = () => {
+  $("#vPdf").innerHTML = '<option value="">— بدون ملف —</option>' + resources.map(r=>`<option value="${r.id}">${esc(r.title)} (${LEVELS[r.level].short} · ${esc(r.branch)})</option>`).join("");
+  openModal("#videoModal"); setTimeout(()=>$("#vUrl").focus(), 50);
+};
+$("#vUrl").oninput = () => {
+  const v = $("#vUrl").value.trim(), id = ytId(v), msg = $("#vUrlMsg");
+  if(!v){ msg.className=""; msg.textContent=""; $("#vPrev").classList.remove("show"); return; }
+  if(id){ msg.className="ok-msg"; msg.textContent="✓ رابط يوتيوب صحيح"; $("#vPrev img").src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`; $("#vPrev").classList.add("show"); }
+  else { msg.className="bad-msg"; msg.textContent="✗ هذا ليس رابط فيديو يوتيوب"; $("#vPrev").classList.remove("show"); }
+};
+$("#videoForm").onsubmit = e => {
+  e.preventDefault();
+  const id = ytId($("#vUrl").value);
+  if(!id){ toast("الصق رابط فيديو يوتيوب صحيح"); return; }
+  videos.push({id:Date.now(), yt:id, title:$("#vTitle").value.trim(), chapter:$("#vChapter").value.trim(), level:$("#vfLevel").value, branch:$("#vfBranch").value, pdf:+$("#vPdf").value||null, date:TODAY});
+  e.target.reset(); syncVfBranch(); $("#vUrl").oninput(); closeModals();
+  vs.q=vs.level=vs.branch=""; $("#vSearch").value=""; $("#vLevel").value=""; fillVBranch(); renderVideos();
+  toast("تم نشر الفيديو ✅"); $("#videos").scrollIntoView({behavior:"smooth"});
+};
+
+/* ---------- Courses (public) ---------- */
+let cSchool = "";
+function renderCourses(){
+  const used = [...new Set(courses.map(c=>c.school))];
+  $("#cSchools").innerHTML = [["","كل المؤسسات"], ...schools.filter(s=>used.includes(s.id)).map(s=>[String(s.id), s.name])]
+    .map(([k,n])=>`<button class="tab ${cSchool===k?'active':''}" data-school="${k}">${esc(n)}</button>`).join("");
+  const list = courses.filter(c => !cSchool || String(c.school)===cSchool);
+  $("#cGrid").innerHTML = list.length ? list.map(c => {
+    const n = courseRegs(c.id).length, left = c.seats - n, st = status(c), pct = Math.min(100, Math.round(n/c.seats*100));
+    const tag = st==="closed" ? `<span class="ctag closed">التسجيل مغلق</span>` : st==="full" ? `<span class="ctag full">مكتملة</span>` : left<=5 ? `<span class="ctag">بقيت ${left} مقاعد فقط</span>` : `<span class="ctag open">التسجيل مفتوح</span>`;
+    const btn = st==="closed" ? `<button class="btn btn-outline" disabled>التسجيل مغلق</button>`
+      : st==="full" ? (c.waitlist ? `<button class="btn btn-wait" data-reg="${c.id}">سجّل في قائمة الانتظار</button>` : `<button class="btn btn-outline" disabled>مكتملة</button>`)
+      : `<button class="btn btn-primary" data-reg="${c.id}">سجّل الآن</button>`;
+    return `<article class="ccard"><div class="ch"><span class="bgfx">${esc(c.fx||"∑")}</span>${tag}<h3>${esc(c.title)}</h3></div>
+      <div class="cb">
+        <div class="crow"><i>🎓</i>${LEVELS[c.level].short} · ${c.branches.map(esc).join(" / ")}</div>
+        <div class="crow"><i>📍</i>${esc(schoolName(c.school))}${c.room?" — "+esc(c.room):""}</div>
+        <div class="crow"><i>📅</i>${esc(c.when)} · ${c.sessions} حصص</div>
+        <div class="crow"><i>⏳</i>${st==="closed"?"انتهى التسجيل":"آخر أجل للتسجيل: "+fmtDate(c.deadline)}</div>
+        <div class="seats"><div class="t"><span>المقاعد</span><b>${n} / ${c.seats} مسجّل</b></div><div class="sbar"><i class="${st==='full'?'red':left<=5?'warn':''}" style="width:${pct}%"></i></div></div>
+        <div class="price"><span>💵 الدفع نقداً في أول حصة</span><b>${money(c.price)}</b></div>
+        <div class="cta">${btn}<div class="t-acts"><button class="btn btn-outline btn-sm" data-edit="${c.id}">✏️ تعديل</button><button class="btn btn-outline btn-sm" data-see="${c.id}">👥 المسجّلون (${n})</button></div></div>
+      </div></article>`;
+  }).join("") : `<div class="empty" style="grid-column:1/-1"><div class="big">∅</div>لا توجد دورات حالياً</div>`;
+  $("#statCourses").textContent = courses.filter(c=>status(c)==="open").length;
+  renderAnnounce();
+}
+function renderAnnounce(){
+  const c = courses.filter(c=>status(c)==="open").sort((a,b)=>a.deadline.localeCompare(b.deadline))[0];
+  if(!c){ $("#announce").hidden = true; return; }
+  const left = c.seats - courseRegs(c.id).length;
+  $("#announceIn").innerHTML = `📢 <span>التسجيل مفتوح: <b>${esc(c.title)}</b> — ${esc(schoolName(c.school))} · بقي ${left} مقعداً</span><span class="go">سجّل الآن ←</span>`;
+  $("#announce").hidden = false;
+}
+$("#announce").onclick = () => $("#courses").scrollIntoView({behavior:"smooth"});
+$("#cSchools").onclick = e => { const t = e.target.closest("[data-school]"); if(t){ cSchool = t.dataset.school; renderCourses(); } };
+$("#cGrid").onclick = e => {
+  const r = e.target.closest("[data-reg]"), ed = e.target.closest("[data-edit]"), see = e.target.closest("[data-see]");
+  if(r) openReg(+r.dataset.reg);
+  if(ed) openCourseForm(+ed.dataset.edit);
+  if(see){ dState.course = +see.dataset.see; showPane("regs"); renderDash(); $("#dashboard").scrollIntoView({behavior:"smooth"}); }
+};
+
+/* ---------- Registration ---------- */
+let regCourse = null;
+function openReg(cid){
+  const c = courses.find(x=>x.id===cid); regCourse = c;
+  const st = status(c), left = c.seats - courseRegs(c.id).length;
+  $("#rTitle").textContent = (st==="full" ? "قائمة الانتظار: " : "التسجيل في: ") + c.title;
+  $("#rSub").textContent = `${schoolName(c.school)} · ${c.when} · ` + (st==="full" ? "الدورة مكتملة — سنتصل بك إذا تحرّر مقعد" : `بقي ${left} مقعداً`);
+  $("#rSchool").innerHTML = schools.map(s=>`<option value="${s.id}" ${s.id===c.school?"selected":""}>${esc(s.name)}</option>`).join("") + `<option value="0">مؤسسة أخرى</option>`;
+  $("#rLevel").value = LEVELS[c.level].name;
+  $("#rBranch").innerHTML = c.branches.map(b=>`<option>${esc(b)}</option>`).join("");
+  $("#rNote").textContent = `💵 الدفع نقداً (${money(c.price)}) في أول حصة. معلوماتك لا يراها إلا الأستاذ.`;
+  $("#rSubmit").textContent = st==="full" ? "✓ التسجيل في قائمة الانتظار" : "✓ تأكيد التسجيل";
+  openModal("#regModal"); setTimeout(()=>$("#rName").focus(), 50);
+}
+const normPhone = v => v.replace(/[\s.\-]/g,"").replace(/^\+213/,"0");
+$("#regForm").onsubmit = e => {
+  e.preventDefault();
+  const c = regCourse, phone = normPhone($("#rPhone").value), parent = normPhone($("#rParent").value);
+  if(!/^0[567]\d{8}$/.test(phone)){ toast("رقم الهاتف غير صحيح — مثال: 0612345678"); $("#rPhone").focus(); return; }
+  if(parent && !/^0[567]\d{8}$/.test(parent)){ toast("رقم هاتف الولي غير صحيح"); $("#rParent").focus(); return; }
+  if(regs.some(r=>r.course===c.id && normPhone(r.phone)===phone)){ toast("هذا الرقم مسجّل من قبل في هذه الدورة"); return; }
+  const st = status(c); if(st==="closed"){ toast("التسجيل مغلق"); closeModals(); return; }
+  const waiting = st==="full";
+  const num = Math.max(0, ...regs.filter(r=>r.course===c.id).map(r=>r.num)) + 1;
+  const fmt = p => p ? p.replace(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/,"$1 $2 $3 $4 $5") : "—";
+  regs.push({id:Date.now(), course:c.id, num, name:$("#rName").value.trim(), school:+$("#rSchool").value, phone:fmt(phone), parent:fmt(parent),
+    branch:$("#rBranch").value, date:TODAY, paid:false, waiting, isNew:true});
+  const code = `${c.code}-${String(num).padStart(3,"0")}`;
+  e.target.reset(); closeModals();
+  $("#okBox").className = "ok-box" + (waiting?" wait":"");
+  $("#okBox").innerHTML = waiting
+    ? `<div class="bigc">⏳</div><h3>أنت في قائمة الانتظار</h3><code>${code}</code><p>ترتيبك في القائمة: <b>${courseWait(c.id).length}</b>. إذا تحرّر مقعد سيتصل بك الأستاذ.</p>`
+    : `<div class="bigc">✓</div><h3>تم تسجيلك بنجاح!</h3><code>${code}</code><p>احتفظ برقم التسجيل. موعدنا: <b>${esc(c.when)}</b> في ${esc(schoolName(c.school))}${c.room?" — "+esc(c.room):""}.<br>لا تنسَ إحضار مبلغ الدورة نقداً (${money(c.price)}).</p>`;
+  openModal("#regOkModal"); renderCourses(); renderDash();
+};
+
+/* ---------- Course form ---------- */
+let editing = null;
+fillLevelSelect($("#cfLevel"), false);
+function fillCfBranches(sel){
+  $("#cfBranches").innerHTML = LEVELS[$("#cfLevel").value].branches.map(b=>`<label><input type="checkbox" value="${esc(b)}" ${sel.includes(b)?"checked":""}> ${esc(b)}</label>`).join("");
+}
+$("#cfLevel").onchange = () => fillCfBranches([]);
+function minSeats(){ return editing ? Math.max(1, courseRegs(editing.id).length) : 1; }
+function syncSeats(){
+  const min = minSeats(), v = +$("#cfSeats").value || 0;
+  $("#cfMinus").disabled = v <= min;
+  $("#cfSeatsHint").textContent = editing ? `المسجّلون حالياً: ${courseRegs(editing.id).length} — لا يمكن النزول تحت هذا العدد` : "";
+  const warn = [];
+  if(v < min) warn.push(`لا يمكن جعل عدد المقاعد أقل من عدد المسجّلين الحاليين (${min}).`);
+  if(editing && v > courseRegs(editing.id).length && courseWait(editing.id).length) warn.push(`عند الحفظ، يُنقل ${Math.min(v-courseRegs(editing.id).length, courseWait(editing.id).length)} تلميذ من قائمة الانتظار إلى المسجّلين.`);
+  if(editing && +$("#cfPrice").value !== editing.price) warn.push("السعر الجديد سيظهر لكل التلاميذ فوراً.");
+  $("#cfWarn").hidden = !warn.length; $("#cfWarn").innerHTML = warn.map(esc).join("<br>");
+}
+$("#cfMinus").onclick = () => { $("#cfSeats").value = Math.max(minSeats(), (+$("#cfSeats").value||0) - 1); syncSeats(); };
+$("#cfPlus").onclick = () => { $("#cfSeats").value = (+$("#cfSeats").value||0) + 1; syncSeats(); };
+$("#cfSeats").oninput = syncSeats; $("#cfPrice").oninput = syncSeats;
+function openCourseForm(id){
+  if(!schools.length){ toast("أضف مؤسسة أولاً من لوحة الأستاذ ← المؤسسات"); showPane("schools"); $("#dashboard").scrollIntoView({behavior:"smooth"}); return; }
+  editing = id ? courses.find(c=>c.id===id) : null;
+  const c = editing || {title:"", school:schools[0].id, room:"", level:"3", branches:[], when:"", sessions:4, deadline:"", seats:30, price:2000, waitlist:true, open:true};
+  $("#cfHead").textContent = editing ? "✏️ تعديل الدورة" : "📢 دورة جديدة";
+  $("#cfTitle").value = c.title; $("#cfRoom").value = c.room;
+  $("#cfSchool").innerHTML = schools.map(s=>`<option value="${s.id}" ${s.id===c.school?"selected":""}>${esc(s.name)}</option>`).join("");
+  $("#cfLevel").value = c.level; fillCfBranches(c.branches);
+  $("#cfWhen").value = c.when; $("#cfSessions").value = c.sessions; $("#cfDeadline").value = c.deadline;
+  $("#cfSeats").value = c.seats; $("#cfPrice").value = c.price; $("#cfWait").checked = c.waitlist; $("#cfOpen").checked = c.open;
+  syncSeats(); openModal("#courseModal");
+}
+document.querySelectorAll("[data-new-course]").forEach(b => b.onclick = () => openCourseForm(null));
+$("#courseForm").onsubmit = e => {
+  e.preventDefault();
+  const branches = [...document.querySelectorAll("#cfBranches input:checked")].map(i=>i.value);
+  if(!branches.length){ toast("اختر شعبة واحدة على الأقل"); return; }
+  const seats = +$("#cfSeats").value;
+  if(!(seats >= minSeats())){ toast(`لا يمكن أن يكون عدد المقاعد أقل من ${minSeats()}`); $("#cfSeats").value = minSeats(); syncSeats(); return; }
+  if(editing){
+    const drop = editing.branches.filter(b=>!branches.includes(b) && regs.some(r=>r.course===editing.id && r.branch===b));
+    if(drop.length){ toast(`لا يمكن إزالة شعبة فيها تلاميذ مسجّلون: ${drop.join("، ")}`); return; }
+  }
+  const data = {title:$("#cfTitle").value.trim(), school:+$("#cfSchool").value, room:$("#cfRoom").value.trim(), level:$("#cfLevel").value, branches,
+    when:$("#cfWhen").value.trim(), sessions:+$("#cfSessions").value||1, deadline:$("#cfDeadline").value, seats, price:+$("#cfPrice").value||0,
+    waitlist:$("#cfWait").checked, open:$("#cfOpen").checked};
+  let msg;
+  if(editing){
+    Object.assign(editing, data);
+    const moved = promote(editing);
+    msg = "تم حفظ التعديلات ✅" + (moved ? ` — نُقل ${moved} من قائمة الانتظار إلى المسجّلين` : "");
+  } else {
+    const id = Date.now();
+    courses.unshift({id, code:"C"+String(courses.length+1).padStart(2,"0"), fx:"∑", ...data});
+    dState.course = id; msg = "تم نشر الدورة ✅ تظهر الآن للتلاميذ";
+  }
+  closeModals(); renderCourses(); renderDash(); toast(msg);
+};
+
+/* ---------- Teacher dashboard ---------- */
+const dState = {course: courses[0].id, view:"branch", q:""};
+function showPane(p){
+  document.querySelectorAll(".d-tab[data-pane]").forEach(t=>t.classList.toggle("on", t.dataset.pane===p));
+  document.querySelectorAll(".d-pane").forEach(x=>x.classList.toggle("on", x.id==="pane-"+p));
+}
+document.querySelectorAll(".d-tab").forEach(t => t.onclick = () => t.dataset.goto ? $(t.dataset.goto).scrollIntoView({behavior:"smooth"}) : showPane(t.dataset.pane));
+$("#dView").onclick = e => { const b = e.target.closest("button"); if(!b) return; dState.view = b.dataset.v; [...$("#dView").children].forEach(x=>x.classList.toggle("on", x===b)); renderDash(); };
+$("#dCourse").onchange = e => { dState.course = +e.target.value; renderDash(); };
+$("#dSearch").oninput = e => { dState.q = e.target.value; renderDash(); };
+$("#dEditCourse").onclick = () => openCourseForm(dState.course);
+
+const payBtn = r => `<button class="paybtn ${r.paid?'on':''}" data-pay="${r.id}" title="اضغط لتغيير حالة الدفع"><span class="box">${r.paid?'✓':''}</span><span class="lbl">${r.paid?'دفع':'لم يدفع'}</span></button>`;
+function rowsHtml(list, withBranch){
+  return `<div class="tbl-wrap"><table class="dtable"><tr><th>#</th><th>الاسم واللقب</th><th>هاتف التلميذ</th><th class="hm">هاتف الولي</th><th class="hm">المؤسسة</th>${withBranch?'<th>الشعبة</th>':''}<th class="hm">تاريخ التسجيل</th><th>الدفع (نقداً)</th><th></th></tr>` +
+    list.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}${r.isNew?' <span class="st open">جديد</span>':''}</td><td class="ltr">${esc(r.phone)}</td><td class="ltr hm">${esc(r.parent)}</td><td class="hm">${esc(r.school?schoolName(r.school):"أخرى")}</td>${withBranch?`<td><span style="color:${bc(r.branch)};font-weight:800">${esc(r.branch)}</span></td>`:''}<td class="hm">${fmtDate(r.date)}</td><td>${payBtn(r)}</td><td><button class="xbtn" data-delreg="${r.id}" title="حذف">✕</button></td></tr>`).join("") +
+    `</table></div>`;
+}
+function renderDash(){
+  if(!courses.find(c=>c.id===dState.course)) dState.course = courses[0]?.id;
+  $("#dCourse").innerHTML = courses.map(c=>`<option value="${c.id}" ${c.id===dState.course?"selected":""}>${esc(c.title)} — ${esc(schoolName(c.school))}</option>`).join("");
+  renderCourseList(); renderSchools();
+  const c = courses.find(x=>x.id===dState.course);
+  if(!c){ $("#dKpis").innerHTML=""; $("#dList").innerHTML = `<div class="empty-s">لا توجد دورات بعد — أنشئ دورة جديدة</div>`; $("#dWait").innerHTML=""; return; }
+  const all = courseRegs(c.id), wait = courseWait(c.id), paid = all.filter(r=>r.paid).length;
+  $("#dKpis").innerHTML = `<div class="dk p"><span>👥 المسجّلون</span><b>${all.length} / ${c.seats}</b></div><div class="dk a"><span>⏳ قائمة الانتظار</span><b>${wait.length}</b></div><div class="dk g"><span>💵 دفعوا نقداً</span><b>${paid}</b></div><div class="dk r"><span>❗ لم يدفعوا بعد</span><b>${all.length-paid}</b></div><div class="dk g"><span>💰 المبلغ المحصّل</span><b>${money(paid*c.price)}</b></div>`;
+  const q = dState.q.trim(); const match = r => !q || r.name.includes(q) || r.phone.replace(/\D/g,"").includes(q.replace(/\D/g,"")||"\u0000");
+  const list = all.filter(match);
+  if(!all.length){ $("#dList").innerHTML = `<div class="empty-s">لم يسجّل أي تلميذ بعد في هذه الدورة</div>`; }
+  else if(dState.view === "one"){
+    $("#dList").innerHTML = `<div class="grp" style="--c:var(--ink)"><div class="gh"><h4>📋 كل المسجّلين</h4><span class="cnt">${list.length}</span></div>${rowsHtml(list, true)}</div>`;
+  } else {
+    const cards = c.branches.map(b=>{ const g = all.filter(r=>r.branch===b), p = g.filter(r=>r.paid).length;
+      return `<div class="bcard" style="--c:${bc(b)}" data-jump="${esc(b)}"><div class="top"><h4>${esc(b)}</h4><div class="n">${g.length}</div></div><div class="sbar"><i style="width:${Math.round(g.length/c.seats*100)}%"></i></div><div class="pills"><span class="pp">دفع ${p}</span><span class="pu">لم يدفع ${g.length-p}</span><span class="pm">${money(p*c.price)}</span></div></div>`; }).join("");
+    const groups = c.branches.map((b,bi)=>{ const g = list.filter(r=>r.branch===b); const p = g.filter(r=>r.paid).length;
+      return `<div class="grp" style="--c:${bc(b)}" id="grp-${bi}"><div class="gh"><h4>${esc(b)}</h4><span class="cnt">${g.length}</span><span class="sm">دفع ${p} من ${g.length}</span><div class="acts"><button class="btn btn-outline btn-sm" data-print="${esc(b)}">🖨 طباعة قائمة الشعبة</button><button class="btn btn-outline btn-sm" data-csv="${esc(b)}">⬇ Excel</button></div></div>${g.length?rowsHtml(g,false):'<div class="empty-s">لا يوجد مسجّلون في هذه الشعبة'+(q?' مطابقون للبحث':'')+'</div>'}</div>`; }).join("");
+    $("#dList").innerHTML = `<div class="bcards">${cards}</div>${groups}`;
+  }
+  $("#dWait").innerHTML = wait.length ? `<div class="wl-head">⏳ قائمة الانتظار (${wait.length}) <span class="results-info" style="margin:0;font-weight:600">— عند زيادة المقاعد أو حذف تلميذ، يُنقل الأول في القائمة تلقائياً</span></div>
+    <div class="grp" style="--c:#c47f00"><div class="tbl-wrap"><table class="dtable"><tr><th>الترتيب</th><th>الاسم واللقب</th><th>هاتف التلميذ</th><th class="hm">هاتف الولي</th><th>الشعبة</th><th class="hm">تاريخ التسجيل</th><th></th></tr>${
+    wait.map((r,i)=>`<tr class="wait"><td>${i+1}</td><td>${esc(r.name)}</td><td class="ltr">${esc(r.phone)}</td><td class="ltr hm">${esc(r.parent)}</td><td>${esc(r.branch)}</td><td class="hm">${fmtDate(r.date)}</td><td><button class="xbtn" data-delreg="${r.id}" title="حذف">✕</button></td></tr>`).join("")}</table></div></div>` : "";
+}
+function renderCourseList(){
+  const lab = {open:"مفتوحة", full:"مكتملة", closed:"مغلقة"};
+  $("#dCourses").innerHTML = courses.length ? courses.map(c=>{ const st = status(c), n = courseRegs(c.id).length;
+    return `<div class="citem"><div><h4>${esc(c.title)} <span class="st ${st}">${lab[st]}</span></h4><div class="sub">${esc(schoolName(c.school))} · ${LEVELS[c.level].short} · ${c.branches.map(esc).join("، ")} · <b>${n}/${c.seats}</b> مقعد · <b>${money(c.price)}</b></div></div>
+      <div class="acts"><button class="btn btn-outline btn-sm" data-cedit="${c.id}">✏️ تعديل</button><button class="btn btn-outline btn-sm" data-ctoggle="${c.id}">${c.open?"🔒 إغلاق التسجيل":"🔓 فتح التسجيل"}</button><button class="btn btn-outline btn-sm" data-csee="${c.id}">👥 المسجّلون</button><button class="btn btn-danger btn-sm" data-cdel="${c.id}">حذف</button></div></div>`; }).join("")
+    : `<div class="empty-s">لا توجد دورات بعد</div>`;
+}
+function renderSchools(){
+  $("#dSchools").innerHTML = schools.length ? schools.map(s=>{ const n = courses.filter(c=>c.school===s.id).length;
+    return `<div class="citem"><div><h4>🏫 ${esc(s.name)}</h4><div class="sub">${esc(s.place||"—")} · ${n} دورة</div></div><div class="acts"><button class="btn btn-outline btn-sm" data-sedit="${s.id}">✏️ تعديل</button><button class="btn btn-danger btn-sm" data-sdel="${s.id}">حذف</button></div></div>`; }).join("")
+    : `<div class="empty-s">لم تُضف أي مؤسسة بعد</div>`;
+}
+
+/* dashboard actions */
+$("#dashboard").addEventListener("click", e => {
+  const t = e.target.closest("button,[data-jump]"); if(!t) return;
+  const d = t.dataset;
+  if(d.pay){ const r = regs.find(x=>x.id===+d.pay); r.paid = !r.paid; renderDash(); toast(r.paid ? `✓ ${r.name}: دفع` : `${r.name}: لم يدفع بعد`); }
+  else if(d.delreg){ const r = regs.find(x=>x.id===+d.delreg); if(!confirm(`حذف ${r.name} من الدورة؟`)) return;
+    regs = regs.filter(x=>x!==r); const c = courses.find(x=>x.id===r.course); const moved = promote(c);
+    renderDash(); renderCourses(); toast("تم الحذف" + (moved ? " — نُقل الأول من قائمة الانتظار إلى المسجّلين" : "")); }
+  else if(d.jump){ const i = courses.find(x=>x.id===dState.course).branches.indexOf(d.jump); $("#grp-"+i)?.scrollIntoView({behavior:"smooth", block:"start"}); }
+  else if(d.print){ printList(d.print); }
+  else if(d.csv){ exportCsv(d.csv); }
+  else if(d.cedit){ openCourseForm(+d.cedit); }
+  else if(d.ctoggle){ const c = courses.find(x=>x.id===+d.ctoggle); c.open = !c.open; renderCourses(); renderDash(); toast(c.open ? "التسجيل مفتوح الآن" : "تم إغلاق التسجيل"); }
+  else if(d.csee){ dState.course = +d.csee; showPane("regs"); renderDash(); }
+  else if(d.cdel){ const c = courses.find(x=>x.id===+d.cdel); const n = regs.filter(r=>r.course===c.id).length;
+    if(!confirm(`حذف الدورة «${c.title}»؟` + (n ? `\nسيتم حذف ${n} تسجيل معها.` : ""))) return;
+    courses = courses.filter(x=>x!==c); regs = regs.filter(r=>r.course!==c.id); renderCourses(); renderDash(); toast("تم حذف الدورة 🗑"); }
+  else if(d.sedit){ const s = schools.find(x=>x.id===+d.sedit); const nn = prompt("اسم المؤسسة:", s.name); if(nn===null) return;
+    if(nn.trim().length<3){ toast("الاسم قصير جداً"); return; } const pl = prompt("المدينة / الحي:", s.place||""); s.name = nn.trim(); if(pl!==null) s.place = pl.trim();
+    renderDash(); renderCourses(); toast("تم تعديل المؤسسة ✅"); }
+  else if(d.sdel){ const s = schools.find(x=>x.id===+d.sdel);
+    if(courses.some(c=>c.school===s.id)){ toast("لا يمكن حذف مؤسسة لديها دورات — احذف دوراتها أو انقلها أولاً"); return; }
+    if(!confirm(`حذف «${s.name}» من قائمتك؟`)) return; schools = schools.filter(x=>x!==s); renderDash(); renderCourses(); toast("تم حذف المؤسسة"); }
+});
+$("#schoolForm").onsubmit = e => {
+  e.preventDefault(); const name = $("#sName").value.trim();
+  if(schools.some(s=>s.name===name)){ toast("هذه المؤسسة موجودة في القائمة"); return; }
+  schools.push({id:Date.now(), name, place:$("#sPlace").value.trim()}); e.target.reset(); renderDash(); toast("تمت إضافة المؤسسة ✅");
+};
+
+/* print & export */
+function listFor(branch){ const c = courses.find(x=>x.id===dState.course); const all = courseRegs(c.id); return {c, list: branch ? all.filter(r=>r.branch===branch) : [...all].sort((a,b)=>c.branches.indexOf(a.branch)-c.branches.indexOf(b.branch))}; }
+function printList(branch){
+  const {c, list} = listFor(branch);
+  const w = window.open("", "_blank"); if(!w){ toast("اسمح بفتح النوافذ المنبثقة للطباعة"); return; }
+  const rows = list.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td dir="ltr">${esc(r.phone)}</td><td dir="ltr">${esc(r.parent)}</td>${branch?"":`<td>${esc(r.branch)}</td>`}<td>${r.paid?"✓ دفع":"☐"}</td><td></td></tr>`).join("");
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(c.title)}</title><style>body{font-family:Cairo,Tahoma,sans-serif;padding:24px;color:#13203f}h2{margin:0}p{color:#555;margin:4px 0 16px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #bbb;padding:6px 8px;text-align:right}th{background:#eef1f7}</style></head><body>
+    <h2>${esc(c.title)}</h2><p>${esc(schoolName(c.school))} · ${esc(c.when)} · ${branch?"الشعبة: <b>"+esc(branch)+"</b> · ":""}العدد: ${list.length}</p>
+    <table><tr><th>#</th><th>الاسم واللقب</th><th>هاتف التلميذ</th><th>هاتف الولي</th>${branch?"":"<th>الشعبة</th>"}<th>الدفع</th><th>الحضور</th></tr>${rows}</table>
+    <script>onload=()=>print()<\/script></body></html>`);
+  w.document.close();
+}
+function exportCsv(branch){
+  const {c, list} = listFor(branch);
+  const q = v => `"${String(v).replace(/"/g,'""')}"`;
+  const lines = [["#","الاسم واللقب","هاتف التلميذ","هاتف الولي","المؤسسة","الشعبة","تاريخ التسجيل","الدفع"].map(q).join(","),
+    ...list.map((r,i)=>[i+1, r.name, r.phone, r.parent, r.school?schoolName(r.school):"أخرى", r.branch, r.date, r.paid?"دفع":"لم يدفع"].map(q).join(","))];
+  const blob = new Blob(["﻿" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `${c.title}${branch?" - "+branch:""}.csv`.replace(/[\\/:*?"<>|]/g,"-"); a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  toast("تم تحميل الملف — يُفتح في Excel ✅");
+}
+$("#dExportAll").onclick = () => exportCsv("");
+$("#dPrintAll").onclick = () => printList("");
+
+renderVideos(); renderCourses(); renderDash();
 })();
 </script>
 </body>
