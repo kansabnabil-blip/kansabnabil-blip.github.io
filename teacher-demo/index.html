@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="img/logo.jpg">
 <title>الأستاذ عادل مصباح | أستاذ الرياضيات - التعليم الثانوي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,6 +88,9 @@
   .portrait{width:260px;height:260px;border-radius:50%;background:linear-gradient(145deg,#2a3f78,#1a2b55);border:6px solid rgba(255,255,255,.12);display:grid;place-items:center;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
   .portrait .initials{font-size:4rem;font-weight:800;color:#fff;line-height:1}
   .portrait small{display:block;color:#9fb0dc;font-size:.8rem;margin-top:8px}
+  .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+  .brand-logo{overflow:hidden;border:2px solid var(--accent);padding:0}
+  .brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
 
   /* ===== Sections ===== */
   section{padding:80px 0;scroll-margin-top:68px}
@@ -572,7 +576,7 @@
 
 <header>
   <div class="container nav">
-    <a href="#home" class="brand"><div class="brand-logo">π</div><span>الأستاذ عادل مصباح</span></a>
+    <a href="#home" class="brand"><div class="brand-logo"><img src="img/logo.jpg" alt="" width="40" height="40"></div><span>الأستاذ عادل مصباح</span></a>
     <nav class="nav-links" id="navLinks">
       <a href="#home">الرئيسية</a>
       <a href="#resources">الدروس والامتحانات</a>
@@ -677,7 +681,7 @@
     </div>
     <div class="portrait-wrap">
       <div class="orbit"><span>π</span><span>∞</span><span>√</span><span>∑</span></div>
-      <div class="portrait"><div><div class="initials">ع.م</div><small>صورة الأستاذ</small></div></div>
+      <div class="portrait"><img src="img/teacher.jpg" alt="الأستاذ عادل مصباح" width="360" height="360"></div>
     </div>
   </div>
 </section>
