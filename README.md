@@ -33,6 +33,8 @@ I like understanding how things work from the bits up, so my foundations are bui
 
 Source code of my portfolio, live at **[kansabnabil-blip.github.io](https://kansabnabil-blip.github.io/)**: a single-page site with an editorial design, a real-time ASCII torus, an interactive binary dot-grid background and a light/dark theme, built in plain HTML, CSS and JavaScript and deployed on GitHub Pages.
 
+A small motion layer sits on top: **GSAP + ScrollTrigger** for section reveals, **Lenis** smooth scrolling (driven by GSAP's ticker), and four **[React Bits](https://github.com/DavidHDev/react-bits)** components (BlurText title, LightRays hero background, CountUp numbers, StarBorder button). It is skipped entirely when the visitor prefers reduced motion. Source is in `src/fx/`; `npm install && npm run build` writes the bundle to `assets/fx/`, which is committed so GitHub Pages needs no build step.
+
 ```c
 while (1) { learn(); build(); capture_the_flag(); }
 ```
