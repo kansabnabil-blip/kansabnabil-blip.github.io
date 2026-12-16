@@ -350,6 +350,26 @@ h1.bt>p>span:last-child{font-family:var(--serif);font-style:italic;font-weight:4
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}.sp .w>span{transform:none}
 }
+/* projects */
+.pj{display:grid;grid-template-columns:1.35fr 1fr;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;transition:border-color .4s,transform .6s var(--ease),box-shadow .6s var(--ease)}
+.pj:hover{border-color:color-mix(in srgb,var(--ink) 28%,var(--line));transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.pj-shot{position:relative;display:block;overflow:hidden;background:#0e0907;min-height:260px}
+.pj-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform 1.2s var(--ease)}
+.pj:hover .pj-shot img{transform:scale(1.04)}
+.pj-shot .go{position:absolute;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;transform:scale(.6) rotate(-45deg);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+.pj-shot .go svg{width:20px;height:20px}
+.pj:hover .pj-shot .go,.pj-shot:focus-visible .go{transform:none;opacity:1}
+.pj-body{display:flex;flex-direction:column;padding:clamp(26px,3vw,40px)}
+.pj-body .lbl{display:flex;justify-content:space-between;gap:12px}
+.pj-body h3{font-size:clamp(30px,3.4vw,46px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:18px 0 14px}
+.pj-body h3 em{color:var(--acc)}
+.pj-body>p{color:var(--mut);font-size:15.5px}
+.pj-feat{list-style:none;display:grid;gap:8px;margin:20px 0 4px;font-size:14.5px}
+.pj-feat li{display:flex;gap:10px}
+.pj-feat li::before{content:"→";color:var(--acc);font-family:var(--mono)}
+.pj .pills{margin-top:18px}
+.pj .ca{margin-top:auto;padding-top:22px}
+@media(max-width:900px){.pj{grid-template-columns:1fr}.pj-shot{aspect-ratio:16/10;min-height:0}}
 </style>
 </head>
 <body>
@@ -370,6 +390,7 @@ h1.bt>p>span:last-child{font-family:var(--serif);font-style:italic;font-weight:4
       <li><a href="#education">Education</a></li>
       <li><a href="#ctf">CTF</a></li>
       <li><a href="#club">Club</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nr">
@@ -590,10 +611,39 @@ h1.bt>p>span:last-child{font-family:var(--serif);font-style:italic;font-weight:4
   </div>
 </section>
 
+<!-- PROJECTS -->
+<section id="projects" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><span class="lbl"><b>06</b> / Projects</span><h2 class="sp">Things I've<br><em>shipped</em>.</h2></div>
+    <article class="pj rv">
+      <a class="pj-shot" href="ember-roasters/" target="_blank" rel="noopener" aria-label="Open the Ember Roasters live demo">
+        <img src="ember-roasters/img/preview.jpg" alt="Ember Roasters home page: a dark, glowing coffee store front with a steaming cup" loading="lazy" width="1440" height="900">
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+      <div class="pj-body">
+        <div class="lbl"><span>Web · Front-end</span><span>2026</span></div>
+        <h3>Ember <em>Roasters</em></h3>
+        <p>A store front for a fictional specialty coffee roaster, built from scratch with no framework and no build step.</p>
+        <ul class="pj-feat">
+          <li>Product catalogue with filters, live search and sorting</li>
+          <li>Cart drawer with quantities, saved between visits</li>
+          <li>Roast-finder quiz, pricing toggle, dark and light themes</li>
+          <li>Motion: 3D tilt cards, fly-to-cart, parallax, confetti</li>
+        </ul>
+        <div class="pills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span><span>Accessible</span></div>
+        <div class="ca">
+          <a class="pill pr" href="ember-roasters/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="pill" href="https://github.com/kansabnabil-blip/kansabnabil-blip.github.io/tree/main/ember-roasters" target="_blank" rel="noopener">Source code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact" class="contact" style="padding-top:0">
   <div class="wrap">
-    <span class="lbl" style="display:block;margin-bottom:30px"><b class="acc" style="font-weight:500">06</b> / Contact</span>
+    <span class="lbl" style="display:block;margin-bottom:30px"><b class="acc" style="font-weight:500">07</b> / Contact</span>
     <h2 class="sp">Let's build<br>something <em>great.</em></h2>
     <div class="c-intro rv"><p>Datathon team, hackathon, internship or a project idea: reach out through any channel below.</p><span class="lbl">Algiers · GMT+1</span></div>
     <div class="cgrid">
