@@ -30,12 +30,6 @@ I like understanding how things work from the bits up, so my foundations are bui
 | **OSINT** | exiftool · GeoSpy.ai · Image geolocation · Blockchain tracing |
 | **Vibe coding** | AI pair-programming · Prompting · Rapid prototyping |
 
-### 🚀 Projects
-
-| Project | What it is | Links |
-|---|---|---|
-| **Ember Roasters** | Animated, responsive store front for a fictional coffee roaster: product filters and search, cart saved between visits, roast-finder quiz, dark/light themes, 3D tilt cards and fly-to-cart motion. Vanilla HTML, CSS and JavaScript. | [Live demo](https://kansabnabil-blip.github.io/ember-roasters/) · [Source](ember-roasters/) |
-
 ### 🌐 This repository
 
 Source code of my portfolio, live at **[kansabnabil-blip.github.io](https://kansabnabil-blip.github.io/)**: a single-page site with an editorial design, a real-time ASCII torus, an interactive binary dot-grid background and a light/dark theme, built in plain HTML, CSS and JavaScript and deployed on GitHub Pages.
