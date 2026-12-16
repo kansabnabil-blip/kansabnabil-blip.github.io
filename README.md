@@ -3,6 +3,7 @@
 
 <p align="center">
   <a href="https://kansabnabil-blip.github.io/"><img src="https://img.shields.io/badge/Portfolio-Visit%20site-00f0ff?style=for-the-badge&logo=githubpages&logoColor=black" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/kansab-mohammed-nabil-4729b9451/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="mailto:pm_kansab@esi.dz"><img src="https://img.shields.io/badge/Email-pm__kansab%40esi.dz-a855f7?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
